@@ -18,7 +18,7 @@ public class Cars {
         this.cost = cost;
     }
     public void addUpgrade(Parts parts) {
-        // takes the part, finds what it upgrades, adds upgrade amount to variable unless itll go over 100%.
+        // takes the part, finds what it upgrades, adds upgrade amount to variable unless it'll go over 100%.
         // prints error - asks to sell, or if works adds to upgrade list.
         upgrades.add(parts);
     }
