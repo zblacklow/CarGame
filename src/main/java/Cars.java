@@ -22,6 +22,13 @@ public class Cars {
         // prints error - asks to sell, or if works adds to upgrade list.
 
         upgrades.add(parts);
+        parts.addValue(this);
+    }
+    public static void main(String[] args) {
+        Cars car = new GoodishCar();
+        HandlingPart part = new HandlingPart();
+        car.addUpgrade(part);
+        System.out.println(car.handling);
     }
 
 

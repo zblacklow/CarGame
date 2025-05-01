@@ -14,8 +14,8 @@
 
 <GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1">
   <columnConstraints>
-    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="353.5" minWidth="10.0" prefWidth="313.0" />
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="308.5" minWidth="10.0" prefWidth="287.0" />
   </columnConstraints>
   <rowConstraints>
     <RowConstraints maxHeight="169.0" minHeight="10.0" prefHeight="106.5" vgrow="SOMETIMES" />
@@ -37,16 +37,14 @@
                   <Insets left="10.0" />
                </padding>
             </Slider>
+            <Label layoutX="392.0" layoutY="272.0" text="You can't race without a car!" />
+            <Label layoutX="26.0" layoutY="14.0" text="Welcome! what is your name?">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
          </children>
       </AnchorPane>
-      <Label text="Welcome! what is your name?" GridPane.halignment="CENTER" GridPane.valignment="TOP">
-         <font>
-            <Font size="20.0" />
-         </font>
-         <GridPane.margin>
-            <Insets left="10.0" top="10.0" />
-         </GridPane.margin>
-      </Label>
       <Slider fx:id="difficultySlider" blockIncrement="1.0" max="1.0" nodeOrientation="RIGHT_TO_LEFT" orientation="VERTICAL" showTickMarks="true" snapToTicks="true" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
          <GridPane.margin>
             <Insets right="10.0" />
@@ -88,11 +86,6 @@
             <Font name="MS Gothic" size="16.0" />
          </font>
       </Button>
-      <Label text="You can't race without a car!" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="TOP">
-         <GridPane.margin>
-            <Insets top="20.0" />
-         </GridPane.margin>
-      </Label>
       <ImageView fitHeight="144.0" fitWidth="299.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
    </children>
 </GridPane>
