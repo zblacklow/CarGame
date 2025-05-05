@@ -5,6 +5,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Slider?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
@@ -26,13 +27,13 @@
    <children>
       <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnSpan="2" GridPane.rowSpan="4">
          <children>
-            <TextField fx:id="nameLabel" layoutX="40.0" layoutY="44.0" prefHeight="25.0" prefWidth="236.0" promptText="enter name between 3 and 15 characters" />
+            <TextField fx:id="nameTextField" layoutX="40.0" layoutY="44.0" prefHeight="25.0" prefWidth="236.0" promptText="enter name between 3 and 15 characters" />
             <Label layoutX="31.0" layoutY="173.0" text="Choose your difficulty:">
                <font>
                   <Font size="18.0" />
                </font>
             </Label>
-            <Slider blockIncrement="1.0" layoutX="1.0" layoutY="309.0" majorTickUnit="5.0" max="15.0" min="5.0" minorTickCount="4" prefHeight="38.0" prefWidth="314.0" showTickLabels="true" showTickMarks="true" snapToTicks="true">
+            <Slider fx:id="seasonSlider" blockIncrement="1.0" layoutX="1.0" layoutY="309.0" majorTickUnit="5.0" max="15.0" min="5.0" minorTickCount="4" prefHeight="38.0" prefWidth="314.0" showTickLabels="true" showTickMarks="true" snapToTicks="true">
                <padding>
                   <Insets left="10.0" />
                </padding>
@@ -78,7 +79,7 @@
             <Insets left="10.0" top="10.0" />
          </GridPane.margin>
       </Label>
-      <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="100.0" text="Buy Cars" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM">
+      <Button fx:id="shopButton" mnemonicParsing="false" prefHeight="50.0" prefWidth="100.0" text="Buy Cars" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM">
          <GridPane.margin>
             <Insets bottom="10.0" />
          </GridPane.margin>
@@ -87,5 +88,10 @@
          </font>
       </Button>
       <ImageView fitHeight="144.0" fitWidth="299.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+      <ImageView fitHeight="150.0" fitWidth="267.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+         <image>
+            <Image url="@../images/tom.png" />
+         </image>
+      </ImageView>
    </children>
 </GridPane>
