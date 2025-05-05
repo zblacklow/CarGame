@@ -8,7 +8,6 @@ public class Parts {
         this.upgradeType = upgradeType;
         this.value = value;
         this.cost = cost;
-
-
     }
+    public void addValue(Cars cars) {}
 }
