@@ -24,6 +24,8 @@ public class SetUpController extends ScreenController{
     private Slider difficultySlider;
     @FXML
     private Slider seasonSlider;
+    @FXML
+    private Label warningLabel;
 
     /**
      * Initialize the window
@@ -31,9 +33,41 @@ public class SetUpController extends ScreenController{
 
      */
     public void initialize() {
-        moneyLabel.setText("7000");
+        shopButton.setDisable(true);
+        difficultySlider.valueProperty().addListener((observable, oldValue, newValue) ->
+                onSliderChanged(newValue.intValue()));
+        nameTextField.textProperty().addListener((observable, oldValue, newValue) -> onTextChanged(newValue));
+
+    }
+    public void onTextChanged(String value) {
+        if (value.length() >= 3 && value.length() <= 15 && !containsSpecialCharacters(value)){
+            shopButton.setDisable(false);
+            warningLabel.setVisible(false);
+        }
+        else {
+            shopButton.setDisable(true);
+            warningLabel.setVisible(true);
+        }
     }
 
+    public boolean containsSpecialCharacters(String text){
+        for (char c : text.toCharArray()) {
+            if (!Character.isLetterOrDigit(c) && !Character.isWhitespace(c)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    public void onSliderChanged(int value) {
+        if (value == 1) {
+            moneyLabel.setText("4500");
+            getPlayer().money = 4500;;
+        }
+        else {
+            moneyLabel.setText("7000");
+            getPlayer().money = 7000;
+        }
+    }
     public SetUpController(Player player)
     {
         super(player);
