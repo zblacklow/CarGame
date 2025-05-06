@@ -6,13 +6,13 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.Slider;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
-import seng201.team0.services.CounterService;
+import seng201.team0.Player;
 
 /**
  * Controller for the main.fxml window
  * @author seng201 teaching team
  */
-public class MainController {
+public class SetUpController extends ScreenController{
 
     @FXML
     private Label moneyLabel;
@@ -28,18 +28,25 @@ public class MainController {
     /**
      * Initialize the window
      *
-     * @param stage Top level container for this window
-     */
-    public void init(Stage stage) {
 
+     */
+    public void initialize() {
+        moneyLabel.setText("7000");
     }
 
-    /**
-     * Method to call when our counter button is clicked
-     *
-     */
-    @FXML
-    public void onButtonClicked() {
-
+    public SetUpController(Player player)
+    {
+        super(player);
     }
+    @Override
+    protected String getFxmlFile() {
+        return "/fxml/setup.fxml";
+    }
+
+    @Override
+    protected String getTitle() {
+        return "Set up screen";
+    }
+
 }
+

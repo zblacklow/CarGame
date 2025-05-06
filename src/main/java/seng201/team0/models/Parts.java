@@ -1,3 +1,5 @@
+package seng201.team0.models;
+
 public class Parts {
     public String name;
     public String upgradeType;
@@ -9,5 +11,5 @@ public class Parts {
         this.value = value;
         this.cost = cost;
     }
-    public void addValue(Cars cars) {}
+    public void addValue(seng201.team0.models.Cars cars) {}
 }

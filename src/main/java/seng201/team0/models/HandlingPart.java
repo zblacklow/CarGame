@@ -1,4 +1,6 @@
-public class HandlingPart extends Parts{
+package seng201.team0.models;
+
+public class HandlingPart extends Parts {
     public HandlingPart() {
         super("Tire Upgrade", "Handling", 7, 850);
     }

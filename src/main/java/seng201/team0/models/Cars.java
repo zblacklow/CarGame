@@ -1,3 +1,5 @@
+package seng201.team0.models;
+
 import java.util.ArrayList;
 public class Cars {
     //Parent class of the cars

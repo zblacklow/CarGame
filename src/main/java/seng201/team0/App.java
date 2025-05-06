@@ -1,6 +1,6 @@
 package seng201.team0;
 
-import seng201.team0.gui.MainWindow;
+import seng201.team0.gui.FXAppEntry;
 
 /**
  * Default entry point class
@@ -14,7 +14,15 @@ public class App {
      * trying to run MainWindow itself will cause an error
      * @param args program arguments from command line
      */
+    /**
+     * Entry point which runs the javaFX application
+     * Due to how JavaFX works we must call FXAppEntry.launch() from here,
+     * trying to run FXAppEntry itself will cause an error.
+     *
+     * @param args program arguments from command line
+     */
     public static void main(String[] args) {
-        MainWindow.launchWrapper(args);
+        FXAppEntry.launch(FXAppEntry.class, args);
     }
 }
+
