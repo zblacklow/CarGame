@@ -18,7 +18,7 @@ public class StoreController extends ScreenController {
     @FXML
     private Button garageButton;
     @FXML
-    private Button onClickedBuy;
+    private Button BuyButton;
     @FXML
     private Button mcSpeedyButton;
     @FXML
@@ -64,6 +64,7 @@ public class StoreController extends ScreenController {
     private int selectedBuyabeIndex = -1;
 
     public void initialize() {
+        warningLabel2.setVisible(false);
         for (int i = 0; i < carButtons.size(); i++) {
             int buttonIndex = i; // variables used within lambdas must be final
             carButtons.get(i).setOnAction(event -> onCarButtonClicked(carButtons, buttonIndex));
@@ -72,6 +73,10 @@ public class StoreController extends ScreenController {
     //this is from the tutorial but i got confused and went home
     private void onCarButtonClicked(List<Button> carButtons, int carIndex) {
         updateCarStats(getPlayer().getAvailableCars().get(carIndex));
+        if (getPlayer().myCars.contains(getPlayer().getAvailableCars().get(carIndex))) {
+            warningLabel2.setVisible(true);
+            BuyButton.setDisable(false);
+        }
 
     }
 

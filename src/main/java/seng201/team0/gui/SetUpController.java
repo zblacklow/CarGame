@@ -37,9 +37,9 @@ public class SetUpController extends ScreenController{
         difficultySlider.valueProperty().addListener((observable, oldValue, newValue) ->
                 onSliderChanged(newValue.intValue()));
         nameTextField.textProperty().addListener((observable, oldValue, newValue) -> onTextChanged(newValue));
-        shopButton.setOnAction(event -> onShopButtonClicked());
 
     }
+    @FXML
     public void onShopButtonClicked() {
         getPlayer().setName(String.valueOf(nameTextField.textProperty()));
         getPlayer().setSeasonLength(seasonSlider.valueProperty().intValue());

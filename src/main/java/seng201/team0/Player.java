@@ -17,7 +17,7 @@ public class Player {
     public Dictionary<Parts, Integer> myParts = new Hashtable<>();
     public String difficulty;
     private final ScreenNavigator navigator;
-    private ArrayList<Cars> availibleCars = List.of(new GreatCar(), new GoodishCar(), new BadishCar(), new PoorCar());
+    private List<Cars> availibleCars = List.of(new GreatCar(), new GoodishCar(), new BadishCar(), new PoorCar());
 
     public String getName(){
         return name;
@@ -64,7 +64,7 @@ public class Player {
         this.navigator = navigator;
         navigator.launchSetupScreen(this);
     }
-     public ArrayList<Cars> getAvailableCars() {
+     public List<Cars> getAvailableCars() {
         return availibleCars;
      }
 }
