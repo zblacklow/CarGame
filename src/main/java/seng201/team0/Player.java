@@ -18,9 +18,13 @@ public class Player {
     public Dictionary<Parts, Integer> myParts = new Hashtable<>();
     public String difficulty;
     private final ScreenNavigator navigator;
+    private ArrayList<Cars> availibleCars = new ArrayList<>();
 
     public Player(ScreenNavigator navigator) {
         this.navigator = navigator;
         navigator.launchSetupScreen(this);
     }
+     public ArrayList<Cars> getAvailableCars() {
+        return availibleCars;
+     }
 }
