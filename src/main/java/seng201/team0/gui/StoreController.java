@@ -64,16 +64,16 @@ public class StoreController extends ScreenController {
     private int selectedBuyabeIndex = -1;
 
     public void initialize() {
-//        for (int i = 0; i < carButtons.size(); i++) {
-//            int buttonIndex = i; // variables used within lambdas must be final
-//            carButtons.get(i).setOnAction(event -> onCarButtonClicked(carButtons, buttonIndex));
-//        }
+        for (int i = 0; i < carButtons.size(); i++) {
+            int buttonIndex = i; // variables used within lambdas must be final
+            carButtons.get(i).setOnAction(event -> onCarButtonClicked(carButtons, buttonIndex));
+        }
     }
-    // this is from the tutorial but i got confused and went home
-//    private void onCarButtonClicked(List<Button> carButtons, int carIndex) {
-//        updateCarStats(getPlayer().getAvailableCars().get(carIndex));
-//        selectedCarIndex = carIndex;
-//    }
+    //this is from the tutorial but i got confused and went home
+    private void onCarButtonClicked(List<Button> carButtons, int carIndex) {
+        updateCarStats(getPlayer().getAvailableCars().get(carIndex));
+        selectedCarIndex = carIndex;
+    }
 
     private void updateCarStats(Cars car) {
         CarNameLabel.setText(car.getName());
