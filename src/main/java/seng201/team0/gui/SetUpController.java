@@ -40,7 +40,7 @@ public class SetUpController extends ScreenController{
     }
     @FXML
     public void OnShopButtonClicked() {
-        String difficulty = " ";
+        String difficulty;
         if (difficultySlider.valueProperty().intValue() == 1) {
             difficulty  = "Hard";
         }
@@ -48,8 +48,6 @@ public class SetUpController extends ScreenController{
             difficulty = "Easy";
         }
         getPlayer().onSetupComplete(String.valueOf(nameTextField.textProperty()), seasonSlider.valueProperty().intValue(), difficulty);
-
-        getPlayer().getNavigator().launchStoreScreen(getPlayer());
     }
     public void onTextChanged(String value) {
         if (value.length() >= 3 && value.length() <= 15 && !containsSpecialCharacters(value)){

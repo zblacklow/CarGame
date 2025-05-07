@@ -58,17 +58,19 @@ public class StoreController extends ScreenController {
     @FXML
     private Label warningLabel2;
 
-    List<Button> partsButtons = List.of(handelingPartButton,reliabilityPartButton,speedPartButton,fuelEfficencyPartButton);
-    List<Button> carButtons = List.of(mcSpeedyButton,sallyButton,tomButton,rustyButton);
+    //public List<Button> partsButtons = List.of(handelingPartButton,reliabilityPartButton,speedPartButton,fuelEfficencyPartButton);
+
 
     private int selectedBuyabeIndex = -1;
 
     public void initialize() {
         warningLabel2.setVisible(false);
+        List<Button> carButtons = List.of(mcSpeedyButton,sallyButton,tomButton,rustyButton);
         for (int i = 0; i < carButtons.size(); i++) {
             int buttonIndex = i; // variables used within lambdas must be final
+            System.out.println(buttonIndex);
             carButtons.get(i).setOnAction(event -> onCarButtonClicked(carButtons, buttonIndex));
-        }
+       }
     }
     //this is from the tutorial but i got confused and went home
     private void onCarButtonClicked(List<Button> carButtons, int carIndex) {
