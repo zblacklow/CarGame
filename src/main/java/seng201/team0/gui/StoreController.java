@@ -71,7 +71,7 @@ public class StoreController extends ScreenController {
     }
     // this is from the tutorial but i got confused and went home
     private void onCarButtonClicked(List<Button> carButtons, int carIndex) {
-        updateCarStats(getPlayer().getDefaultRockets().get(carIndex));
+        updateCarStats(getRocketManager().getDefaultRockets().get(carIndex));
         selectedCarIndex = carIndex;
         carButtons.forEach(button -> {
             if (button == carButtons.get(carIndex)) {
