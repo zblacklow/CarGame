@@ -40,6 +40,20 @@ public class Parts {
         player.myParts.put(this, player.myParts.get(this) - 1);
     }
 
+    public String getName() {
+        return name;
+    }
+    public String getUpgradeType() {
+        return upgradeType;
+    }
+    public int getValue() {
+        return value;
+    }
+    public int getCost() {
+        return cost;
+    }
+
+
     /**
      * Adds an upgrade part onto the list of upgrades if the upgrade doesn't increase the
      * function over 100%. Otherwise, cant add the part and suggests to sell it.

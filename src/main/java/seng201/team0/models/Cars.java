@@ -53,12 +53,33 @@ public class Cars {
         player.myCars.remove(this);
     }
 
+    public String getName() {
+        return name;
+    }
+    public int getSpeed() {
+        return speed;
+    }
+    public int getHandling() {
+        return handling;
+    }
+    public int getReliability() {
+        return reliability;
+    }
+    public int getFuelEconomy() {
+        return fuelEconomy;
+    }
+    public int getCost() {
+        return cost;
+    }
+
     public static void main(String[] args) {
         Cars car = new GoodishCar();
         HandlingPart part = new HandlingPart();
         car.addUpgrade(part);
         System.out.println(car.handling);
     }
+
+
 
 
 }
