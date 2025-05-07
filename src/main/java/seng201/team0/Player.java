@@ -2,11 +2,10 @@ package seng201.team0;
 
 import java.util.ArrayList;
 import java.util.Dictionary;
-import java.util.Hashtable;
+import java.util.*;
 
 import seng201.team0.gui.ScreenNavigator;
-import seng201.team0.models.Cars;
-import seng201.team0.models.Parts;
+import seng201.team0.models.*;
 
 public class Player {
     public String name;
@@ -18,7 +17,7 @@ public class Player {
     public Dictionary<Parts, Integer> myParts = new Hashtable<>();
     public String difficulty;
     private final ScreenNavigator navigator;
-    private ArrayList<Cars> availibleCars = new ArrayList<>();
+    private ArrayList<Cars> availibleCars = List.of(new GreatCar(), new GoodishCar(), new BadishCar(), new PoorCar());
 
     public String getName(){
         return name;

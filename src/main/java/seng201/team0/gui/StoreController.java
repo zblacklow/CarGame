@@ -72,7 +72,7 @@ public class StoreController extends ScreenController {
     //this is from the tutorial but i got confused and went home
     private void onCarButtonClicked(List<Button> carButtons, int carIndex) {
         updateCarStats(getPlayer().getAvailableCars().get(carIndex));
-        selectedCarIndex = carIndex;
+
     }
 
     private void updateCarStats(Cars car) {
