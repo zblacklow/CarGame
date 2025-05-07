@@ -214,12 +214,20 @@
       </Button>
       <Button fx:id="handelingPartButton" mnemonicParsing="false" GridPane.columnIndex="2" GridPane.rowIndex="1">
          <graphic>
-            <ImageView fitHeight="73.0" fitWidth="75.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fitHeight="73.0" fitWidth="75.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/Handelingpart.png" />
+               </image>
+            </ImageView>
          </graphic>
       </Button>
       <Button fx:id="reliabilityPartButton" mnemonicParsing="false" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
          <graphic>
-            <ImageView fitHeight="73.0" fitWidth="75.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fitHeight="73.0" fitWidth="75.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/ReliabilityPart.png" />
+               </image>
+            </ImageView>
          </graphic>
          <GridPane.margin>
             <Insets right="5.0" />
@@ -227,7 +235,11 @@
       </Button>
       <Button fx:id="fuelEfficencyPartButton" mnemonicParsing="false" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="TOP">
          <graphic>
-            <ImageView fitHeight="73.0" fitWidth="75.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fitHeight="73.0" fitWidth="75.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/FuelEffiencyPart.png" />
+               </image>
+            </ImageView>
          </graphic>
          <GridPane.margin>
             <Insets right="5.0" />
@@ -235,7 +247,11 @@
       </Button>
       <Button fx:id="speedPartButton" mnemonicParsing="false" GridPane.columnIndex="2" GridPane.rowIndex="2" GridPane.valignment="TOP">
          <graphic>
-            <ImageView fitHeight="73.0" fitWidth="75.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fitHeight="73.0" fitWidth="75.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/speedPart.png" />
+               </image>
+            </ImageView>
          </graphic>
       </Button>
    </children>

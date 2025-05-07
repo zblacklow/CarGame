@@ -34,7 +34,7 @@ public class StoreController extends ScreenController {
     @FXML
     private Button fuelEfficencyPartButton;
 
-    List<Button> partsButtons = List.of(handelingPartButton,reliabilityPartButton,speedPartButton,fuelEfficencyPartButton),
+    List<Button> partsButtons = List.of(handelingPartButton,reliabilityPartButton,speedPartButton,fuelEfficencyPartButton);
     List<Button> carButtons = List.of(mcSpeedyButton,sallyButton,tomButton,rustyButton);
 
 
