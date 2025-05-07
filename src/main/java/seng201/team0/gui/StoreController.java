@@ -4,6 +4,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import seng201.team0.Player;
+import seng201.team0.models.Cars;
+import seng201.team0.models.Parts;
 
 import java.util.List;
 
@@ -33,10 +35,69 @@ public class StoreController extends ScreenController {
     private Button speedPartButton;
     @FXML
     private Button fuelEfficencyPartButton;
+    @FXML
+    private Label CarNameLabel;
+    @FXML
+    private Label ReliabilityLabel;
+    @FXML
+    private Label FuelEfficencyLabel;
+    @FXML
+    private Label SpeedLabel;
+    @FXML
+    private Label HandelingLabel;
+    @FXML
+    private Label CostLabel;
+    @FXML
+    private Label PartNameLabel;
+    @FXML
+    private Label UpgradeTypeLabel;
+    @FXML
+    private Label PartValueLabel;
+    @FXML
+    private Label PartsOwnedLabel;
+    @FXML
+    private Label warningLabel2;
 
     List<Button> partsButtons = List.of(handelingPartButton,reliabilityPartButton,speedPartButton,fuelEfficencyPartButton);
     List<Button> carButtons = List.of(mcSpeedyButton,sallyButton,tomButton,rustyButton);
 
+    private int selectedBuyabeIndex = -1;
+
+    public void initialize() {
+        for (int i = 0; i < carButtons.size(); i++) {
+            int buttonIndex = i; // variables used within lambdas must be final
+            carButtons.get(i).setOnAction(event -> onCarButtonClicked(carButtons, buttonIndex));
+        }
+    }
+    // this is from the tutorial but i got confused and went home
+    private void onCarButtonClicked(List<Button> carButtons, int carIndex) {
+        updateCarStats(getRocketManager().getDefaultRockets().get(carIndex));
+        selectedCarIndex = carIndex;
+        carButtons.forEach(button -> {
+            if (button == carButtons.get(carIndex)) {
+                button.setStyle("-fx-background-color: #b3b3b3; -fx-background-radius: 5;");
+            } else {
+                button.setStyle("");
+            }
+        });
+    }
+
+    private void updateCarStats(Cars car) {
+        CarNameLabel.setText(car.getName());
+        ReliabilityLabel.setText(car.getReliability());
+        FuelEfficencyLabel.setText(car.getFuelEfficency());
+        SpeedLabel.setText(car.getSpeed());
+        HandelingLabel.setText(car.getHandling());
+        CostLabel.setText(car.getCost());
+    }
+
+    private void updatePartsStats(Parts parts) {
+        PartNameLabel.setText(parts.getName());
+        UpgradeTypeLabel.setText(parts.getUpgradeType());
+        PartValueLabel.setText(parts.getValue());
+        //need to add amount owned
+        CostLabel.setText(parts.getCost());
+    }
 
     public StoreController(Player player)
     {
