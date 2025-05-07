@@ -254,5 +254,6 @@
             </ImageView>
          </graphic>
       </Button>
+      <Label fx:id="warningLabel2" text="You own this car..." textFill="#ff2323" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" />
    </children>
 </GridPane>
