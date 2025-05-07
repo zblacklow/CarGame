@@ -71,15 +71,8 @@ public class StoreController extends ScreenController {
     }
     // this is from the tutorial but i got confused and went home
     private void onCarButtonClicked(List<Button> carButtons, int carIndex) {
-        updateCarStats(getRocketManager().getDefaultRockets().get(carIndex));
+        updateCarStats(getPlayer().getAvailableCars().get(carIndex));
         selectedCarIndex = carIndex;
-        carButtons.forEach(button -> {
-            if (button == carButtons.get(carIndex)) {
-                button.setStyle("-fx-background-color: #b3b3b3; -fx-background-radius: 5;");
-            } else {
-                button.setStyle("");
-            }
-        });
     }
 
     private void updateCarStats(Cars car) {
