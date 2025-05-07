@@ -5,6 +5,8 @@ package seng201.team0.models;
  * the information about a car.
  */
 
+import seng201.team0.Player;
+
 import java.util.ArrayList;
 public class Cars {
     //Parent class of the cars
@@ -40,6 +42,17 @@ public class Cars {
         upgrades.add(parts);
         parts.addValue(this);
     }
+    public void buy(Player player) {
+        if (player.money >= cost) {
+            player.money -= cost;
+            player.myCars.add(this);
+        }
+    }
+    public void sell(Player player) {
+        player.money += cost;
+        player.myCars.remove(this);
+    }
+
     public static void main(String[] args) {
         Cars car = new GoodishCar();
         HandlingPart part = new HandlingPart();

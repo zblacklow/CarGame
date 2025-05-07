@@ -1,5 +1,10 @@
 package seng201.team0.models;
 
+import seng201.team0.Player;
+
+
+import java.util.*;
+
 /**
  * A base class for additional buyable car parts that increase the value of a specific
  * car function.
@@ -23,6 +28,16 @@ public class Parts {
         this.upgradeType = upgradeType;
         this.value = value;
         this.cost = cost;
+    }
+    public void buy(Player player) {
+        if (player.money >= cost) {
+            player.money -= cost;
+            player.myParts.put(this, player.myParts.get(this) + 1);
+        }
+    }
+    public void sell(Player player) {
+        player.money += cost;
+        player.myParts.put(this, player.myParts.get(this) - 1);
     }
 
     /**
