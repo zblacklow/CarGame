@@ -5,7 +5,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Slider;
 import javafx.scene.control.Label;
-import javafx.stage.Stage;
 import seng201.team0.Player;
 
 /**
@@ -40,17 +39,17 @@ public class SetUpController extends ScreenController{
 
     }
     @FXML
-    public void onShopButtonClicked() {
-        getPlayer().setName(String.valueOf(nameTextField.textProperty()));
-        getPlayer().setSeasonLength(seasonSlider.valueProperty().intValue());
+    public void OnShopButtonClicked() {
+        String difficulty = " ";
         if (difficultySlider.valueProperty().intValue() == 1) {
-            getPlayer().setDifficulty("Hard");
+            difficulty  = "Hard";
         }
         else {
-            getPlayer().setDifficulty("Easy");
+            difficulty = "Easy";
         }
-        getPlayer().getNavigator().launchStoreScreen(getPlayer());
+        getPlayer().onSetupComplete(String.valueOf(nameTextField.textProperty()), seasonSlider.valueProperty().intValue(), difficulty);
 
+        getPlayer().getNavigator().launchStoreScreen(getPlayer());
     }
     public void onTextChanged(String value) {
         if (value.length() >= 3 && value.length() <= 15 && !containsSpecialCharacters(value)){

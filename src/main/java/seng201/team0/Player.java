@@ -67,4 +67,10 @@ public class Player {
      public List<Cars> getAvailableCars() {
         return availibleCars;
      }
+     public void onSetupComplete(String name, int seasonLength, String difficulty) {
+        this.name = name;
+        this.seasonLength = seasonLength;
+        this.difficulty = difficulty;
+        navigator.launchStoreScreen(this);
+     }
 }
