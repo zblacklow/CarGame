@@ -37,6 +37,19 @@ public class SetUpController extends ScreenController{
         difficultySlider.valueProperty().addListener((observable, oldValue, newValue) ->
                 onSliderChanged(newValue.intValue()));
         nameTextField.textProperty().addListener((observable, oldValue, newValue) -> onTextChanged(newValue));
+        shopButton.setOnAction(event -> onShopButtonClicked());
+
+    }
+    public void onShopButtonClicked() {
+        getPlayer().setName(String.valueOf(nameTextField.textProperty()));
+        getPlayer().setSeasonLength(seasonSlider.valueProperty().intValue());
+        if (difficultySlider.valueProperty().intValue() == 1) {
+            getPlayer().setDifficulty("Hard");
+        }
+        else {
+            getPlayer().setDifficulty("Easy");
+        }
+        getPlayer().getNavigator().launchStoreScreen(getPlayer());
 
     }
     public void onTextChanged(String value) {
@@ -61,11 +74,11 @@ public class SetUpController extends ScreenController{
     public void onSliderChanged(int value) {
         if (value == 1) {
             moneyLabel.setText("4500");
-            getPlayer().money = 4500;;
+            getPlayer().setMoney(4500);
         }
         else {
             moneyLabel.setText("7000");
-            getPlayer().money = 7000;
+            getPlayer().setMoney(7000);
         }
     }
     public SetUpController(Player player)

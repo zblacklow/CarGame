@@ -56,6 +56,9 @@ public class Player {
     public void setDifficulty(String difficulty){
         this.difficulty = difficulty;
     }
+    public ScreenNavigator getNavigator(){
+        return navigator;
+    }
 
 
     public Player(ScreenNavigator navigator) {
