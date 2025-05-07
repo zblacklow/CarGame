@@ -1,5 +1,10 @@
 package seng201.team0.models;
 
+/**
+ * A base class for buyable cars that serves as the set up for subclasses and holds
+ * the information about a car.
+ */
+
 import java.util.ArrayList;
 public class Cars {
     //Parent class of the cars
@@ -11,6 +16,15 @@ public class Cars {
     public int cost;
     public ArrayList<Parts> upgrades = new ArrayList<>();
 
+    /**
+     * constructs a new {@code Cars} object with the specified attributes.
+     * @param name
+     * @param speed
+     * @param handling
+     * @param reliability
+     * @param fuelEconomy
+     * @param cost
+     */
     public Cars(String name, int speed, int handling, int reliability, int fuelEconomy, int cost) {
         this.name = name;
         this.speed = speed;
