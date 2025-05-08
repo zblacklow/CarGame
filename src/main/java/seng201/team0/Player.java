@@ -13,6 +13,7 @@ public class Player {
     public int seasonLength;
     public int racesLeft;
     public int averagePlace;
+    public Cars selectedCar;
     public ArrayList<Cars> myCars = new ArrayList<>();
     public Dictionary<Parts, Integer> myParts = new Hashtable<>();
     public String difficulty;
@@ -65,7 +66,13 @@ public class Player {
         this.navigator = navigator;
         navigator.launchSetupScreen(this);
     }
-     public List<Cars> getAvailableCars() {
+    public Cars getSelectedCar() {
+        return selectedCar;
+    }
+    public void setSelectedCar(Cars selectedCar) {
+        this.selectedCar = selectedCar;
+    }
+    public List<Cars> getAvailableCars() {
              return availibleCars;
      }
     public List<Parts> getAvailableParts() {
