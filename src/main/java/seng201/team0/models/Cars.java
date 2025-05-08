@@ -76,7 +76,7 @@ public class Cars {
         Cars car = new GoodishCar();
         HandlingPart part = new HandlingPart();
         car.addUpgrade(part);
-        System.out.println(car.handling);
+        System.out.println(car.getHandling());
     }
 
 
