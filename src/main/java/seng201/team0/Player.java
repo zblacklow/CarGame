@@ -58,8 +58,10 @@ public class Player {
     public ScreenNavigator getNavigator(){
         return navigator;
     }
-
     public Player(ScreenNavigator navigator) {
+        for (Parts part : availibleParts) {
+            myParts.put(part, 0);
+        }
         this.navigator = navigator;
         navigator.launchSetupScreen(this);
     }
@@ -76,4 +78,5 @@ public class Player {
         this.difficulty = difficulty;
         navigator.launchStoreScreen(this);
      }
+
 }
