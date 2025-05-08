@@ -16,6 +16,7 @@ public class Cars {
     public int reliability;
     public int fuelEconomy;
     public int cost;
+    public int fuel;
     public ArrayList<Parts> upgrades = new ArrayList<>();
 
     /**
@@ -34,6 +35,7 @@ public class Cars {
         this.reliability = reliability;
         this.fuelEconomy = fuelEconomy;
         this.cost = cost;
+        this.fuel = 100;
     }
     public void addUpgrade(Parts parts) {
         // takes the part, finds what it upgrades, adds upgrade amount to variable unless it'll go over 100%.
@@ -70,6 +72,12 @@ public class Cars {
     }
     public int getCost() {
         return cost;
+    }
+    public int getFuel() {
+        return fuel;
+    }
+    public void setFuel(int fuel) {
+        this.fuel = fuel;
     }
 
     public static void main(String[] args) {
