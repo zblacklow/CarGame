@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fxml.Home">
+   <children>
+      <Button layoutX="258.0" layoutY="303.0" mnemonicParsing="false" text="START">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Button>
+      <Button fx:id="garageButton" layoutX="435.0" layoutY="334.0" mnemonicParsing="false" prefHeight="37.0" prefWidth="91.0" text="Garage">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Button>
+      <Button fx:id="garageButton1" layoutX="72.0" layoutY="334.0" mnemonicParsing="false" prefHeight="37.0" prefWidth="85.0" text="Shop">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Button>
+      <Label layoutX="485.0" layoutY="14.0" text="Money: $">
+         <padding>
+            <Insets right="45.0" top="10.0" />
+         </padding>
+      </Label>
+      <Label fx:id="moneyLabel" layoutX="546.0" layoutY="14.0" text="7000">
+         <padding>
+            <Insets right="10.0" top="10.0" />
+         </padding>
+      </Label>
+      <ImageView fx:id="carImage" fitHeight="188.0" fitWidth="279.0" layoutX="161.0" layoutY="107.0" pickOnBounds="true" preserveRatio="true" />
+      <Label layoutX="15.0" layoutY="42.0" prefHeight="43.0" prefWidth="115.0" text="Season Length Races Remaining " wrapText="true" />
+   </children>
+</AnchorPane>
