@@ -22,8 +22,8 @@
         </columnConstraints>
         <rowConstraints>
             <RowConstraints maxHeight="110.0" minHeight="10.0" prefHeight="65.0" vgrow="SOMETIMES" />
-          <RowConstraints maxHeight="163.0" minHeight="10.0" prefHeight="107.0" vgrow="SOMETIMES" />
-          <RowConstraints maxHeight="172.0" minHeight="10.0" prefHeight="117.0" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="163.0" minHeight="10.0" prefHeight="116.0" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="172.0" minHeight="10.0" prefHeight="114.0" vgrow="SOMETIMES" />
           <RowConstraints maxHeight="108.0" minHeight="10.0" prefHeight="99.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
@@ -48,9 +48,9 @@
                   <Font size="18.0" />
                </font>
             </Label>
-            <Button mnemonicParsing="false" text="Select" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="TOP">
+            <Button mnemonicParsing="false" text="Select" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="TOP">
                <GridPane.margin>
-                  <Insets top="10.0" />
+                  <Insets top="15.0" />
                </GridPane.margin>
                <font>
                   <Font size="18.0" />
@@ -61,14 +61,6 @@
                   <Font size="18.0" />
                </font>
             </Label>
-            <Button mnemonicParsing="false" text="Sell" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="TOP">
-               <font>
-                  <Font size="18.0" />
-               </font>
-               <GridPane.margin>
-                  <Insets top="10.0" />
-               </GridPane.margin>
-            </Button>
             <Label fx:id="partCountLabel" prefHeight="36.0" prefWidth="94.0" text="0" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="BOTTOM">
                <font>
                   <Font size="18.0" />
@@ -118,12 +110,109 @@
                   <Font size="18.0" />
                </font>
                <GridPane.margin>
-                  <Insets top="10.0" />
+                  <Insets top="15.0" />
                </GridPane.margin>
             </Button>
+            <Button fx:id="handelingPartButton" mnemonicParsing="false" GridPane.columnIndex="2" GridPane.rowIndex="1" GridPane.valignment="TOP">
+               <graphic>
+                  <ImageView fitHeight="73.0" fitWidth="75.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/Handelingpart.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="reliabilityPartButton" mnemonicParsing="false" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="1" GridPane.valignment="TOP">
+               <graphic>
+                  <ImageView fitHeight="73.0" fitWidth="75.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/ReliabilityPart.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="speedPartButton" mnemonicParsing="false" GridPane.columnIndex="2" GridPane.rowIndex="2" GridPane.valignment="TOP">
+               <graphic>
+                  <ImageView fitHeight="73.0" fitWidth="75.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/speedPart.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="fuelEfficencyPartButton" mnemonicParsing="false" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="TOP">
+               <graphic>
+                  <ImageView fitHeight="73.0" fitWidth="75.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/FuelEffiencyPart.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Label text="Money: $" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="TOP">
+               <padding>
+                  <Insets right="45.0" top="10.0" />
+               </padding>
+            </Label>
+            <Label fx:id="moneyLabel" text="7000" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="TOP">
+               <padding>
+                  <Insets right="10.0" top="10.0" />
+               </padding>
+            </Label>
+            <Label text="Tire Upgrade" GridPane.columnIndex="2" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+               <GridPane.margin>
+                  <Insets bottom="20.0" />
+               </GridPane.margin>
+            </Label>
+            <Label fx:id="PartNameLabel" prefHeight="18.0" prefWidth="97.0" text="Engine Turing " GridPane.columnIndex="2" GridPane.halignment="LEFT" GridPane.rowIndex="2" GridPane.valignment="BOTTOM">
+               <GridPane.margin>
+                  <Insets bottom="18.0" />
+               </GridPane.margin>
+            </Label>
+            <Label text="Handeling + 7" GridPane.columnIndex="2" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+               <GridPane.margin>
+                  <Insets bottom="2.0" />
+               </GridPane.margin>
+            </Label>
+            <Label fx:id="UpgradeTypeLabel" prefHeight="18.0" prefWidth="69.0" text="Speed + 5" GridPane.columnIndex="2" GridPane.halignment="LEFT" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" />
+            <Label text="Durability Kit " GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+               <GridPane.margin>
+                  <Insets bottom="20.0" right="5.0" />
+               </GridPane.margin>
+            </Label>
+            <Label text="Reliability + 5" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+               <GridPane.margin>
+                  <Insets bottom="2.0" right="7.0" />
+               </GridPane.margin>
+            </Label>
+            <Label fx:id="PartNameLabel1" prefHeight="18.0" prefWidth="86.0" text="Fuel Turner" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="BOTTOM">
+               <GridPane.margin>
+                  <Insets bottom="18.0" right="3.0" />
+               </GridPane.margin>
+            </Label>
+            <Label fx:id="PartNameLabel11" prefHeight="42.0" prefWidth="89.0" text="Fuel Economy + 10" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.rowSpan="2" GridPane.valignment="CENTER">
+               <GridPane.margin>
+                  <Insets top="10.0" />
+               </GridPane.margin>
+            </Label>
+            <Label text="Name :" GridPane.rowIndex="3" GridPane.valignment="TOP">
+               <padding>
+                  <Insets left="10.0" />
+               </padding>
+            </Label>
+            <Label fx:id="CarNameLabel" prefHeight="18.0" prefWidth="97.0" text="Rusty" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="TOP">
+               <padding>
+                  <Insets left="10.0" />
+               </padding>
+            </Label>
+            <Label text="Reliability:" GridPane.rowIndex="3" GridPane.valignment="TOP">
+               <GridPane.margin>
+                  <Insets left="5.0" top="20.0" />
+               </GridPane.margin>
+            </Label>
          </children>
       </GridPane>
-      <Label layoutX="10.0" layoutY="10.0" prefHeight="29.0" prefWidth="335.0" text="Welcome to your Garage">
+      <Label layoutX="10.0" layoutY="8.0" prefHeight="36.0" prefWidth="335.0" text="Welcome to your Garage">
          <font>
             <Font size="20.0" />
          </font>
