@@ -57,10 +57,12 @@ public class StoreController extends ScreenController {
     private Label PartsOwnedLabel;
     @FXML
     private Label warningLabel2;
+    private Cars selectedCar;
 
     public void initialize() {
         warningLabel2.setVisible(false);
         moneyLabel.setText(getPlayer().getMoney()+"");
+        selectedCar = getPlayer().getAvailableCars().get(3);
         List<Button> partsButtons = List.of(handelingPartButton,reliabilityPartButton,speedPartButton,fuelEfficencyPartButton);
         List<Button> carButtons = List.of(mcSpeedyButton,sallyButton,tomButton,rustyButton);
         for (int i = 0; i < carButtons.size(); i++) {
@@ -71,16 +73,26 @@ public class StoreController extends ScreenController {
             int buttonIndex = i;
             partsButtons.get(i).setOnAction(event -> onPartButtonClicked(partsButtons, buttonIndex));
         }
+        BuyButton.setOnAction(event -> onBuyClicked());
     }
-
+    public void onBuyClicked() {
+        selectedCar.buy(getPlayer());
+        moneyLabel.setText(getPlayer().getMoney()+"");
+    }
     private void onCarButtonClicked(List<Button> carButtons, int carIndex) {
         updateCarStats(getPlayer().getAvailableCars().get(carIndex));
+        selectedCar = getPlayer().getAvailableCars().get(carIndex);
         if (getPlayer().myCars.contains(getPlayer().getAvailableCars().get(carIndex))) {
             warningLabel2.setVisible(true);
-            BuyButton.setDisable(false);
-        }
-        if (getPlayer().getAvailableCars().get(carIndex).getCost() > getPlayer().getMoney()){
             BuyButton.setDisable(true);
+        }
+        else if (getPlayer().getAvailableCars().get(carIndex).getCost() > getPlayer().getMoney()){
+            BuyButton.setDisable(true);
+            warningLabel2.setVisible(false);
+        }
+        else {
+            BuyButton.setDisable(false);
+            warningLabel2.setVisible(false);
         }
     }
 

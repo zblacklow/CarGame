@@ -75,10 +75,11 @@ public class Player {
         return myParts;
     }
 
-     public void onSetupComplete(String name, int seasonLength, String difficulty) {
+     public void onSetupComplete(String name, int seasonLength, String difficulty, int money) {
         this.name = name;
         this.seasonLength = seasonLength;
         this.difficulty = difficulty;
+        this.money = money;
         navigator.launchStoreScreen(this);
      }
 
