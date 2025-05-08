@@ -7,7 +7,7 @@ package seng201.team0.models;
 
 public class FuelEfficiencyPart extends Parts {
     public FuelEfficiencyPart() {
-        super("Fuel Efficiency Tuner", "fuelEconomy", 5, 150);
+        super("Fuel Tuner", "fuelEconomy", 10, 1050);
     }
     @Override
     public void addValue(Cars car) {

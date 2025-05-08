@@ -60,12 +60,16 @@ public class StoreController extends ScreenController {
 
     public void initialize() {
         warningLabel2.setVisible(false);
-        moneyLabel.setText(getPlayer().getMoney());
+        moneyLabel.setText(getPlayer().getMoney()+"");
         List<Button> partsButtons = List.of(handelingPartButton,reliabilityPartButton,speedPartButton,fuelEfficencyPartButton);
         List<Button> carButtons = List.of(mcSpeedyButton,sallyButton,tomButton,rustyButton);
         for (int i = 0; i < carButtons.size(); i++) {
             int buttonIndex = i; // variables used within lambdas must be final
             carButtons.get(i).setOnAction(event -> onCarButtonClicked(carButtons, buttonIndex));
+        }
+        for (int i = 0; i < partsButtons.size(); i++) {
+            int buttonIndex = i;
+            partsButtons.get(i).setOnAction(event -> onPartButtonClicked(partsButtons, buttonIndex));
         }
     }
 
@@ -75,15 +79,18 @@ public class StoreController extends ScreenController {
             warningLabel2.setVisible(true);
             BuyButton.setDisable(false);
         }
+        if (getPlayer().getAvailableCars().get(carIndex).getCost() > getPlayer().getMoney()){
+            BuyButton.setDisable(true);
+        }
     }
 
     private void updateCarStats(Cars car) {
         CarNameLabel.setText(car.getName());
-        ReliabilityLabel.setText(car.getReliability());
-        FuelEfficencyLabel.setText(car.getFuelEfficency());
-        SpeedLabel.setText(car.getSpeed());
-        HandelingLabel.setText(car.getHandling());
-        CostLabel.setText(car.getCost());
+        ReliabilityLabel.setText(car.getReliability()+"");
+        FuelEfficencyLabel.setText(car.getFuelEfficency()+"");
+        SpeedLabel.setText(car.getSpeed()+"");
+        HandelingLabel.setText(car.getHandling()+"");
+        CostLabel.setText(car.getCost()+"");
     }
 
     private void onPartButtonClicked(List<Button> partsButtons, int partIndex) {
@@ -93,9 +100,9 @@ public class StoreController extends ScreenController {
     private void updatePartsStats(Parts parts) {
         PartNameLabel.setText(parts.getName());
         UpgradeTypeLabel.setText(parts.getUpgradeType());
-        PartValueLabel.setText(parts.getValue());
         PartsOwnedLabel.setText(getPlayer().getMyParts().get(parts).toString());
-        CostLabel.setText(parts.getCost());
+        PartValueLabel.setText(parts.getValue()+"");
+        CostLabel.setText(parts.getCost()+"");
     }
 
     public StoreController(Player player)

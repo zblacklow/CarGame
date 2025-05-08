@@ -7,7 +7,7 @@ package seng201.team0.models;
 
 public class ReliabilityPart extends Parts {
     public ReliabilityPart() {
-        super("Durability Kit", "reliability", 5, 100);
+        super("Durability Kit", "reliability", 5, 600);
     }
     @Override
     public void addValue(Cars car) {
