@@ -58,6 +58,7 @@ public class StoreController extends ScreenController {
     @FXML
     private Label warningLabel2;
     private Cars selectedCar;
+    private Parts selectedPart;
 
     public void initialize() {
         warningLabel2.setVisible(false);
@@ -76,7 +77,15 @@ public class StoreController extends ScreenController {
         BuyButton.setOnAction(event -> onBuyClicked());
     }
     public void onBuyClicked() {
-        selectedCar.buy(getPlayer());
+        if (BuyButton.getText().equals("BUY CAR!")) {
+            selectedCar.buy(getPlayer());
+            moneyLabel.setText(getPlayer().getMoney()+"");
+        }
+        else {
+            selectedPart.buy(getPlayer());
+            PartsOwnedLabel.setText(getPlayer().getMyParts().get(selectedPart).toString());
+        }
+        BuyButton.setDisable(true);
         moneyLabel.setText(getPlayer().getMoney()+"");
     }
     private void onCarButtonClicked(List<Button> carButtons, int carIndex) {
@@ -110,6 +119,7 @@ public class StoreController extends ScreenController {
         updatePartsStats(getPlayer().getAvailableParts().get(partIndex));
         warningLabel2.setVisible(false);
         BuyButton.setText("BUY PART!");
+        selectedPart = getPlayer().getAvailableParts().get(partIndex);
         if (getPlayer().getAvailableParts().get(partIndex).getCost() > getPlayer().getMoney()){
             BuyButton.setDisable(true);
         }
@@ -122,7 +132,7 @@ public class StoreController extends ScreenController {
         PartNameLabel.setText(parts.getName());
         UpgradeTypeLabel.setText(parts.getUpgradeType());
         PartValueLabel.setText(parts.getValue()+"");
-        //need to add amount owned
+        PartsOwnedLabel.setText(getPlayer().getMyParts().get(parts).toString());
         CostLabel.setText(parts.getCost()+"");
     }
 
