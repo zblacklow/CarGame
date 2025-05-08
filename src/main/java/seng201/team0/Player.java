@@ -18,7 +18,7 @@ public class Player {
     public String difficulty;
     private final ScreenNavigator navigator;
     private List<Cars> availibleCars = List.of(new GreatCar(), new GoodishCar(), new BadishCar(), new PoorCar());
-
+    private List<Parts> availibleParts = List.of(new HandlingPart(), new ReliabilityPart(), new SpeedPart(), new FuelEfficiencyPart());
     public String getName(){
         return name;
     }
@@ -58,7 +58,6 @@ public class Player {
     public ScreenNavigator getNavigator(){
         return navigator;
     }
-
 
     public Player(ScreenNavigator navigator) {
         this.navigator = navigator;
