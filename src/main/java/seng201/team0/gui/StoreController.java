@@ -94,7 +94,7 @@ public class StoreController extends ScreenController {
         PartNameLabel.setText(parts.getName());
         UpgradeTypeLabel.setText(parts.getUpgradeType());
         PartValueLabel.setText(parts.getValue());
-        //need to add amount owned
+        PartsOwnedLabel.setText(getPlayer().getMyParts().get(parts).toString());
         CostLabel.setText(parts.getCost());
     }
 

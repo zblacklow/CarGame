@@ -71,6 +71,9 @@ public class Player {
     public List<Parts> getAvailableParts() {
         return availibleParts;
     }
+    public Dictionary<Parts, Integer> getMyParts() {
+        return myParts;
+    }
 
      public void onSetupComplete(String name, int seasonLength, String difficulty) {
         this.name = name;
