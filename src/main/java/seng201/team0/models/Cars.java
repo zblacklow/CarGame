@@ -56,20 +56,20 @@ public class Cars {
     public String getName() {
         return name;
     }
-    public String getSpeed() {
-        return speed+"";
+    public int getSpeed() {
+        return speed;
     }
-    public String getHandling() {
-        return handling+"";
+    public int getHandling() {
+        return handling;
     }
-    public String getReliability() {
-        return reliability+ "";
+    public int getReliability() {
+        return reliability;
     }
-    public String getFuelEfficency() {
-        return fuelEconomy+"";
+    public int getFuelEfficency() {
+        return fuelEconomy;
     }
-    public String getCost() {
-        return cost+"";
+    public int getCost() {
+        return cost;
     }
 
     public static void main(String[] args) {

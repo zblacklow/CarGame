@@ -46,11 +46,11 @@ public class Parts {
     public String getUpgradeType() {
         return upgradeType;
     }
-    public String getValue() {
-        return value+"";
+    public int getValue() {
+        return value;
     }
-    public String getCost() {
-        return cost+"";
+    public int getCost() {
+        return cost;
     }
 
 
