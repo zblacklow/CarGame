@@ -82,6 +82,7 @@ public class StoreController extends ScreenController {
     private void onCarButtonClicked(List<Button> carButtons, int carIndex) {
         updateCarStats(getPlayer().getAvailableCars().get(carIndex));
         selectedCar = getPlayer().getAvailableCars().get(carIndex);
+        BuyButton.setText("BUY CAR!");
         if (getPlayer().myCars.contains(getPlayer().getAvailableCars().get(carIndex))) {
             warningLabel2.setVisible(true);
             BuyButton.setDisable(true);
@@ -107,13 +108,21 @@ public class StoreController extends ScreenController {
 
     private void onPartButtonClicked(List<Button> partsButtons, int partIndex) {
         updatePartsStats(getPlayer().getAvailableParts().get(partIndex));
+        warningLabel2.setVisible(false);
+        BuyButton.setText("BUY PART!");
+        if (getPlayer().getAvailableParts().get(partIndex).getCost() > getPlayer().getMoney()){
+            BuyButton.setDisable(true);
+        }
+        else {
+            BuyButton.setDisable(false);
+        }
     }
 
     private void updatePartsStats(Parts parts) {
         PartNameLabel.setText(parts.getName());
         UpgradeTypeLabel.setText(parts.getUpgradeType());
-        PartsOwnedLabel.setText(getPlayer().getMyParts().get(parts).toString());
         PartValueLabel.setText(parts.getValue()+"");
+        //need to add amount owned
         CostLabel.setText(parts.getCost()+"");
     }
 
