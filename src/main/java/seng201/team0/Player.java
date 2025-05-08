@@ -64,8 +64,12 @@ public class Player {
         navigator.launchSetupScreen(this);
     }
      public List<Cars> getAvailableCars() {
-        return availibleCars;
+             return availibleCars;
      }
+    public List<Parts> getAvailableParts() {
+        return availibleParts;
+    }
+
      public void onSetupComplete(String name, int seasonLength, String difficulty) {
         this.name = name;
         this.seasonLength = seasonLength;
