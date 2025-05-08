@@ -68,7 +68,7 @@ public class StoreController extends ScreenController {
             carButtons.get(i).setOnAction(event -> onCarButtonClicked(carButtons, buttonIndex));
         }
     }
-    //this is from the tutorial but i got confused and went home
+
     private void onCarButtonClicked(List<Button> carButtons, int carIndex) {
         updateCarStats(getPlayer().getAvailableCars().get(carIndex));
         if (getPlayer().myCars.contains(getPlayer().getAvailableCars().get(carIndex))) {
@@ -87,7 +87,7 @@ public class StoreController extends ScreenController {
     }
 
     private void onPartButtonClicked(List<Button> partsButtons, int partIndex) {
-        updateCarStats(getPlayer().getAvailableParts().get(partIndex));
+        updatePartsStats(getPlayer().getAvailableParts().get(partIndex));
     }
 
     private void updatePartsStats(Parts parts) {
