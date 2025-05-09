@@ -52,6 +52,8 @@ public class GarageController extends ScreenController{
     private Button shopButton;
     @FXML
     private Label moneyLabel;
+    @FXML
+    private Label currentCarLabel;
 
     private Cars clickedCar;
     private Parts selectedPart;
@@ -59,15 +61,13 @@ public class GarageController extends ScreenController{
     public void initialize() {
         moneyLabel.setText(getPlayer().getMoney()+"");
         clickedCar = getPlayer().getAvailableCars().get(3);
+        currentCarLabel.setText(getPlayer().getSelectedCar().getName());
         List<Button> partsButtons = List.of(handelingPartButton,reliabilityPartButton,speedPartButton,fuelEfficencyPartButton);
         List<Button> carButtons = List.of(mcSpeedyButton,sallyButton,tomButton,rustyButton);
-
         for (int i = 0; i < carButtons.size(); i++) {
             int buttonIndex = i; // variables used within lambdas must be final
             carButtons.get(i).setOnAction(event -> onCarButtonClicked(carButtons, buttonIndex));
-            if (getPlayer().myCars.contains(getPlayer().getAvailableCars().get(i))) {
-                carButtons.get(i).setVisible(true);
-            }
+            carButtons.get(i).setVisible(getPlayer().myCars.contains(getPlayer().getAvailableCars().get(i)));
         }
         for (int i = 0; i < partsButtons.size(); i++) {
             int buttonIndex = i;
@@ -101,12 +101,7 @@ public class GarageController extends ScreenController{
     private void onPartButtonClicked(List<Button> partsButtons, int partIndex) {
         updatePartsStats(getPlayer().getAvailableParts().get(partIndex));
         selectedPart = getPlayer().getAvailableParts().get(partIndex);
-        if (getPlayer().getMyParts().get(selectedPart) == 0){
-            upgradeButton.setDisable(true);
-        }
-        else {
-            upgradeButton.setDisable(false);
-        }
+        upgradeButton.setDisable(getPlayer().getMyParts().get(selectedPart) == 0);
     }
 
     private void updatePartsStats(Parts parts) {
@@ -115,11 +110,13 @@ public class GarageController extends ScreenController{
     }
 
     public void onSelectCarButtonClicked() {
-        getPlayer().selectedCar = clickedCar;
+        getPlayer().setSelectedCar(clickedCar);
     }
 
     public void onUpgradeButtonClicked() {
         clickedCar.addUpgrade(selectedPart);
+        updateCarStats(clickedCar);
+        updatePartsStats(selectedPart);
     }
 
     public GarageController(Player player)

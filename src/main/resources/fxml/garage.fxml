@@ -61,7 +61,7 @@
                   <Font size="18.0" />
                </font>
             </Label>
-            <Label fx:id="partCountLabel" prefHeight="36.0" prefWidth="94.0" text="0" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="BOTTOM">
+            <Label fx:id="PartsOwnedLabel" prefHeight="36.0" prefWidth="94.0" text="0" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="BOTTOM">
                <font>
                   <Font size="18.0" />
                </font>
@@ -266,6 +266,8 @@
                   <Insets bottom="15.0" right="60.0" />
                </GridPane.margin>
             </Label>
+            <Label prefHeight="45.0" prefWidth="81.0" text="currently driving: " textAlignment="CENTER" wrapText="true" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="3" GridPane.valignment="TOP" />
+            <Label fx:id="currentCarLabel" prefHeight="18.0" prefWidth="76.0" text="Car" wrapText="true" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="3" />
          </children>
       </GridPane>
       <Label layoutX="10.0" layoutY="8.0" prefHeight="36.0" prefWidth="335.0" text="Welcome to your Garage">
