@@ -37,12 +37,13 @@ public class Cars {
         this.cost = cost;
         this.fuel = 100;
     }
-    public void addUpgrade(Parts parts) {
+    public void addUpgrade(Parts parts, Player player) {
         // takes the part, finds what it upgrades, adds upgrade amount to variable unless it'll go over 100%.
         // prints error - asks to sell, or if works adds to upgrade list.
-
         upgrades.add(parts);
         parts.addValue(this);
+        player.getMyParts().put(parts, player.getMyParts().get(parts) - 1);
+
     }
     public void buy(Player player) {
         if (player.money >= cost) {
@@ -81,10 +82,7 @@ public class Cars {
     }
 
     public static void main(String[] args) {
-        Cars car = new GoodishCar();
-        HandlingPart part = new HandlingPart();
-        car.addUpgrade(part);
-        System.out.println(car.getHandling());
+
     }
 
 

@@ -59,8 +59,9 @@ public class GarageController extends ScreenController{
     private Parts selectedPart;
 
     public void initialize() {
+        updateCarStats(getPlayer().getSelectedCar());
         moneyLabel.setText(getPlayer().getMoney()+"");
-        clickedCar = getPlayer().getAvailableCars().get(3);
+        clickedCar = getPlayer().getSelectedCar();
         currentCarLabel.setText(getPlayer().getSelectedCar().getName());
         List<Button> partsButtons = List.of(handelingPartButton,reliabilityPartButton,speedPartButton,fuelEfficencyPartButton);
         List<Button> carButtons = List.of(mcSpeedyButton,sallyButton,tomButton,rustyButton);
@@ -114,9 +115,11 @@ public class GarageController extends ScreenController{
     }
 
     public void onUpgradeButtonClicked() {
-        clickedCar.addUpgrade(selectedPart);
+        clickedCar.addUpgrade(selectedPart, getPlayer());
         updateCarStats(clickedCar);
         updatePartsStats(selectedPart);
+        getPlayer().getMyParts().get(selectedPart);
+        upgradeButton.setDisable(true);
     }
 
     public GarageController(Player player)

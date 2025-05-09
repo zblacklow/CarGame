@@ -12,5 +12,6 @@ public class HandlingPart extends Parts {
     @Override
     public void addValue(Cars car) {
         car.handling += value;
+
     }
 }
