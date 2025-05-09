@@ -37,6 +37,9 @@ public class ScreenNavigator {
         ScreenController controller = new StoreController(player);
         launchScreen(controller);
     }
+    public void launchHomeScreen(Player player) {
+        ScreenController controller = new HomeController(player);
+    }
 
     private void launchScreen(ScreenController controller) {
         try {

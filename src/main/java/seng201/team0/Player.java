@@ -89,5 +89,8 @@ public class Player {
         this.money = money;
         navigator.launchStoreScreen(this);
      }
+     public void onHomeClicked() {
+        navigator.launchHomeScreen(this);
+     }
 
 }

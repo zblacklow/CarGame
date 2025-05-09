@@ -76,6 +76,10 @@ public class StoreController extends ScreenController {
         }
         BuyButton.setOnAction(event -> onBuyClicked());
     }
+    @FXML
+    public void onHomeButtonClicked() {
+        getPlayer().onHomeClicked();
+    }
     public void onBuyClicked() {
         if (BuyButton.getText().equals("BUY CAR!")) {
             selectedCar.buy(getPlayer());
