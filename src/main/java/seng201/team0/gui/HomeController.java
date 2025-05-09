@@ -28,6 +28,8 @@ public class HomeController extends ScreenController{
         racesRemainingLabel.setText(getPlayer().getRacesLeft()+ "");
         selectedCarLabel.setText(getPlayer().getSelectedCar().getName());
         shopButton.setOnAction(event -> {getPlayer().getNavigator().launchStoreScreen(getPlayer());});
+        garageButton.setOnAction(event -> {getPlayer().getNavigator().launchGarageScreen(getPlayer());});
+
     }
     public HomeController(Player player)
     {
