@@ -28,7 +28,7 @@ public class Player {
         for (Parts part : availibleParts) {
             myParts.put(part, 0);
         }
-        availableRaces = List.of(new Race(3,100,100));
+        availableRaces = List.of(new Race(3,100,100), new Race(4,100,100), new Race(5,100,100));
         this.navigator = navigator;
         navigator.launchSetupScreen(this);
 

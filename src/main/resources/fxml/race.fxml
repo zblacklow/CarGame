@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fxml.Race">
+   <children>
+      <ImageView fitHeight="122.0" fitWidth="156.0" layoutX="23.0" layoutY="26.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/beachrace.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="118.0" fitWidth="156.0" layoutX="222.0" layoutY="26.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/dessertrace.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="104.0" fitWidth="156.0" layoutX="413.0" layoutY="26.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/hillsrace.png" />
+         </image>
+      </ImageView>
+      <Label layoutX="65.0" layoutY="137.0" text="Race 1">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="274.0" layoutY="137.0" text="Race 2">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="465.0" layoutY="137.0" text="Race 3">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="56.0" layoutY="158.0" prefHeight="65.0" prefWidth="70.0" text="Entries:  Prize Money: Hours" wrapText="true" />
+      <Label layoutX="265.0" layoutY="158.0" prefHeight="65.0" prefWidth="70.0" text="Entries:  Prize Money: Hours" wrapText="true" />
+      <Label layoutX="448.0" layoutY="158.0" prefHeight="65.0" prefWidth="70.0" text="Entries:  Prize Money: Hours" wrapText="true" />
+      <Label layoutX="47.0" layoutY="247.0" text="Routes" />
+   </children>
+</AnchorPane>
