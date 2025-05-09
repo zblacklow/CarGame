@@ -85,6 +85,7 @@ public class Player {
      public void onSetupComplete(String name, int seasonLength, String difficulty, int money) {
         this.name = name;
         this.seasonLength = seasonLength;
+        this.racesLeft = seasonLength;
         this.difficulty = difficulty;
         this.money = money;
         navigator.launchStoreScreen(this);
