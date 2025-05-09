@@ -57,11 +57,20 @@ public class StoreController extends ScreenController {
     private Label PartsOwnedLabel;
     @FXML
     private Label warningLabel2;
+    @FXML
+    private Label warningLabel3;
     private Cars selectedCar;
     private Parts selectedPart;
 
     public void initialize() {
+        if (getPlayer().getMyCars().isEmpty()) {
+            homeButton.setDisable(true);
+        }
+        else {
+            warningLabel3.setVisible(false);
+        }
         warningLabel2.setVisible(false);
+        BuyButton.setDisable(true);
         moneyLabel.setText(getPlayer().getMoney()+"");
         selectedCar = getPlayer().getAvailableCars().get(3);
         List<Button> partsButtons = List.of(handelingPartButton,reliabilityPartButton,speedPartButton,fuelEfficencyPartButton);
@@ -84,6 +93,9 @@ public class StoreController extends ScreenController {
         if (BuyButton.getText().equals("BUY CAR!")) {
             selectedCar.buy(getPlayer());
             moneyLabel.setText(getPlayer().getMoney()+"");
+            homeButton.setDisable(false);
+            warningLabel3.setVisible(false);
+            getPlayer().setSelectedCar(selectedCar);
         }
         else {
             selectedPart.buy(getPlayer());
@@ -99,6 +111,7 @@ public class StoreController extends ScreenController {
         if (getPlayer().myCars.contains(getPlayer().getAvailableCars().get(carIndex))) {
             warningLabel2.setVisible(true);
             BuyButton.setDisable(true);
+            getPlayer().setSelectedCar(getPlayer().getAvailableCars().get(carIndex));
         }
         else if (getPlayer().getAvailableCars().get(carIndex).getCost() > getPlayer().getMoney()){
             BuyButton.setDisable(true);

@@ -3,6 +3,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
@@ -34,9 +35,14 @@
             <Insets right="10.0" top="10.0" />
          </padding>
       </Label>
-      <ImageView fx:id="carImage" fitHeight="188.0" fitWidth="279.0" layoutX="161.0" layoutY="107.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="carImage" fitHeight="188.0" fitWidth="279.0" layoutX="161.0" layoutY="107.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/race.png" />
+         </image></ImageView>
       <Label layoutX="15.0" layoutY="42.0" prefHeight="43.0" prefWidth="106.0" text="Season Length Races Remaining " wrapText="true" />
       <Label fx:id="seasonLengthLabel" layoutX="121.0" layoutY="47.0" text="Label" />
       <Label fx:id="racesRemainingLabel" layoutX="121.0" layoutY="64.0" text="Label" />
+      <Label layoutX="218.0" layoutY="77.0" text="You are racing with " />
+      <Label fx:id="selectedCarLabel" layoutX="328.0" layoutY="77.0" text="Label" />
    </children>
 </AnchorPane>

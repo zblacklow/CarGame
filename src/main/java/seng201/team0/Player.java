@@ -81,6 +81,9 @@ public class Player {
     public Dictionary<Parts, Integer> getMyParts() {
         return myParts;
     }
+    public List<Cars> getMyCars() {
+        return myCars;
+    }
 
      public void onSetupComplete(String name, int seasonLength, String difficulty, int money) {
         this.name = name;

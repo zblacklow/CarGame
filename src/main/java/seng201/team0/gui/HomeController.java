@@ -20,10 +20,13 @@ public class HomeController extends ScreenController{
     private Label seasonLengthLabel;
     @FXML
     private Label racesRemainingLabel;
+    @FXML
+    private Label selectedCarLabel;
     public void initialize() {
         moneyLabel.setText(getPlayer().getMoney() + "");
         seasonLengthLabel.setText(getPlayer().getSeasonLength() + "");
         racesRemainingLabel.setText(getPlayer().getRacesLeft()+ "");
+        selectedCarLabel.setText(getPlayer().getSelectedCar().getName());
         shopButton.setOnAction(event -> {getPlayer().getNavigator().launchStoreScreen(getPlayer());});
     }
     public HomeController(Player player)
