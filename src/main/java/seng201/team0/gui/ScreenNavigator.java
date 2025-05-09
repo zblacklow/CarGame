@@ -42,6 +42,11 @@ public class ScreenNavigator {
         launchScreen(controller);
     }
 
+    public void launchGarageScreen(Player player) {
+        ScreenController controller = new GarageController(player);
+        launchScreen(controller);
+    }
+
     private void launchScreen(ScreenController controller) {
         try {
             FXMLLoader setupLoader = new FXMLLoader(getClass().getResource(controller.getFxmlFile()));

@@ -74,7 +74,9 @@ public class StoreController extends ScreenController {
             int buttonIndex = i;
             partsButtons.get(i).setOnAction(event -> onPartButtonClicked(partsButtons, buttonIndex));
         }
+
         BuyButton.setOnAction(event -> onBuyClicked());
+        garageButton.setOnAction(event -> {getPlayer().getNavigator().launchGarageScreen(getPlayer());});
     }
     @FXML
     public void onHomeButtonClicked() {

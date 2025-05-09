@@ -25,6 +25,8 @@ public class HomeController extends ScreenController{
         seasonLengthLabel.setText(getPlayer().getSeasonLength() + "");
         racesRemainingLabel.setText(getPlayer().getRacesLeft()+ "");
         shopButton.setOnAction(event -> {getPlayer().getNavigator().launchStoreScreen(getPlayer());});
+        garageButton.setOnAction(event -> {getPlayer().getNavigator().launchGarageScreen(getPlayer());});
+
     }
     public HomeController(Player player)
     {
