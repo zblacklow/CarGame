@@ -1,0 +1,43 @@
+package seng201.team0.gui;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import seng201.team0.Player;
+import seng201.team0.models.Cars;
+import seng201.team0.models.Parts;
+
+import java.util.List;
+public class HomeController extends ScreenController{
+    @FXML
+    private Button startButton;
+    @FXML
+    private Button shopButton;
+    @FXML
+    private Button garageButton;
+    @FXML
+    private Label moneyLabel;
+    @FXML
+    private Label seasonLengthLabel;
+    @FXML
+    private Label racesRemainingLabel;
+    public void initialize() {
+        moneyLabel.setText(getPlayer().getMoney() + "");
+        seasonLengthLabel.setText(getPlayer().getSeasonLength() + "");
+        racesRemainingLabel.setText(getPlayer().getRacesLeft()+ "");
+        shopButton.setOnAction(event -> {getPlayer().getNavigator().launchStoreScreen(getPlayer());});
+    }
+    public HomeController(Player player)
+    {
+        super(player);
+    }
+    @Override
+    protected String getFxmlFile() {
+        return "/fxml/home.fxml";
+    }
+
+    @Override
+    protected String getTitle() {
+        return "Home";
+    }
+}
+
