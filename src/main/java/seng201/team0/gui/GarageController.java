@@ -77,6 +77,7 @@ public class GarageController extends ScreenController{
         shopButton.setOnAction(event -> {getPlayer().getNavigator().launchStoreScreen(getPlayer());});
         selectCarButton.setOnAction(event -> {onSelectCarButtonClicked();});
         upgradeButton.setOnAction(event -> {onUpgradeButtonClicked();});
+        sellButton.setOnAction(event -> {onSellButtonClicked();});
     }
 
     @FXML
@@ -87,8 +88,14 @@ public class GarageController extends ScreenController{
     private void onCarButtonClicked(List<Button> carButtons, int carIndex) {
         updateCarStats(getPlayer().getAvailableCars().get(carIndex));
         clickedCar = getPlayer().getAvailableCars().get(carIndex);
+        sellButton.setText("Sell Car?");
         if (getPlayer().selectedCar.equals(clickedCar)) {
             selectCarButton.setDisable(true);
+        }
+        if (getPlayer().myCars.size() == 1) {
+            sellButton.setDisable(true);
+        }else{
+            sellButton.setDisable(false);
         }
     }
     private void updateCarStats(Cars car) {
@@ -102,7 +109,14 @@ public class GarageController extends ScreenController{
     private void onPartButtonClicked(List<Button> partsButtons, int partIndex) {
         updatePartsStats(getPlayer().getAvailableParts().get(partIndex));
         selectedPart = getPlayer().getAvailableParts().get(partIndex);
-        upgradeButton.setDisable(getPlayer().getMyParts().get(selectedPart) == 0);
+        sellButton.setText("Sell Part?");
+        if (getPlayer().getMyParts().get(selectedPart) == 0) {
+            upgradeButton.setDisable(true);
+            sellButton.setDisable(true);
+        }else {
+            sellButton.setDisable(false);
+            upgradeButton.setDisable(false);
+        }
     }
 
     private void updatePartsStats(Parts parts) {
@@ -120,6 +134,19 @@ public class GarageController extends ScreenController{
         updatePartsStats(selectedPart);
         getPlayer().getMyParts().get(selectedPart);
         upgradeButton.setDisable(true);
+    }
+
+    public void onSellButtonClicked() {
+        if (sellButton.getText().equals("Sell Car?")) {
+            clickedCar.sell(getPlayer());
+            moneyLabel.setText(getPlayer().getMoney()+"");
+            sellButton.setDisable(true);
+        }
+        else {
+            selectedPart.sell(getPlayer());
+            PartsOwnedLabel.setText(getPlayer().getMyParts().get(selectedPart).toString());
+        }
+        moneyLabel.setText(getPlayer().getMoney()+"");
     }
 
     public GarageController(Player player)
