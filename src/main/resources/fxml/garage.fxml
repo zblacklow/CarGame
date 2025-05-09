@@ -245,6 +245,27 @@
                   <Insets bottom="8.0" />
                </GridPane.margin>
             </Label>
+            <Button mnemonicParsing="false" text="Sell" GridPane.columnIndex="1" GridPane.rowIndex="3" GridPane.valignment="BOTTOM">
+               <GridPane.margin>
+                  <Insets bottom="12.0" left="11.0" />
+               </GridPane.margin>
+            </Button>
+            <Label fx:id="CostLabel" text="3000" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM">
+               <font>
+                  <Font size="15.0" />
+               </font>
+               <GridPane.margin>
+                  <Insets bottom="15.0" />
+               </GridPane.margin>
+            </Label>
+            <Label alignment="CENTER_RIGHT" text="\$" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM">
+               <font>
+                  <Font size="15.0" />
+               </font>
+               <GridPane.margin>
+                  <Insets bottom="15.0" right="60.0" />
+               </GridPane.margin>
+            </Label>
          </children>
       </GridPane>
       <Label layoutX="10.0" layoutY="8.0" prefHeight="36.0" prefWidth="335.0" text="Welcome to your Garage">
