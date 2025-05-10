@@ -21,8 +21,7 @@ public class Player {
     private List<Cars> availibleCars = List.of(new GreatCar(), new GoodishCar(), new BadishCar(), new PoorCar());
     private List<Parts> availibleParts = List.of(new HandlingPart(), new ReliabilityPart(), new SpeedPart(), new FuelEfficiencyPart());
     private List<Race> availableRaces;
-
-
+    private Race currentRace;
 
     public Player(ScreenNavigator navigator) {
         for (Parts part : availibleParts) {
@@ -92,6 +91,13 @@ public class Player {
     }
     public List<Race> getAvailableRaces() {
         return availableRaces;
+    }
+
+    public void setCurrentRace(Race currentRace) {
+        this.currentRace = currentRace;
+    }
+    public Race getCurrentRace() {
+        return currentRace;
     }
 
      public void onSetupComplete(String name, int seasonLength, String difficulty, int money) {
