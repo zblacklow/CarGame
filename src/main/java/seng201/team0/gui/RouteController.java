@@ -59,6 +59,11 @@ public class RouteController extends ScreenController{
         startButton.setOnAction(event -> {onStartButtonClicked();});
     }
 
+    @FXML
+    public void onHomeButtonClicked() {
+        getPlayer().onHomeClicked();
+    }
+
     public void onRaceButtonClicked(List<Button> raceButtons, int buttonIndex) {
         selectedRace = getPlayer().getAvailableRaces().get(buttonIndex);
         route1Button.setDisable(false);
@@ -72,7 +77,7 @@ public class RouteController extends ScreenController{
 
     public void updateRouteStats(Route route) {
         routeDiscriptionLabel.setText(route.getDescription());
-        routeDistanceLabel.setText(route.getDistance()+"Km");
+        routeDistanceLabel.setText(route.getDistance()+" km");
         routeFuelStopsLabel.setText(route.getFuelStops()+"");
         routeDifficultyLabel.setText(route.getDifficulty()+"");
     }
@@ -80,7 +85,7 @@ public class RouteController extends ScreenController{
     public void onStartButtonClicked() {
         getPlayer().setCurrentRace(selectedRace);
         getPlayer().setCurrentRoute(selectedRoute);
-        getPlayer().getNavigator().launchGarageScreen(getPlayer());
+        getPlayer().getNavigator().launchRaceScreen(getPlayer());
     }
 
     public RouteController(Player player)
