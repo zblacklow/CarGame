@@ -46,6 +46,10 @@ public class ScreenNavigator {
         ScreenController controller = new GarageController(player);
         launchScreen(controller);
     }
+    public void launchRouteScreen(Player player) {
+        ScreenController controller = new RouteController(player);
+        launchScreen(controller);
+    }
 
     private void launchScreen(ScreenController controller) {
         try {

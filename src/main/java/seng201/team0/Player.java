@@ -28,11 +28,9 @@ public class Player {
         for (Parts part : availibleParts) {
             myParts.put(part, 0);
         }
-        availableRaces = List.of(new Race(3,100,100), new Race(4,100,100), new Race(5,100,100));
+        availableRaces = List.of(new Race(5,4,1500), new Race(7,3,2100), new Race(3,6,900));
         this.navigator = navigator;
         navigator.launchSetupScreen(this);
-
-
     }
 
     public String getName(){
@@ -91,6 +89,9 @@ public class Player {
     }
     public List<Cars> getMyCars() {
         return myCars;
+    }
+    public List<Race> getAvailableRaces() {
+        return availableRaces;
     }
 
      public void onSetupComplete(String name, int seasonLength, String difficulty, int money) {
