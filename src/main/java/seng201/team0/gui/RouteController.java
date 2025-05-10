@@ -46,6 +46,9 @@ public class RouteController extends ScreenController{
         startButton.setDisable(true);
         seasonLengthLabel.setText(getPlayer().getSeasonLength()+"");
         racesRemainingLabel.setText(getPlayer().getRacesLeft()+"");
+        for (Race race : getPlayer().getAvailableRaces()) {
+            race.setRoutes();
+        }
         List<Button> raceButtons = List.of(race1Button, race2Button, race3Button);
         List<Button> routeButtons = List.of(route1Button, route2Button);
         for (int i = 0; i < raceButtons.size(); i++) {
@@ -57,6 +60,7 @@ public class RouteController extends ScreenController{
             routeButtons.get(i).setOnAction(event -> {onRouteButtonClicked(routeButtons, buttonIndex);});
         }
         startButton.setOnAction(event -> {onStartButtonClicked();});
+        homeButton.setOnAction(event -> {getPlayer().getNavigator().launchHomeScreen(getPlayer());});
     }
 
     @FXML
