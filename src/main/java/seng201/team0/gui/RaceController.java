@@ -87,6 +87,7 @@ public class RaceController extends ScreenController{
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.show();
+        getPlayer().setRacesLeft(getPlayer().getRacesLeft() - 1);
         getPlayer().getNavigator().launchHomeScreen(getPlayer());
     }
     public RaceController(Player player)
