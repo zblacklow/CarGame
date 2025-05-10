@@ -9,7 +9,7 @@ public class RouteController extends ScreenController{
     }
     @Override
     protected String getFxmlFile() {
-        return "/fxml/Route.fxml";
+        return "/fxml/route.fxml";
     }
 
     @Override

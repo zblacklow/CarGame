@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.RouteController">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.RouteController">
    <children>
       <Button fx:id="race3Button" layoutX="411.0" layoutY="25.0" mnemonicParsing="false">
          <graphic>
@@ -78,7 +78,7 @@
       <Label fx:id="routeDistanceLabel" layoutX="362.0" layoutY="284.0" prefHeight="18.0" prefWidth="154.0" text="Distance" />
       <Label fx:id="routeFuelStopsLabel" layoutX="362.0" layoutY="301.0" prefHeight="18.0" prefWidth="154.0" text="Fuel Stops" />
       <Label fx:id="routeDifficultyLabel" layoutX="362.0" layoutY="320.0" prefHeight="18.0" prefWidth="154.0" text="Difficulty" />
-      <Button fx:id="homeButton" layoutX="508.0" layoutY="349.0" mnemonicParsing="false" onAction="#onHomeButtonClicked" text="Home">
+      <Button fx:id="homeButton" layoutX="508.0" layoutY="349.0" mnemonicParsing="false" text="Home">
          <font>
             <Font size="18.0" />
          </font>
