@@ -26,6 +26,7 @@ public class RaceController extends ScreenController{
                 raceImages.get(i).cancel();
             }
         }
+
         fuelProgressBar.setProgress((double) getPlayer().getSelectedCar().getFuel()/100);
 
     }
