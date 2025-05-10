@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.RouteController">
+   <children>
+      <ImageView fitHeight="122.0" fitWidth="156.0" layoutX="23.0" layoutY="26.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/beachrace.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="118.0" fitWidth="156.0" layoutX="222.0" layoutY="26.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/dessertrace.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="104.0" fitWidth="156.0" layoutX="413.0" layoutY="26.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/hillsrace.png" />
+         </image>
+      </ImageView>
+      <Label layoutX="65.0" layoutY="137.0" text="Race 1">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="274.0" layoutY="137.0" text="Race 2">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="465.0" layoutY="137.0" text="Race 3">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="23.0" layoutY="154.0" prefHeight="86.0" prefWidth="77.0" text="Entries:  Prize Money: Hours" wrapText="true" />
+      <Label layoutX="222.0" layoutY="158.0" prefHeight="86.0" prefWidth="77.0" text="Entries:  Prize Money: Hours" wrapText="true" />
+      <Label layoutX="413.0" layoutY="162.0" prefHeight="86.0" prefWidth="77.0" text="Entries:  Prize Money: Hours" wrapText="true" />
+      <Label layoutX="273.0" layoutY="236.0" text="Routes">
+         <font>
+            <Font size="18.0" />
+         </font></Label>
+      <Button layoutX="225.0" layoutY="349.0" mnemonicParsing="false" text="Start This Race!">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Button>
+      <Label layoutX="23.0" layoutY="5.0" text="Season Length :" />
+      <Label fx:id="seasonLengthLabel" layoutX="123.0" layoutY="5.0" text="10" />
+      <Label layoutX="434.0" layoutY="5.0" text="Races Remaining :" />
+      <Label fx:id="racesRemainingLabel" layoutX="555.0" layoutY="5.0" text="8" />
+      <Button layoutX="14.0" layoutY="261.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="96.0" text="Windy" />
+      <Button layoutX="14.0" layoutY="304.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="96.0" text="Medium" />
+   </children>
+</AnchorPane>

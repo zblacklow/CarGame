@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.HomeController">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.HomeController">
    <children>
       <Button fx:id="startButton" layoutX="258.0" layoutY="303.0" mnemonicParsing="false" text="START">
          <font>
@@ -39,10 +39,10 @@
          <image>
             <Image url="@../images/race.png" />
          </image></ImageView>
-      <Label layoutX="15.0" layoutY="42.0" prefHeight="43.0" prefWidth="106.0" text="Season Length Races Remaining " wrapText="true" />
+      <Label layoutY="43.0" prefHeight="43.0" prefWidth="122.0" text="Season Length Races Remaining " wrapText="true" />
       <Label fx:id="seasonLengthLabel" layoutX="121.0" layoutY="47.0" text="Label" />
       <Label fx:id="racesRemainingLabel" layoutX="121.0" layoutY="64.0" text="Label" />
-      <Label layoutX="218.0" layoutY="77.0" text="You are racing with " />
+      <Label layoutX="197.0" layoutY="77.0" text="You are racing with " />
       <Label fx:id="selectedCarLabel" layoutX="328.0" layoutY="77.0" text="Label" />
    </children>
 </AnchorPane>
