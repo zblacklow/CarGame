@@ -19,5 +19,14 @@ public class Race {
         Collections.shuffle(copy);
         routes = availableRoutes.subList(0, 2);
     }
+    public int getHours() {
+        return hours;
+    }
+    public int getEntries() {
+        return entries;
+    }
+    public int getPrizeMoney() {
+        return prizeMoney;
+    }
 
 }
