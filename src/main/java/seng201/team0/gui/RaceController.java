@@ -1,29 +1,25 @@
 package seng201.team0.gui;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.*;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
 import seng201.team0.Player;
-import seng201.team0.models.Cars;
-import seng201.team0.models.Parts;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class RaceController extends ScreenController{
     @FXML private ProgressBar raceProgressBar;
     @FXML private ProgressBar fuelProgressBar;
-    @FXML private Image race1Image;
-    @FXML private Image race2Image;
-    @FXML private Image race3Image;
+    @FXML private Label race1Label;
+    @FXML private Label race2Label;
+    @FXML private Label race3Label;
 
     public void initialize() {
-        List<Image> raceImages = List.of(race1Image, race2Image, race3Image);
+        List<Label> raceImages = List.of(race1Label, race2Label, race3Label);
         for (int i = 0; i < raceImages.size(); i++) {
             if (getPlayer().getAvailableRaces().indexOf(getPlayer().getCurrentRace()) != i) {
-                raceImages.get(i).cancel();
+                raceImages.get(i).setVisible(false);
             }
         }
 
