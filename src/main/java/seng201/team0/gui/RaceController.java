@@ -1,12 +1,17 @@
 package seng201.team0.gui;
 
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.ProgressBar;
-import javafx.scene.image.Image;
+import javafx.scene.control.Alert;
+import javafx.util.Duration;
 import seng201.team0.Player;
 
 import java.util.List;
+import java.util.Optional;
 
 public class RaceController extends ScreenController{
     @FXML private ProgressBar raceProgressBar;
@@ -15,6 +20,11 @@ public class RaceController extends ScreenController{
     @FXML private Label race2Label;
     @FXML private Label race3Label;
 
+    private Timeline timeline;
+    private int fuel = getPlayer().getSelectedCar().getFuel();
+    private double progress;
+    private int timepassed;
+
     public void initialize() {
         List<Label> raceImages = List.of(race1Label, race2Label, race3Label);
         for (int i = 0; i < raceImages.size(); i++) {
@@ -22,9 +32,62 @@ public class RaceController extends ScreenController{
                 raceImages.get(i).setVisible(false);
             }
         }
-
         fuelProgressBar.setProgress((double) getPlayer().getSelectedCar().getFuel()/100);
+        start();
 
+    }
+    public void start() {
+        timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> updateRace()));
+        timeline.setCycleCount(Timeline.INDEFINITE);
+        timeline.play();
+    }
+    public void updateRace() {
+        timepassed++;
+        if (fuel <= 0) {
+            timeline.stop();
+            showAlert("You're out of fuel");
+        }
+        progress += (double) getPlayer().getSelectedCar().getSpeed() /1000;
+        raceProgressBar.setProgress(progress);
+        fuel -= (1- getPlayer().getSelectedCar().getFuelEfficency() /100);
+        getPlayer().getSelectedCar().setFuel(fuel);
+        fuelProgressBar.setProgress((double) fuel/100);
+        if (progress >= 1) {
+            timeline.stop();
+            showAlert("Race ended");
+        }
+        if (timepassed % 10 == 0) {
+            refuel();
+        }
+    }
+    public void refuel() {
+        timeline.pause();
+            Platform.runLater(() -> {
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setTitle("Refuel");
+            alert.setHeaderText(null);
+            alert.setContentText("Do you want to refuel " + getPlayer().getSelectedCar().getName());
+            ButtonType yesButton = new ButtonType("Yes");
+            ButtonType noButton = new ButtonType("No");
+            alert.getButtonTypes().setAll(yesButton, noButton);
+            Optional<ButtonType> result = alert.showAndWait();
+            result.ifPresent(response -> {
+                    if (response == yesButton) {
+                        fuel = 100;
+                        getPlayer().getSelectedCar().setFuel(fuel);
+                        fuelProgressBar.setProgress((double) fuel / 100);
+                    }
+
+        });});
+        timeline.play();
+    }
+    public void showAlert(String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Message");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.show();
+        getPlayer().getNavigator().launchHomeScreen(getPlayer());
     }
     public RaceController(Player player)
     {
