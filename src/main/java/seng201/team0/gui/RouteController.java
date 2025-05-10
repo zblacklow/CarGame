@@ -70,8 +70,17 @@ public class RouteController extends ScreenController{
 
     public void onRaceButtonClicked(List<Button> raceButtons, int buttonIndex) {
         selectedRace = getPlayer().getAvailableRaces().get(buttonIndex);
+        raceButtons.get(buttonIndex).setStyle("-fx-background-color: #5dd5e8;");
         route1Button.setDisable(false);
         route2Button.setDisable(false);
+        selectedRoute = selectedRace.getRoutes().get(0);
+        startButton.setDisable(true);
+        updateRouteStats(selectedRoute);
+        for (int i = 0; i < raceButtons.size(); i++) {
+            if (i != buttonIndex) {
+                raceButtons.get(i).setStyle("-fx-background-color: #dfdfdf;");
+            }
+        }
     }
     public void onRouteButtonClicked(List<Button> routeButtons, int buttonIndex) {
         selectedRoute = selectedRace.getRoutes().get(buttonIndex);
