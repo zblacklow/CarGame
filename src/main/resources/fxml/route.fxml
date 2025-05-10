@@ -18,9 +18,9 @@
             </ImageView>
          </graphic>
       </Button>
-      <Button layoutX="220.0" layoutY="25.0" mnemonicParsing="false">
+      <Button fx:id="race2Button" layoutX="220.0" layoutY="25.0" mnemonicParsing="false">
          <graphic>
-            <ImageView fx:id="Race2Button" fitHeight="118.0" fitWidth="156.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="118.0" fitWidth="156.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../images/dessertrace.png" />
                </image>

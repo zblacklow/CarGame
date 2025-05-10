@@ -22,6 +22,7 @@ public class Player {
     private List<Parts> availibleParts = List.of(new HandlingPart(), new ReliabilityPart(), new SpeedPart(), new FuelEfficiencyPart());
     private List<Race> availableRaces;
     private Race currentRace;
+    private Route currentRoute;
 
     public Player(ScreenNavigator navigator) {
         for (Parts part : availibleParts) {
@@ -99,6 +100,13 @@ public class Player {
     public Race getCurrentRace() {
         return currentRace;
     }
+    public void setCurrentRoute(Route currentRoute) {
+        this.currentRoute = currentRoute;
+    }
+    public Route getCurrentRoute() {
+        return currentRoute;
+    }
+
 
      public void onSetupComplete(String name, int seasonLength, String difficulty, int money) {
         this.name = name;

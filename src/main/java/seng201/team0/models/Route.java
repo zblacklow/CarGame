@@ -12,5 +12,16 @@ public class Route {
         this.difficulty = difficulty;
     }
 
-
+    public String getDescription() {
+        return description;
+    }
+    public int getDistance() {
+        return distance;
+    }
+    public int getFuelStops() {
+        return fuelStops;
+    }
+    public String getDifficulty() {
+        return difficulty;
+    }
 }

@@ -5,6 +5,7 @@ import seng201.team0.Player;
 
 import javafx.scene.control.*;
 import seng201.team0.models.Race;
+import seng201.team0.models.Route;
 
 import java.util.List;
 
@@ -37,6 +38,7 @@ public class RouteController extends ScreenController{
     private Button startButton;
 
     private Race selectedRace;
+    private Route selectedRoute;
 
     public void initialize() {
         route1Button.setDisable(true);
@@ -50,12 +52,35 @@ public class RouteController extends ScreenController{
             int buttonIndex = i;
             raceButtons.get(i).setOnAction(event -> onRaceButtonClicked(raceButtons, buttonIndex));
         }
+        for (int i = 0; i < routeButtons.size(); i++) {
+            int buttonIndex = i;
+            routeButtons.get(i).setOnAction(event -> {onRouteButtonClicked(routeButtons, buttonIndex);});
+        }
+        startButton.setOnAction(event -> {onStartButtonClicked();});
     }
 
     public void onRaceButtonClicked(List<Button> raceButtons, int buttonIndex) {
         selectedRace = getPlayer().getAvailableRaces().get(buttonIndex);
         route1Button.setDisable(false);
         route2Button.setDisable(false);
+    }
+    public void onRouteButtonClicked(List<Button> routeButtons, int buttonIndex) {
+        selectedRoute = selectedRace.getRoutes().get(buttonIndex);
+        startButton.setDisable(false);
+        updateRouteStats(selectedRoute);
+    }
+
+    public void updateRouteStats(Route route) {
+        routeDiscriptionLabel.setText(route.getDescription());
+        routeDistanceLabel.setText(route.getDistance()+"Km");
+        routeFuelStopsLabel.setText(route.getFuelStops()+"");
+        routeDifficultyLabel.setText(route.getDifficulty()+"");
+    }
+
+    public void onStartButtonClicked() {
+        getPlayer().setCurrentRace(selectedRace);
+        getPlayer().setCurrentRoute(selectedRoute);
+        getPlayer().getNavigator().launchGarageScreen(getPlayer());
     }
 
     public RouteController(Player player)

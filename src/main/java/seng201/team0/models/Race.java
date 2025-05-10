@@ -28,5 +28,8 @@ public class Race {
     public int getPrizeMoney() {
         return prizeMoney;
     }
+    public List<Route> getRoutes() {
+        return routes;
+    }
 
 }
