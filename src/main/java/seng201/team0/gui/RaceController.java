@@ -21,6 +21,7 @@ public class RaceController extends ScreenController{
     @FXML private Label race1Label;
     @FXML private Label race2Label;
     @FXML private Label race3Label;
+    @FXML private Label moneyLabel;
 
     private Timeline timeline;
     private int fuel = getPlayer().getSelectedCar().getFuel();
@@ -36,6 +37,7 @@ public class RaceController extends ScreenController{
             }
         }
         fuelProgressBar.setProgress((double) getPlayer().getSelectedCar().getFuel()/100);
+        moneyLabel.setText(getPlayer().getMoney()+"");
         start();
     }
     public void start() {
@@ -51,7 +53,7 @@ public class RaceController extends ScreenController{
         }
         progress += 0.01;
         raceProgressBar.setProgress(progress);
-        fuel -= (1- getPlayer().getSelectedCar().getFuelEfficency() /100);
+        fuel -= (1- (getPlayer().getSelectedCar().getFuelEfficency() /100));
         getPlayer().getSelectedCar().setFuel(fuel);
         fuelProgressBar.setProgress((double) fuel/100);
         if (progress >= 1) {
@@ -92,6 +94,7 @@ public class RaceController extends ScreenController{
                         getPlayer().getSelectedCar().setFuel(fuel);
                         fuelProgressBar.setProgress((double) fuel / 100);
                         getPlayer().setMoney(getPlayer().getMoney() - 50);
+                        moneyLabel.setText(getPlayer().getMoney()+"");
                     }
                 timeline.play();
         });}); }

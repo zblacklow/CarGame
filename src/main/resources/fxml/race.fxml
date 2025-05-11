@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.image.Image?>
@@ -39,5 +40,20 @@
       <ProgressBar fx:id="fuelProgressBar" layoutX="-29.0" layoutY="211.0" prefWidth="200.0" progress="1.0" rotate="-90.0" />
       <Label layoutX="60.0" layoutY="95.0" text="Fuel" />
       <Label layoutX="262.0" layoutY="43.0" text="Progression" />
+      <Label layoutX="495.0" layoutY="24.0" text="Money: $">
+         <padding>
+            <Insets right="45.0" top="10.0" />
+         </padding>
+      </Label>
+      <Label layoutX="495.0" layoutY="24.0" text="Money: $">
+         <padding>
+            <Insets right="45.0" top="10.0" />
+         </padding>
+      </Label>
+      <Label fx:id="moneyLabel" layoutX="556.0" layoutY="24.0" text="7000">
+         <padding>
+            <Insets right="10.0" top="10.0" />
+         </padding>
+      </Label>
    </children>
 </AnchorPane>
