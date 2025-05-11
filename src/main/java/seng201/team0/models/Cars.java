@@ -43,6 +43,7 @@ public class Cars {
         upgrades.add(parts);
         parts.addValue(this);
         player.getMyParts().put(parts, player.getMyParts().get(parts) - 1);
+        this.cost += parts.cost;
     }
 
     public void buy(Player player) {
