@@ -13,6 +13,8 @@ import seng201.team0.Player;
 import java.util.List;
 import java.util.Optional;
 
+import static java.lang.Math.*;
+
 public class RaceController extends ScreenController{
     @FXML private ProgressBar raceProgressBar;
     @FXML private ProgressBar fuelProgressBar;
@@ -34,10 +36,9 @@ public class RaceController extends ScreenController{
         }
         fuelProgressBar.setProgress((double) getPlayer().getSelectedCar().getFuel()/100);
         start();
-
     }
     public void start() {
-        timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> updateRace()));
+        timeline = new Timeline(new KeyFrame(Duration.seconds(1- getPlayer().getSelectedCar().getSpeed()/100), event -> updateRace()));
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
     }
@@ -47,7 +48,7 @@ public class RaceController extends ScreenController{
             timeline.stop();
             showAlert("You're out of fuel");
         }
-        progress += (double) getPlayer().getSelectedCar().getSpeed() /1000;
+        progress += 0.01;
         raceProgressBar.setProgress(progress);
         fuel -= (1- getPlayer().getSelectedCar().getFuelEfficency() /100);
         getPlayer().getSelectedCar().setFuel(fuel);
@@ -56,7 +57,9 @@ public class RaceController extends ScreenController{
             timeline.stop();
             showAlert("Race ended");
         }
-        if (timepassed % 10 == 0) {
+        double i = round((1 / (getPlayer().getCurrentRoute().getFuelStops()+ 1))*100.0)/100.0;
+        if (progress == i) {
+            i += i;
             refuel();
         }
     }

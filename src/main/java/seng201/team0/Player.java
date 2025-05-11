@@ -42,20 +42,11 @@ public class Player {
     public String getName(){
         return name;
     }
-    public void setName(String name){
-        this.name = name;
-    }
     public int getMoney(){
         return money;
     }
-    public void setMoney(int money){
-        this.money = money;
-    }
     public int getSeasonLength(){
         return seasonLength;
-    }
-    public void setSeasonLength(int seasonLength){
-        this.seasonLength = seasonLength;
     }
     public int getRacesLeft(){
         return racesLeft;
@@ -71,9 +62,6 @@ public class Player {
     }
     public String getDifficulty(){
         return difficulty;
-    }
-    public void setDifficulty(String difficulty){
-        this.difficulty = difficulty;
     }
     public ScreenNavigator getNavigator(){
         return navigator;
