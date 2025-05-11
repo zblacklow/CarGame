@@ -92,11 +92,7 @@ public class GarageController extends ScreenController{
         if (getPlayer().selectedCar.equals(clickedCar)) {
             selectCarButton.setDisable(true);
         }
-        if (getPlayer().myCars.size() == 1) {
-            homeButton.setDisable(true);
-        }else{
-            homeButton.setDisable(false);
-        }
+
     }
     private void updateCarStats(Cars car) {
         CarNameLabel.setText(car.getName());
@@ -142,6 +138,10 @@ public class GarageController extends ScreenController{
             moneyLabel.setText(getPlayer().getMoney()+"");
             sellButton.setDisable(true);
             carButtons.get(getPlayer().getAvailableCars().indexOf(clickedCar)).setVisible(false);
+            if (getPlayer().getMyCars().isEmpty()) {
+                homeButton.setDisable(true);
+                upgradeButton.setDisable(true);
+            }
         }
         else {
             selectedPart.sell(getPlayer());

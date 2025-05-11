@@ -88,7 +88,7 @@ public class RaceController extends ScreenController{
 
             result.ifPresent(response -> {
                     if (response == yesButton) {
-                        fuel = 100;
+                        fuel = min(100, getPlayer().getSelectedCar().getFuel()+50);
                         getPlayer().getSelectedCar().setFuel(fuel);
                         fuelProgressBar.setProgress((double) fuel / 100);
                         getPlayer().setMoney(getPlayer().getMoney() - 50);
