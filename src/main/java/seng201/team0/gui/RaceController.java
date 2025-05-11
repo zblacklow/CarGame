@@ -24,9 +24,8 @@ public class RaceController extends ScreenController{
     @FXML private Label moneyLabel;
 
     private Timeline timeline;
-    private int fuel = getPlayer().getSelectedCar().getFuel();
+    private double fuel = getPlayer().getSelectedCar().getFuel();
     private double progress = 0;
-    private int timepassed;
     private double i = round(((double) 1 / (getPlayer().getCurrentRoute().getFuelStops()+ 1))*100.0)/100.0;
 
     public void initialize() {
@@ -36,33 +35,32 @@ public class RaceController extends ScreenController{
                 raceImages.get(i).setVisible(false);
             }
         }
-        fuelProgressBar.setProgress((double) getPlayer().getSelectedCar().getFuel()/100);
+        fuelProgressBar.setProgress(getPlayer().getSelectedCar().getFuel()/100);
         moneyLabel.setText(getPlayer().getMoney()+"");
         start();
     }
     public void start() {
-        timeline = new Timeline(new KeyFrame(Duration.seconds(1-((double) getPlayer().getSelectedCar().getSpeed() /100)), event -> updateRace()));
+        timeline = new Timeline(new KeyFrame(Duration.seconds(1.1-((double) getPlayer().getSelectedCar().getSpeed() /100)), event -> updateRace()));
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
     }
     public void updateRace() {
-        timepassed += 1- getPlayer().getSelectedCar().getSpeed()/100;
         if (fuel <= 0) {
             timeline.stop();
             showAlert("You're out of fuel");
         }
         progress += 0.01;
         raceProgressBar.setProgress(progress);
-        fuel -= (1- (getPlayer().getSelectedCar().getFuelEfficency() /100));
-        getPlayer().getSelectedCar().setFuel(fuel);
-        fuelProgressBar.setProgress((double) fuel/100);
+        fuel -= (2.5 - ((pow(getPlayer().getSelectedCar().getFuel(), 2)/10000)));
+        getPlayer().getSelectedCar().setFuel((int) fuel);
+        fuelProgressBar.setProgress( fuel/100);
         if (progress >= 1) {
             timeline.stop();
             showAlert("Race ended");
         }
 
         if (progress >= i) {
-            i += round(((double) 1 / (getPlayer().getCurrentRoute().getFuelStops()+ 1))*100.0)/100.0;;
+            i += round(((double) 1 / (getPlayer().getCurrentRoute().getFuelStops()+ 1))*100.0)/100.0;
             refuel();
         }
     }
@@ -92,7 +90,7 @@ public class RaceController extends ScreenController{
                     if (response == yesButton) {
                         fuel = min(100, getPlayer().getSelectedCar().getFuel()+50);
                         getPlayer().getSelectedCar().setFuel(fuel);
-                        fuelProgressBar.setProgress((double) fuel / 100);
+                        fuelProgressBar.setProgress(fuel / 100);
                         getPlayer().setMoney(getPlayer().getMoney() - 50);
                         moneyLabel.setText(getPlayer().getMoney()+"");
                     }

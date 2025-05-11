@@ -16,7 +16,7 @@ public class Cars {
     public int reliability;
     public int fuelEconomy;
     public int cost;
-    public int fuel;
+    public double fuel;
     public ArrayList<Parts> upgrades = new ArrayList<>();
 
     /**
@@ -75,10 +75,10 @@ public class Cars {
     public int getCost() {
         return cost;
     }
-    public int getFuel() {
+    public double getFuel() {
         return fuel;
     }
-    public void setFuel(int fuel) {
+    public void setFuel(double fuel) {
         this.fuel = fuel;
     }
 
