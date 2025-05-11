@@ -54,6 +54,10 @@ public class ScreenNavigator {
         ScreenController controller = new RaceController(player);
         launchScreen(controller);
     }
+    public void launchEndScreen(Player player) {
+        ScreenController controller = new EndController(player);
+        launchScreen(controller);
+    }
 
 
 

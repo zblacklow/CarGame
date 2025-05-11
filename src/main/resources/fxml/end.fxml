@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.End">
+   <children>
+      <Label layoutX="156.0" layoutY="14.0" text="Your game has ended!">
+         <font>
+            <Font name="Berlin Sans FB" size="29.0" />
+         </font>
+      </Label>
+      <ImageView fitHeight="192.0" fitWidth="288.0" layoutX="156.0" layoutY="188.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/podium.png" />
+         </image>
+      </ImageView>
+      <Label layoutX="14.0" layoutY="51.0" prefHeight="149.0" prefWidth="104.0" text="Player:          Season Length:  Completed Races:  Average Placee: Prize Money Won:" wrapText="true" />
+      <Label fx:id="nameLabel" layoutX="156.0" layoutY="83.0" text="name" />
+      <Label fx:id="seasonLengthLabel" layoutX="134.0" layoutY="100.0" text="seasonLength" />
+      <Label fx:id="completedRacesLabel" layoutX="127.0" layoutY="117.0" text="completed races" />
+      <Button fx:id="quitButton" layoutX="512.0" layoutY="355.0" mnemonicParsing="false" text="Quit" />
+      <Label fx:id="averagePlaceLabel" layoutX="132.0" layoutY="134.0" text="average places" />
+      <Label fx:id="prizeMoneyLabel" layoutX="138.0" layoutY="151.0" text="prize money" />
+   </children>
+</AnchorPane>

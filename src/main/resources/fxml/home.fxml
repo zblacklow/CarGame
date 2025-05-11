@@ -44,5 +44,6 @@
       <Label fx:id="racesRemainingLabel" layoutX="121.0" layoutY="64.0" text="Label" />
       <Label layoutX="197.0" layoutY="77.0" text="You are racing with " />
       <Label fx:id="selectedCarLabel" layoutX="328.0" layoutY="77.0" text="Label" />
+      <Label fx:id="warningLabel4" layoutX="222.0" layoutY="354.0" text="You have no fuel go to garage" textFill="#fc0303" />
    </children>
 </AnchorPane>
