@@ -4,6 +4,7 @@
 <?import javafx.geometry.Rectangle2D?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -251,29 +252,26 @@
                   <Insets bottom="8.0" />
                </GridPane.margin>
             </Label>
-            <Button fx:id="sellButton" mnemonicParsing="false" text="Sell parts?" GridPane.columnIndex="1" GridPane.rowIndex="3" GridPane.valignment="BOTTOM">
+            <Button fx:id="refuelButton" mnemonicParsing="false" text="buy Fuel?" GridPane.columnIndex="1" GridPane.rowIndex="3" GridPane.valignment="BOTTOM">
                <GridPane.margin>
                   <Insets bottom="12.0" left="11.0" />
                </GridPane.margin>
             </Button>
-            <Label fx:id="CostLabel" text="3000" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM">
+            <Label alignment="CENTER_RIGHT" text="\$50" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM">
                <font>
                   <Font size="15.0" />
                </font>
                <GridPane.margin>
-                  <Insets bottom="15.0" left="60.0" />
-               </GridPane.margin>
-            </Label>
-            <Label alignment="CENTER_RIGHT" text="\$" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM">
-               <font>
-                  <Font size="15.0" />
-               </font>
-               <GridPane.margin>
-                  <Insets bottom="15.0" />
+                  <Insets bottom="15.0" left="10.0" />
                </GridPane.margin>
             </Label>
             <Label prefHeight="45.0" prefWidth="81.0" text="currently driving: " textAlignment="CENTER" wrapText="true" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="3" GridPane.valignment="TOP" />
-            <Label fx:id="currentCarLabel" prefHeight="18.0" prefWidth="76.0" text="Car" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="3" />
+            <Label fx:id="currentCarLabel" prefHeight="18.0" prefWidth="63.0" text="Car" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="3" />
+            <ProgressBar fx:id="fuelProgressBar" prefHeight="20.0" prefWidth="96.0" progress="0.0" rotate="-90.0" GridPane.halignment="RIGHT" GridPane.rowIndex="3">
+               <GridPane.margin>
+                  <Insets />
+               </GridPane.margin>
+            </ProgressBar>
          </children>
       </GridPane>
       <Label layoutX="10.0" layoutY="8.0" prefHeight="36.0" prefWidth="335.0" text="Welcome to your Garage">

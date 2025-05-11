@@ -3,15 +3,18 @@ package seng201.team0.gui;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
 import seng201.team0.Player;
 import seng201.team0.models.Cars;
 import seng201.team0.models.Parts;
 
 import java.util.List;
 
+import static java.lang.Math.min;
+
 public class GarageController extends ScreenController{
     @FXML
-    private Button sellButton;
+    private Button refuelButton;
     @FXML
     private Button mcSpeedyButton;
     @FXML
@@ -39,8 +42,6 @@ public class GarageController extends ScreenController{
     @FXML
     private Label HandelingLabel;
     @FXML
-    private Label CostLabel;
-    @FXML
     private Label PartsOwnedLabel;
     @FXML
     private Button selectCarButton;
@@ -54,14 +55,18 @@ public class GarageController extends ScreenController{
     private Label moneyLabel;
     @FXML
     private Label currentCarLabel;
+    @FXML
+    private ProgressBar fuelProgressBar;
 
     private Cars clickedCar;
     private Parts selectedPart;
+
 
     public void initialize() {
         updateCarStats(getPlayer().getSelectedCar());
         moneyLabel.setText(getPlayer().getMoney()+"");
         clickedCar = getPlayer().getSelectedCar();
+        refuelButton.setDisable(true);
         currentCarLabel.setText(getPlayer().getSelectedCar().getName());
         List<Button> partsButtons = List.of(handelingPartButton,reliabilityPartButton,speedPartButton,fuelEfficencyPartButton);
         List<Button> carButtons = List.of(mcSpeedyButton,sallyButton,tomButton,rustyButton);
@@ -77,7 +82,7 @@ public class GarageController extends ScreenController{
         shopButton.setOnAction(event -> {getPlayer().getNavigator().launchStoreScreen(getPlayer());});
         selectCarButton.setOnAction(event -> {onSelectCarButtonClicked();});
         upgradeButton.setOnAction(event -> {onUpgradeButtonClicked();});
-        sellButton.setOnAction(event -> {onSellButtonClicked(carButtons);});
+        refuelButton.setOnAction(event -> {onRefuelButtonClicked(carButtons);});
     }
 
     @FXML
@@ -88,10 +93,10 @@ public class GarageController extends ScreenController{
     private void onCarButtonClicked(List<Button> carButtons, int carIndex) {
         updateCarStats(getPlayer().getAvailableCars().get(carIndex));
         clickedCar = getPlayer().getAvailableCars().get(carIndex);
-        sellButton.setText("Sell Car?");
         if (getPlayer().selectedCar.equals(clickedCar)) {
             selectCarButton.setDisable(true);
         }
+        refuelButton.setDisable(!(getPlayer().getSelectedCar().getFuel() < 100));
 
     }
     private void updateCarStats(Cars car) {
@@ -100,24 +105,20 @@ public class GarageController extends ScreenController{
         FuelEfficencyLabel.setText(car.getFuelEfficency()+"");
         SpeedLabel.setText(car.getSpeed()+"");
         HandelingLabel.setText(car.getHandling()+"");
-        CostLabel.setText(car.getCost()+"");
+        fuelProgressBar.setProgress(car.getFuelEfficency());
     }
     private void onPartButtonClicked(List<Button> partsButtons, int partIndex) {
         updatePartsStats(getPlayer().getAvailableParts().get(partIndex));
         selectedPart = getPlayer().getAvailableParts().get(partIndex);
-        sellButton.setText("Sell Part?");
         if (getPlayer().getMyParts().get(selectedPart) == 0) {
             upgradeButton.setDisable(true);
-            sellButton.setDisable(true);
         }else {
-            sellButton.setDisable(false);
             upgradeButton.setDisable(false);
         }
     }
 
     private void updatePartsStats(Parts parts) {
         PartsOwnedLabel.setText(getPlayer().getMyParts().get(parts).toString());
-        CostLabel.setText(parts.getCost()+"");
     }
 
     public void onSelectCarButtonClicked() {
@@ -126,28 +127,21 @@ public class GarageController extends ScreenController{
 
     public void onUpgradeButtonClicked() {
         clickedCar.addUpgrade(selectedPart, getPlayer());
+        refuelButton.setDisable(true);
         updateCarStats(clickedCar);
         updatePartsStats(selectedPart);
         getPlayer().getMyParts().get(selectedPart);
         upgradeButton.setDisable(true);
     }
 
-    public void onSellButtonClicked(List<Button> carButtons) {
-        if (sellButton.getText().equals("Sell Car?")) {
-            clickedCar.sell(getPlayer());
-            moneyLabel.setText(getPlayer().getMoney()+"");
-            sellButton.setDisable(true);
-            carButtons.get(getPlayer().getAvailableCars().indexOf(clickedCar)).setVisible(false);
-            if (getPlayer().getMyCars().isEmpty()) {
-                homeButton.setDisable(true);
-                upgradeButton.setDisable(true);
-            }
-        }
-        else {
-            selectedPart.sell(getPlayer());
-            PartsOwnedLabel.setText(getPlayer().getMyParts().get(selectedPart).toString());
-        }
+    public void onRefuelButtonClicked(List<Button> carButtons) {
+        double fuel = getPlayer().getSelectedCar().getFuel();
+        fuel = min(100, getPlayer().getSelectedCar().getFuel()+50);
+        getPlayer().getSelectedCar().setFuel(fuel);
+        fuelProgressBar.setProgress(fuel / 100);
+        getPlayer().setMoney(getPlayer().getMoney() - 50);
         moneyLabel.setText(getPlayer().getMoney()+"");
+        refuelButton.setDisable(true);
     }
 
     public GarageController(Player player)
