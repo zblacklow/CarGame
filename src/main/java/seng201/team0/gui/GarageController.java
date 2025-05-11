@@ -77,7 +77,7 @@ public class GarageController extends ScreenController{
         shopButton.setOnAction(event -> {getPlayer().getNavigator().launchStoreScreen(getPlayer());});
         selectCarButton.setOnAction(event -> {onSelectCarButtonClicked();});
         upgradeButton.setOnAction(event -> {onUpgradeButtonClicked();});
-        sellButton.setOnAction(event -> {onSellButtonClicked();});
+        sellButton.setOnAction(event -> {onSellButtonClicked(carButtons);});
     }
 
     @FXML
@@ -93,9 +93,9 @@ public class GarageController extends ScreenController{
             selectCarButton.setDisable(true);
         }
         if (getPlayer().myCars.size() == 1) {
-            sellButton.setDisable(true);
+            homeButton.setDisable(true);
         }else{
-            sellButton.setDisable(false);
+            homeButton.setDisable(false);
         }
     }
     private void updateCarStats(Cars car) {
@@ -136,11 +136,12 @@ public class GarageController extends ScreenController{
         upgradeButton.setDisable(true);
     }
 
-    public void onSellButtonClicked() {
+    public void onSellButtonClicked(List<Button> carButtons) {
         if (sellButton.getText().equals("Sell Car?")) {
             clickedCar.sell(getPlayer());
             moneyLabel.setText(getPlayer().getMoney()+"");
             sellButton.setDisable(true);
+            carButtons.get(getPlayer().getAvailableCars().indexOf(clickedCar)).setVisible(false);
         }
         else {
             selectedPart.sell(getPlayer());
