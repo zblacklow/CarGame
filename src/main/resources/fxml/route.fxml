@@ -73,7 +73,7 @@
          <font>
             <Font size="15.0" />
          </font></Button>
-      <Label layoutX="250.0" layoutY="258.0" prefHeight="86.0" prefWidth="98.0" text="Discription :   Distance :    Fuel Stops :     Difficulty :" wrapText="true" />
+      <Label layoutX="250.0" layoutY="258.0" prefHeight="86.0" prefWidth="85.0" text="Discription :   Distance :    Fuel Stops :     Difficulty :" wrapText="true" />
       <Label fx:id="routeDiscriptionLabel" layoutX="362.0" layoutY="266.0" prefHeight="18.0" prefWidth="154.0" />
       <Label fx:id="routeDistanceLabel" layoutX="362.0" layoutY="284.0" prefHeight="18.0" prefWidth="154.0" />
       <Label fx:id="routeFuelStopsLabel" layoutX="362.0" layoutY="301.0" prefHeight="18.0" prefWidth="154.0" />

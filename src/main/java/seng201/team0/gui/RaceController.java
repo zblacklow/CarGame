@@ -24,8 +24,9 @@ public class RaceController extends ScreenController{
 
     private Timeline timeline;
     private int fuel = getPlayer().getSelectedCar().getFuel();
-    private double progress;
+    private double progress = 0;
     private int timepassed;
+    private double i = round(((double) 1 / (getPlayer().getCurrentRoute().getFuelStops()+ 1))*100.0)/100.0;
 
     public void initialize() {
         List<Label> raceImages = List.of(race1Label, race2Label, race3Label);
@@ -38,12 +39,12 @@ public class RaceController extends ScreenController{
         start();
     }
     public void start() {
-        timeline = new Timeline(new KeyFrame(Duration.seconds(1- getPlayer().getSelectedCar().getSpeed()/100), event -> updateRace()));
+        timeline = new Timeline(new KeyFrame(Duration.seconds(1-((double) getPlayer().getSelectedCar().getSpeed() /100)), event -> updateRace()));
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
     }
     public void updateRace() {
-        timepassed++;
+        timepassed += 1- getPlayer().getSelectedCar().getSpeed()/100;
         if (fuel <= 0) {
             timeline.stop();
             showAlert("You're out of fuel");
@@ -57,32 +58,44 @@ public class RaceController extends ScreenController{
             timeline.stop();
             showAlert("Race ended");
         }
-        double i = round((1 / (getPlayer().getCurrentRoute().getFuelStops()+ 1))*100.0)/100.0;
-        if (progress == i) {
-            i += i;
+
+        if (progress >= i) {
+            i += round(((double) 1 / (getPlayer().getCurrentRoute().getFuelStops()+ 1))*100.0)/100.0;;
             refuel();
         }
     }
     public void refuel() {
-        timeline.pause();
+        timeline.stop();
+        if (getPlayer().getMoney() < 50){
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Refuel");
+            alert.setHeaderText(null);
+            alert.setContentText("You don't have enough money to refuel, keep racing");
+            alert.show();
+            timeline.play();
+        } else {
             Platform.runLater(() -> {
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
             alert.setTitle("Refuel");
             alert.setHeaderText(null);
-            alert.setContentText("Do you want to refuel " + getPlayer().getSelectedCar().getName());
+            alert.setContentText("Do you want to refuel " + getPlayer().getSelectedCar().getName() + " for $50?");
+
             ButtonType yesButton = new ButtonType("Yes");
             ButtonType noButton = new ButtonType("No");
             alert.getButtonTypes().setAll(yesButton, noButton);
             Optional<ButtonType> result = alert.showAndWait();
+
+
             result.ifPresent(response -> {
                     if (response == yesButton) {
                         fuel = 100;
                         getPlayer().getSelectedCar().setFuel(fuel);
                         fuelProgressBar.setProgress((double) fuel / 100);
+                        getPlayer().setMoney(getPlayer().getMoney() - 50);
                     }
+                timeline.play();
+        });}); }
 
-        });});
-        timeline.play();
     }
     public void showAlert(String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
