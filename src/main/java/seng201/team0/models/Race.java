@@ -14,11 +14,8 @@ public class Race {
         this.entries = entries;
         this.prizeMoney = prizeMoney;
     }
-    public void setRoutes() {
-        List<Route> availableRoutes = List.of(new Route("Windy Course",10,1,"hard"), new Route("Icy Course",6,1,"Very hard"), new Route("Straight Course",20,4,"Easy"), new Route("Hilly Course",12,3,"Easyish"), new Route("Basic Course",14,2,"normal") );
-        List<Route> copy = new ArrayList<>(availableRoutes);
-        Collections.shuffle(copy);
-        routes = copy.subList(0, 2);
+    public void setRoutes(List<Route> routes) {
+        this.routes = routes;
     }
     public int getHours() {
         return hours;

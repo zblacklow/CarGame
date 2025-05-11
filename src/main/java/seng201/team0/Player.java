@@ -28,7 +28,13 @@ public class Player {
         for (Parts part : availibleParts) {
             myParts.put(part, 0);
         }
-        availableRaces = List.of(new Race(5,4,1500), new Race(7,3,2100), new Race(3,6,900));
+        Race race1 = new Race(5,4,1500);
+        race1.setRoutes(List.of(new Route("Winding Road Route", 450, 3, "Hard"), new Route("Scenic Route", 400, 2, "Easy")));
+        Race race2 = new Race(7,3,2100);
+        race2.setRoutes(List.of(new Route("Lonely Road", 700, 4, "Medium"), new Route("Dusty Route", 650, 3, "Medium")));
+        Race race3 = new Race(3,6,900);
+        race3.setRoutes(List.of(new Route("Coastal Route", 250, 1, "Hard"), new Route("Smooth sailing Route", 300, 2, "Easy")));
+        availableRaces = List.of(race1, race2, race3);
         this.navigator = navigator;
         navigator.launchSetupScreen(this);
     }
