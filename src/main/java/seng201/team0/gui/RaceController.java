@@ -48,18 +48,19 @@ public class RaceController extends ScreenController{
         if (fuel <= 0) {
             timeline.stop();
             showAlert("You're out of fuel");
-        }
-        progress += 0.01;
-        raceProgressBar.setProgress(progress);
-        fuel -= (2.5 - ((pow(getPlayer().getSelectedCar().getFuel(), 2)/10000)));
-        getPlayer().getSelectedCar().setFuel((int) fuel);
-        fuelProgressBar.setProgress( fuel/100);
-        if (progress >= 1) {
-            timeline.stop();
-            showAlert("Race ended");
+        }else{
+            progress += 0.01;
+            raceProgressBar.setProgress(progress);
+            fuel -= (2.5 - ((pow(getPlayer().getSelectedCar().getFuel(), 2)/10000)));
+            getPlayer().getSelectedCar().setFuel((int) fuel);
+            fuelProgressBar.setProgress( fuel/100);
+            if (progress >= 1) {
+                timeline.stop();
+                showAlert("Race ended");
+            }
         }
 
-        if (progress >= i) {
+        if (progress >= i && progress <= 0.9) {
             i += round(((double) 1 / (getPlayer().getCurrentRoute().getFuelStops()+ 1))*100.0)/100.0;
             refuel();
         }

@@ -68,6 +68,7 @@ public class GarageController extends ScreenController{
         clickedCar = getPlayer().getSelectedCar();
         refuelButton.setDisable(true);
         currentCarLabel.setText(getPlayer().getSelectedCar().getName());
+        updateCarStats(getPlayer().getSelectedCar());
         List<Button> partsButtons = List.of(handelingPartButton,reliabilityPartButton,speedPartButton,fuelEfficencyPartButton);
         List<Button> carButtons = List.of(mcSpeedyButton,sallyButton,tomButton,rustyButton);
         for (int i = 0; i < carButtons.size(); i++) {
@@ -105,7 +106,7 @@ public class GarageController extends ScreenController{
         FuelEfficencyLabel.setText(car.getFuelEfficency()+"");
         SpeedLabel.setText(car.getSpeed()+"");
         HandelingLabel.setText(car.getHandling()+"");
-        fuelProgressBar.setProgress(car.getFuelEfficency());
+        fuelProgressBar.setProgress(car.getFuel()/100);
     }
     private void onPartButtonClicked(List<Button> partsButtons, int partIndex) {
         updatePartsStats(getPlayer().getAvailableParts().get(partIndex));
