@@ -18,6 +18,7 @@ public class Cars {
     public int cost;
     public double fuel;
     public ArrayList<Parts> upgrades = new ArrayList<>();
+    private Boolean isBroken = false;
 
     /**
      * constructs a new {@code Cars} object with the specified attributes.
@@ -81,7 +82,12 @@ public class Cars {
     public void setFuel(double fuel) {
         this.fuel = fuel;
     }
-
+    public void setIsBroken(Boolean isBroken) {
+        this.isBroken = isBroken;
+    }
+    public Boolean getIsBroken() {
+        return isBroken;
+    }
     public static void main(String[] args) {
 
     }
