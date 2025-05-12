@@ -5,11 +5,20 @@ import seng201.team0.Player;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 public class EndController extends ScreenController {
+    @FXML private Label seasonLengthLabel;
+    @FXML private Label completedRacesLabel;
+    @FXML private Label averagePlaceLabel;
+    @FXML private Label prizeMoneyLabel;
+    @FXML private Label nameLabel;
     @FXML
     private Button quitButton;
     public void initialize() {
         quitButton.setOnAction(e -> System.exit(0));
-
+        nameLabel.setText(getPlayer().getName());
+        seasonLengthLabel.setText(getPlayer().getSeasonLength()+"");
+        completedRacesLabel.setText(getPlayer().getSeasonLength() - getPlayer().getRacesLeft()+"");
+        averagePlaceLabel.setText(getPlayer().getAveragePlace()+"");
+        prizeMoneyLabel.setText(getPlayer().getPrizeMoneyWon()+"");
     }
     public EndController(Player player)
     {

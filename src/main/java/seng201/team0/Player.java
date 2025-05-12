@@ -90,6 +90,7 @@ public class Player {
     public List<Race> getAvailableRaces() {
         return availableRaces;
     }
+    public int prizeMoneyWon;
 
     public void setCurrentRace(Race currentRace) {
         this.currentRace = currentRace;
@@ -103,7 +104,7 @@ public class Player {
     public Route getCurrentRoute() {
         return currentRoute;
     }
-
+    public int getPrizeMoneyWon(){return prizeMoneyWon;}
 
      public void onSetupComplete(String name, int seasonLength, String difficulty, int money) {
         this.name = name;
