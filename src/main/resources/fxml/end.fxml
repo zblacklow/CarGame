@@ -7,7 +7,8 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.End">
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.EndController">
    <children>
       <Label layoutX="156.0" layoutY="14.0" text="Your game has ended!">
          <font>
@@ -19,16 +20,12 @@
             <Image url="@../images/podium.png" />
          </image>
       </ImageView>
-      <Label layoutX="167.0" layoutY="89.0" prefHeight="100.0" prefWidth="116.0" text="Season Length:  Completed Races:  Average Place: Prize Money Won:" wrapText="true" />
-      <Label fx:id="nameLabel" layoutX="214.0" layoutY="68.0" prefHeight="21.0" prefWidth="76.0" text="Congrats">
-         <font>
-            <Font size="15.0" />
-         </font></Label>
-      <Label fx:id="seasonLengthLabel" layoutX="355.0" layoutY="103.0" text="seasonLength" />
-      <Label fx:id="completedRacesLabel" layoutX="348.0" layoutY="121.0" text="completed races" />
+      <Label layoutX="14.0" layoutY="51.0" prefHeight="149.0" prefWidth="104.0" text="Player:          Season Length:  Completed Races:  Average Placee: Prize Money Won:" wrapText="true" />
+      <Label fx:id="nameLabel" layoutX="156.0" layoutY="83.0" text="name" />
+      <Label fx:id="seasonLengthLabel" layoutX="134.0" layoutY="100.0" text="seasonLength" />
+      <Label fx:id="completedRacesLabel" layoutX="127.0" layoutY="117.0" text="completed races" />
       <Button fx:id="quitButton" layoutX="512.0" layoutY="355.0" mnemonicParsing="false" text="Quit" />
-      <Label fx:id="averagePlaceLabel" layoutX="352.0" layoutY="139.0" text="average places" />
-      <Label fx:id="prizeMoneyLabel" layoutX="361.0" layoutY="157.0" text="prize money" />
-      <Label fx:id="playerNameLabel" layoutX="290.0" layoutY="70.0" prefHeight="18.0" prefWidth="155.0" text="Player name " />
+      <Label fx:id="averagePlaceLabel" layoutX="132.0" layoutY="134.0" text="average places" />
+      <Label fx:id="prizeMoneyLabel" layoutX="138.0" layoutY="151.0" text="prize money" />
    </children>
 </AnchorPane>

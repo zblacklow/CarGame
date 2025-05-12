@@ -26,9 +26,7 @@ public class HomeController extends ScreenController{
     private Label warningLabel4;
     public void initialize() {
         warningLabel4.setVisible(false);
-        if ((getPlayer().getRacesLeft() == 0)|| (getPlayer().getMyCars().size() == 1 && getPlayer().getMyParts().isEmpty() && getPlayer().getMoney() < 50 && getPlayer().getSelectedCar().getFuel() <= 0)) {
-            getPlayer().getNavigator().launchEndScreen(getPlayer());
-        }
+
         if (getPlayer().getSelectedCar().getFuel() <= 0) {
             startButton.setDisable(true);
             warningLabel4.setVisible(true);
