@@ -48,7 +48,7 @@ public class SetUpController extends ScreenController{
         else {
             difficulty = "Easy";
         }
-        getPlayer().onSetupComplete(String.valueOf(nameTextField.textProperty()), seasonSlider.valueProperty().intValue(), difficulty, money);
+        getPlayer().onSetupComplete(nameTextField.getText(), seasonSlider.valueProperty().intValue(), difficulty, money);
     }
     public void onTextChanged(String value) {
         if (value.length() >= 3 && value.length() <= 15 && !containsSpecialCharacters(value)){

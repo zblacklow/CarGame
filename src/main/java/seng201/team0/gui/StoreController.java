@@ -103,6 +103,7 @@ public class StoreController extends ScreenController {
             selectedCar.buy(getPlayer());
             moneyLabel.setText(getPlayer().getMoney()+"");
             homeButton.setDisable(false);
+            garageButton.setDisable(false);
             warningLabel3.setVisible(false);
             getPlayer().setSelectedCar(selectedCar);
             if (getPlayer().getMyCars().isEmpty()) {

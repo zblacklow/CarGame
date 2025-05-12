@@ -68,6 +68,7 @@ public class GarageController extends ScreenController{
         clickedCar = getPlayer().getSelectedCar();
         refuelButton.setDisable(true);
         currentCarLabel.setText(getPlayer().getSelectedCar().getName());
+        upgradeButton.setDisable(true);
         updateCarStats(getPlayer().getSelectedCar());
         List<Button> partsButtons = List.of(handelingPartButton,reliabilityPartButton,speedPartButton,fuelEfficencyPartButton);
         List<Button> carButtons = List.of(mcSpeedyButton,sallyButton,tomButton,rustyButton);

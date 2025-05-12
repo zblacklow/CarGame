@@ -9,6 +9,7 @@ import javafx.scene.control.ProgressBar;
 import javafx.scene.control.Alert;
 import javafx.util.Duration;
 import seng201.team0.Player;
+import seng201.team0.models.Route;
 
 import java.util.List;
 import java.util.Optional;
@@ -27,6 +28,10 @@ public class RaceController extends ScreenController{
     private double fuel = getPlayer().getSelectedCar().getFuel();
     private double progress = 0;
     private double i = round(((double) 1 / (getPlayer().getCurrentRoute().getFuelStops()+ 1))*100.0)/100.0;
+    private Route currentRoute = getPlayer().getCurrentRoute();
+    private int penalties;
+    private int place;
+    private int prizeMoney;
 
     public void initialize() {
         List<Label> raceImages = List.of(race1Label, race2Label, race3Label);
@@ -56,7 +61,15 @@ public class RaceController extends ScreenController{
             fuelProgressBar.setProgress( fuel/100);
             if (progress >= 1) {
                 timeline.stop();
-                showAlert("Race ended");
+                int carValue = getPlayer().getSelectedCar().getSpeed() + getPlayer().getSelectedCar().getHandling() - penalties;
+                for (int v = 0; v < currentRoute.getPlacing().size(); v++){
+                    if (currentRoute.getPlacing().get(v).equals(carValue));{
+                        place = v + 1;
+                        if (v <= 2){prizeMoney = getPlayer().getCurrentRace().getPrizeMoney() - (300*v);}
+                        else{prizeMoney = 0;}
+                    }
+                }
+                showAlert("The race is over, good job "+ getPlayer().getName() +"! you are no. "+place+" and have won $" + prizeMoney + "!" );
             }
         }
 
