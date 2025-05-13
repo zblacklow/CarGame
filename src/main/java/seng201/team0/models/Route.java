@@ -1,9 +1,12 @@
 package seng201.team0.models;
 
-import java.util.ArrayList;
-import java.util.Dictionary;
+
 import java.util.List;
 
+/**
+ * a subclass of {@code Race} that holds the attributes of the possible routes that the player
+ * can choose from.
+ */
 public class Route {
     public String description;
     public int distance;
@@ -17,18 +20,30 @@ public class Route {
         this.difficulty = difficulty;
         this.placing = placing;
     }
+    /**
+     * returns the description of the route.
+     * @return
+     */
+    public String getDescription() {return description;}
+    /**
+     * returns the distance of the route.
+     * @return
+     */
+    public int getDistance() {return distance;}
+    /**
+     *returns the amount of fuel stops along the route.
+     * @return
+     */
+    public int getFuelStops() {return fuelStops;}
+    /**
+     * returns the difficulty of the route.
+     * @return
+     */
+    public String getDifficulty() {return difficulty;}
 
-    public String getDescription() {
-        return description;
-    }
-    public int getDistance() {
-        return distance;
-    }
-    public int getFuelStops() {
-        return fuelStops;
-    }
-    public String getDifficulty() {
-        return difficulty;
-    }
+    /**
+     * returns the list of the values that the value of the car need to be above in order to get the pl
+     * @return
+     */
     public List<Integer> getPlacing() { return placing; }
 }

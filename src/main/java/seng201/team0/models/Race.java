@@ -4,6 +4,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Class for the races avalible for the player and holds information about them. Each race has two
+ * routes for the players to choose from and each race has the specfified features.
+ */
 public class Race {
     private int hours;
     private int entries;
@@ -14,18 +18,27 @@ public class Race {
         this.entries = entries;
         this.prizeMoney = prizeMoney;
     }
+
+    /**
+     * sets the list of routes for a given race in the form of a list.
+     * @param routes
+     */
     public void setRoutes(List<Route> routes) {
         this.routes = routes;
     }
-    public int getHours() {
-        return hours;
-    }
-    public int getEntries() {
-        return entries;
-    }
+
+    /**
+     * returns the amount of prize money that first place would win from the given race.
+     * @return
+     */
     public int getPrizeMoney() {
         return prizeMoney;
     }
+
+    /**
+     * returns the list of routes for a given race.
+     * @return
+     */
     public List<Route> getRoutes() {
         return routes;
     }
