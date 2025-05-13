@@ -96,7 +96,7 @@ public class RaceController extends ScreenController{
                 alert.show();
                 if (event.getEventID() == 4) {
                     penalties++;
-
+                    timePenaltiesLabel.setText(penalties+"");
                 }
                 timeline.play();
             }
@@ -110,7 +110,6 @@ public class RaceController extends ScreenController{
                         alert.setTitle(event.getEventName());
                         alert.setHeaderText(null);
                         alert.setContentText(event.getMessage());
-
                         ButtonType yesButton = new ButtonType("Yes");
                         ButtonType noButton = new ButtonType("No");
                         alert.getButtonTypes().setAll(yesButton, noButton);
@@ -120,6 +119,7 @@ public class RaceController extends ScreenController{
                                 getPlayer().setMoney(getPlayer().getMoney() + event.getMoney());
                                 moneyLabel.setText(getPlayer().getMoney() + "");
                                 penalties++;
+                                timePenaltiesLabel.setText(penalties+"");
                                 timeline.play();
                                 getPlayer().getSelectedCar().setIsBroken(false);
                             } else if (!event.getContineRace()) {
