@@ -10,19 +10,22 @@ public class RandomEvent {
     private Boolean endRace = false;
     private Boolean contineRace = true;
     private int money;
-    public RandomEvent(int eventID, Cars currentCar) {
+    public RandomEvent(Cars currentCar) {
+        this.currentCar = currentCar;
+        Random rand = new Random();
+        eventID = rand.nextInt(3)+1;
         if (eventID == 1) {
             Random random = new Random();
-            if (this.currentCar.getReliability() > random.nextInt(80)+20) {
+            if (this.currentCar.getReliability() < random.nextInt(80)+20) {
                 eventName = "Breakdown";
                 message = "You have broken down, do you want pay $1000 to fix it?";
                 currentCar.setIsBroken(true);
                 money = -1000;
                 contineRace = false;
             }else{
+                eventID = 4;
                 eventName = "You're safe";
                 message = "You have passed a car Yay!!!";
-                money = 0;
             }
         }
         else if (eventID == 2) {
@@ -30,7 +33,7 @@ public class RandomEvent {
             message = "Stranded traveler bob wants a ride, will you pick him up?";
             money = 500;
         }
-        else if (eventID == 3) {
+        else {
             eventName = "Weather Warning";
             message = "A storm has started you must retire form the race";
             endRace = true;
@@ -41,6 +44,9 @@ public class RandomEvent {
     }
     public String getMessage() {
         return message;
+    }
+    public int getEventID() {
+        return eventID;
     }
     public int getMoney() {
         return money;
