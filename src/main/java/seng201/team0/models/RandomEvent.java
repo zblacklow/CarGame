@@ -23,7 +23,7 @@ public class RandomEvent {
     public RandomEvent(Cars currentCar) {
         this.currentCar = currentCar;
         Random rand = new Random();
-        eventID = rand.nextInt(3)+1;
+        eventID = rand.nextInt(4)+1;
         if (eventID == 1) {
             Random random = new Random();
             if (this.currentCar.getReliability() < random.nextInt(80)+20) {
@@ -43,10 +43,14 @@ public class RandomEvent {
             message = "Stranded traveler bob wants a ride, will you pick him up?";
             money = 500;
         }
-        else {
+        else if (eventID == 3) {
             eventName = "Weather Warning";
             message = "A storm has started you must retire form the race";
             endRace = true;
+        }
+        else {
+            eventName = "You're safe";
+            message = "You see your mum cheering you on";
         }
     }
 
