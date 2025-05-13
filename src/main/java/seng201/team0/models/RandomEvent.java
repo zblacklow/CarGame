@@ -23,12 +23,12 @@ public class RandomEvent {
     public RandomEvent(Cars currentCar) {
         this.currentCar = currentCar;
         Random rand = new Random();
-        eventID = rand.nextInt(4)+1;
+        eventID = rand.nextInt(7)+1;
         if (eventID == 1) {
             Random random = new Random();
             if (this.currentCar.getReliability() < random.nextInt(80)+20) {
                 eventName = "Breakdown";
-                message = "You have broken down, do you want pay $1000 to fix it?";
+                message = "You have broken down, do you want pay $1000 to fix it? You will also gain a time penalty";
                 currentCar.setIsBroken(true);
                 money = -1000;
                 contineRace = false;
@@ -40,7 +40,7 @@ public class RandomEvent {
         }
         else if (eventID == 2) {
             eventName = "Stranded Traveler";
-            message = "Stranded traveler bob wants a ride, will you pick him up?";
+            message = "Stranded traveler bob wants a ride, will you pick him up for 1 time penalty?";
             money = 500;
         }
         else if (eventID == 3) {

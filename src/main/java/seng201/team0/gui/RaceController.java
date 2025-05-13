@@ -15,7 +15,6 @@ import seng201.team0.models.Route;
 import java.util.List;
 import java.util.Optional;
 
-import static java.lang.Double.compare;
 import static java.lang.Math.*;
 
 public class RaceController extends ScreenController{
@@ -25,7 +24,7 @@ public class RaceController extends ScreenController{
     @FXML private Label race2Label;
     @FXML private Label race3Label;
     @FXML private Label moneyLabel;
-    @FXML private Label timePenaltiesLabel;
+    @FXML private Label timePenaltyLabel;
 
     private Timeline timeline;
     private double fuel = getPlayer().getSelectedCar().getFuel();
@@ -96,7 +95,7 @@ public class RaceController extends ScreenController{
                 alert.show();
                 if (event.getEventID() == 4) {
                     penalties++;
-
+                    timePenaltyLabel.setText(penalties+"");
                 }
                 timeline.play();
             }
@@ -110,7 +109,6 @@ public class RaceController extends ScreenController{
                         alert.setTitle(event.getEventName());
                         alert.setHeaderText(null);
                         alert.setContentText(event.getMessage());
-
                         ButtonType yesButton = new ButtonType("Yes");
                         ButtonType noButton = new ButtonType("No");
                         alert.getButtonTypes().setAll(yesButton, noButton);
@@ -120,6 +118,7 @@ public class RaceController extends ScreenController{
                                 getPlayer().setMoney(getPlayer().getMoney() + event.getMoney());
                                 moneyLabel.setText(getPlayer().getMoney() + "");
                                 penalties++;
+                                timePenaltyLabel.setText(penalties+"");
                                 timeline.play();
                                 getPlayer().getSelectedCar().setIsBroken(false);
                             } else if (!event.getContineRace()) {
@@ -163,7 +162,7 @@ public class RaceController extends ScreenController{
                         getPlayer().setMoney(getPlayer().getMoney() - 50);
                         moneyLabel.setText(getPlayer().getMoney()+"");
                         penalties++;
-                        timePenaltiesLabel.setText(penalties+"");
+                        timePenaltyLabel.setText(penalties+"");
                     }
                 timeline.play();
         });}); }
