@@ -12,7 +12,7 @@ public class Player {
     public int money;
     public int seasonLength;
     public int racesLeft;
-    public List<Integer> places;
+    public List<Integer> places = new ArrayList<>();
     public Cars selectedCar;
     public ArrayList<Cars> myCars = new ArrayList<>();
     public Dictionary<Parts, Integer> myParts = new Hashtable<>();

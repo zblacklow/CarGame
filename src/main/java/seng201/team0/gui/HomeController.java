@@ -15,6 +15,8 @@ public class HomeController extends ScreenController{
     @FXML
     private Button garageButton;
     @FXML
+    private Button endButton;
+    @FXML
     private Label moneyLabel;
     @FXML
     private Label seasonLengthLabel;
@@ -38,6 +40,7 @@ public class HomeController extends ScreenController{
         shopButton.setOnAction(event -> {getPlayer().getNavigator().launchStoreScreen(getPlayer());});
         garageButton.setOnAction(event -> {getPlayer().getNavigator().launchGarageScreen(getPlayer());});
         startButton.setOnAction(event -> {getPlayer().getNavigator().launchRouteScreen(getPlayer());});
+        endButton.setOnAction(event -> {getPlayer().getNavigator().launchEndScreen(getPlayer());});
 
     }
     public HomeController(Player player)
