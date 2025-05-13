@@ -81,7 +81,7 @@ public class RaceController extends ScreenController{
             i += round(((double) 1 / (getPlayer().getCurrentRoute().getFuelStops()+ 1))*100.0)/100.0;
             refuel();
         }
-        if (progress == 0.25) {
+        if ( (int) (progress*100) == 30  ||(getPlayer().getDifficulty()== "Hard" && (int) (progress*100) == 60) ||  (int) (progress*100) == 85)  {
             timeline.stop();
             RandomEvent event = new RandomEvent(getPlayer().getSelectedCar());
             if (event.getEventID() == 3) {
@@ -96,30 +96,35 @@ public class RaceController extends ScreenController{
                 timeline.play();
             }
             else {
-                Platform.runLater(() -> {
-                    Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-                    alert.setTitle(event.getEventName());
-                    alert.setHeaderText(null);
-                    alert.setContentText(event.getMessage());
+                if (getPlayer().getMoney() + event.getMoney() < 0) {
+                    showAlert("Your car has broken you cannot continue racing...");
+                }
+                else {
+                    Platform.runLater(() -> {
+                        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+                        alert.setTitle(event.getEventName());
+                        alert.setHeaderText(null);
+                        alert.setContentText(event.getMessage());
 
-                    ButtonType yesButton = new ButtonType("Yes");
-                    ButtonType noButton = new ButtonType("No");
-                    alert.getButtonTypes().setAll(yesButton, noButton);
-                    Optional<ButtonType> result = alert.showAndWait();
-                    result.ifPresent(response -> {
-                        if (response == yesButton) {
-                            getPlayer().setMoney(getPlayer().getMoney() + event.getMoney());
-                            moneyLabel.setText(getPlayer().getMoney() + "");
-                            timeline.play();
-                        } else if (!event.getContineRace()) {
-                            showAlert(event.getMessage());
-                        } else {
-                            timeline.play();
-                        }
+                        ButtonType yesButton = new ButtonType("Yes");
+                        ButtonType noButton = new ButtonType("No");
+                        alert.getButtonTypes().setAll(yesButton, noButton);
+                        Optional<ButtonType> result = alert.showAndWait();
+                        result.ifPresent(response -> {
+                            if (response == yesButton) {
+                                getPlayer().setMoney(getPlayer().getMoney() + event.getMoney());
+                                moneyLabel.setText(getPlayer().getMoney() + "");
+                                penalties++;
+                                timeline.play();
+                            } else if (!event.getContineRace()) {
+                                showAlert("Your car has broken you cannot continue racing...");
+                            } else {
+                                timeline.play();
+                            }
+                        });
                     });
-                })
+                }
             ;}
-
         }
     }
     public void refuel() {
@@ -151,6 +156,7 @@ public class RaceController extends ScreenController{
                         fuelProgressBar.setProgress(fuel / 100);
                         getPlayer().setMoney(getPlayer().getMoney() - 50);
                         moneyLabel.setText(getPlayer().getMoney()+"");
+                        penalties++;
                     }
                 timeline.play();
         });}); }
