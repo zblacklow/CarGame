@@ -58,12 +58,12 @@ public class RaceController extends ScreenController{
         }else{
             progress += 0.01;
             raceProgressBar.setProgress(progress);
-            fuel -= (2.5 - ((pow(getPlayer().getSelectedCar().getFuel(), 2)/10000)));
+            fuel -= (2.5 - ((pow(getPlayer().getSelectedCar().getFuelEfficency(), 2)/5000)));
             getPlayer().getSelectedCar().setFuel((int) fuel);
             fuelProgressBar.setProgress(fuel / 100);
             if (progress >= 1) {
                 timeline.stop();
-                int carValue = getPlayer().getSelectedCar().getSpeed() + getPlayer().getSelectedCar().getHandling() - (penalties*10);
+                int carValue = getPlayer().getSelectedCar().getSpeed() + getPlayer().getSelectedCar().getHandling() - (penalties*5);
                 for (int v = 0; v < currentRoute.getPlacing().size(); v++){
                     if (currentRoute.getPlacing().get(v) >= (carValue)){
                         place = v + 1;
@@ -88,17 +88,20 @@ public class RaceController extends ScreenController{
                 showAlert(event.getMessage());
             }
             else if (event.getEventID() >= 4) {
+                Platform.runLater(() -> {
                 Alert alert = new Alert(Alert.AlertType.INFORMATION);
                 alert.setTitle(event.getEventName());
                 alert.setHeaderText(null);
                 alert.setContentText(event.getMessage());
                 alert.show();
+                    timeline.play();
                 if (event.getEventID() == 4) {
                     penalties++;
                     timePenaltyLabel.setText(penalties+"");
+                    timeline.play();
                 }
-                timeline.play();
-            }
+
+            });}
             else {
                 if (getPlayer().getMoney() + event.getMoney() < 0) {
                     showAlert("Your car has broken you cannot continue racing...");
