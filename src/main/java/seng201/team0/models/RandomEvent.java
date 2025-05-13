@@ -23,7 +23,7 @@ public class RandomEvent {
     public RandomEvent(Cars currentCar) {
         this.currentCar = currentCar;
         Random rand = new Random();
-        eventID = rand.nextInt(4)+1;
+        eventID = rand.nextInt(7)+1;
         if (eventID == 1) {
             Random random = new Random();
             if (this.currentCar.getReliability() < random.nextInt(80)+20) {
