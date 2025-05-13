@@ -2,6 +2,9 @@ package seng201.team0.models;
 
 import java.util.Random;
 
+/**
+ * A class for the random events that could occur within the race.
+ */
 public class RandomEvent {
     private String eventName;
     private String message;
@@ -10,6 +13,13 @@ public class RandomEvent {
     private Boolean endRace = false;
     private Boolean contineRace = true;
     private int money;
+
+    /**
+     * the initiator class for random events that takes the current car as its parameter, there is a
+     * chance that the plat=yer current car breaks down depending on the reliability. Otherwise a storm
+     * could end the race, a traveller is stranded on the road or it would be a safe event.
+     * @param currentCar
+     */
     public RandomEvent(Cars currentCar) {
         this.currentCar = currentCar;
         Random rand = new Random();
@@ -43,21 +53,45 @@ public class RandomEvent {
             message = "You see your mum cheering you on";
         }
     }
+
+    /**
+     * returns the name of the random event
+     * @return
+     */
     public String getEventName() {
         return eventName;
     }
+
+    /**
+     * returns the random events message that will be displayed to the player.
+     * @return
+     */
     public String getMessage() {
         return message;
     }
+
+    /**
+     * returns the ID of the event, this allows for randomisation of events being dispayed and communication
+     * with the race controller.
+     * @return
+     */
     public int getEventID() {
         return eventID;
     }
+
+    /**
+     * returns the money that is either gained or spent on the event.
+     * @return
+     */
     public int getMoney() {
         return money;
     }
-    public Boolean getEndRace() {
-        return endRace;
-    }
+
+    /**
+     * tell the race controller to end the race if the car breaks down and the player chooses not
+     * to fix it.
+     * @return
+     */
     public Boolean getContineRace() {
         return contineRace;
     }

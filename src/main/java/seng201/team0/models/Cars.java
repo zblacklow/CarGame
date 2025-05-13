@@ -38,6 +38,12 @@ public class Cars {
         this.cost = cost;
         this.fuel = 100;
     }
+
+    /**
+     * takes the selected part and the current car and adds the upgrade to the car
+     * @param parts
+     * @param player
+     */
     public void addUpgrade(Parts parts, Player player) {
         // takes the part, finds what it upgrades, adds upgrade amount to variable unless it'll go over 100%.
         // prints error - asks to sell, or if works adds to upgrade list.
