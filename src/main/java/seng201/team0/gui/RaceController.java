@@ -25,6 +25,7 @@ public class RaceController extends ScreenController{
     @FXML private Label race2Label;
     @FXML private Label race3Label;
     @FXML private Label moneyLabel;
+    @FXML private Label timePenaltiesLabel;
 
     private Timeline timeline;
     private double fuel = getPlayer().getSelectedCar().getFuel();
@@ -63,7 +64,7 @@ public class RaceController extends ScreenController{
             fuelProgressBar.setProgress(fuel / 100);
             if (progress >= 1) {
                 timeline.stop();
-                int carValue = getPlayer().getSelectedCar().getSpeed() + getPlayer().getSelectedCar().getHandling() - penalties;
+                int carValue = getPlayer().getSelectedCar().getSpeed() + getPlayer().getSelectedCar().getHandling() - (penalties*10);
                 for (int v = 0; v < currentRoute.getPlacing().size(); v++){
                     if (currentRoute.getPlacing().get(v) >= (carValue)){
                         place = v + 1;
@@ -146,7 +147,7 @@ public class RaceController extends ScreenController{
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
                 alert.setTitle("Refuel");
                 alert.setHeaderText(null);
-                alert.setContentText("Do you want to refuel " + getPlayer().getSelectedCar().getName() + " for $50?");
+                alert.setContentText("Do you want to refuel " + getPlayer().getSelectedCar().getName() + " for $50? and 1 time penality?");
 
                 ButtonType yesButton = new ButtonType("Yes");
                 ButtonType noButton = new ButtonType("No");
@@ -162,6 +163,7 @@ public class RaceController extends ScreenController{
                         getPlayer().setMoney(getPlayer().getMoney() - 50);
                         moneyLabel.setText(getPlayer().getMoney()+"");
                         penalties++;
+                        timePenaltiesLabel.setText(penalties+"");
                     }
                 timeline.play();
         });}); }
