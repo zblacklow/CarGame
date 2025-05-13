@@ -33,7 +33,7 @@ public class RandomEvent {
                 money = -1000;
                 contineRace = false;
             }else{
-                eventID = 4;
+                eventID = 8;
                 eventName = "You're safe";
                 message = "You have passed a car Yay!!!";
             }
@@ -48,9 +48,21 @@ public class RandomEvent {
             message = "A storm has started you must retire form the race";
             endRace = true;
         }
-        else {
+        else if (eventID == 4) {
+            eventName = "Construction ahead";
+            message = "There is construction ahead, take a detour and 1 time penalty";
+        }
+        else if (eventID == 5) {
             eventName = "You're safe";
             message = "You see your mum cheering you on";
+        }
+        else if (eventID == 6) {
+            eventName = "You're safe";
+            message = "There is a storm on the other route, you have avoided it for now...";
+        }
+        else if (eventID == 7) {
+            eventName = "You're safe";
+            message = "Look out the window at the beautiful view";
         }
     }
 

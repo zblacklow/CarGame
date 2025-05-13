@@ -31,6 +31,12 @@ public class HomeController extends ScreenController{
 
         if (getPlayer().getSelectedCar().getFuel() <= 0) {
             startButton.setDisable(true);
+            warningLabel4.setText("You have no fuel, go to the garage to refuel");
+            warningLabel4.setVisible(true);
+        }
+        if (getPlayer().getSelectedCar().getIsBroken()) {
+            startButton.setDisable(true);
+            warningLabel4.setText("Your car is broken! Go to the garage to fix");
             warningLabel4.setVisible(true);
         }
         moneyLabel.setText(getPlayer().getMoney() + "");

@@ -81,18 +81,22 @@ public class RaceController extends ScreenController{
             i += round(((double) 1 / (getPlayer().getCurrentRoute().getFuelStops()+ 1))*100.0)/100.0;
             refuel();
         }
-        if ( (int) (progress*100) == 30  ||(getPlayer().getDifficulty()== "Hard" && (int) (progress*100) == 60) ||  (int) (progress*100) == 85)  {
+        if ( (int) (progress*100) == 30  ||(getPlayer().getDifficulty().equals("Hard")  && (int) (progress*100) == 60) ||  (int) (progress*100) == 85)  {
             timeline.stop();
             RandomEvent event = new RandomEvent(getPlayer().getSelectedCar());
             if (event.getEventID() == 3) {
                 showAlert(event.getMessage());
             }
-            else if (event.getEventID() == 4) {
+            else if (event.getEventID() >= 4) {
                 Alert alert = new Alert(Alert.AlertType.INFORMATION);
                 alert.setTitle(event.getEventName());
                 alert.setHeaderText(null);
                 alert.setContentText(event.getMessage());
                 alert.show();
+                if (event.getEventID() == 4) {
+                    penalties++;
+
+                }
                 timeline.play();
             }
             else {
@@ -116,6 +120,7 @@ public class RaceController extends ScreenController{
                                 moneyLabel.setText(getPlayer().getMoney() + "");
                                 penalties++;
                                 timeline.play();
+                                getPlayer().getSelectedCar().setIsBroken(false);
                             } else if (!event.getContineRace()) {
                                 showAlert("Your car has broken you cannot continue racing...");
                             } else {
