@@ -11,6 +11,10 @@ public class SpeedPart extends Parts {
     }
     @Override
     public void addValue(Cars car) {
-        car.speed += value;
+        if (car.speed + value <= 100){
+            car.speed += value;
+        }else{
+            throw new IllegalArgumentException("Value cannot be greater than 100");
+        }
     }
 }

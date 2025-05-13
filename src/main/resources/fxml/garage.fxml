@@ -272,6 +272,13 @@
                   <Insets />
                </GridPane.margin>
             </ProgressBar>
+            <Button fx:id="fixButton" mnemonicParsing="false" text="FIX!" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="3" GridPane.valignment="BOTTOM">
+               <GridPane.margin>
+                  <Insets bottom="12.0" right="20.0" />
+               </GridPane.margin>
+            </Button>
+            <Label fx:id="warningLabel5" text="Your current car is broken, fix it!" textFill="RED" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="BOTTOM" />
+            <Label fx:id="warningLabel6" prefHeight="43.0" prefWidth="221.0" text="You have fully upgraded this! maybe sell the part." textFill="RED" wrapText="true" GridPane.columnIndex="1" GridPane.columnSpan="2147483647" GridPane.halignment="CENTER" GridPane.valignment="TOP" />
          </children>
       </GridPane>
       <Label layoutX="10.0" layoutY="8.0" prefHeight="36.0" prefWidth="335.0" text="Welcome to your Garage">

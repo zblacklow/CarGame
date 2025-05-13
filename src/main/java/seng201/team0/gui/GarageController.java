@@ -61,6 +61,9 @@ public class GarageController extends ScreenController{
     private Label currentCarLabel;
     @FXML
     private ProgressBar fuelProgressBar;
+    @FXML private Button fixButton;
+    @FXML private Label warningLabel5;
+    @FXML private Label warningLabel6;
 
     private Cars clickedCar;
     private Parts selectedPart;
@@ -78,6 +81,8 @@ public class GarageController extends ScreenController{
         currentCarLabel.setText(getPlayer().getSelectedCar().getName());
         upgradeButton.setDisable(true);
         updateCarStats(getPlayer().getSelectedCar());
+        fixButton.setVisible(false);
+
         List<Button> partsButtons = List.of(handelingPartButton,reliabilityPartButton,speedPartButton,fuelEfficencyPartButton);
         List<Button> carButtons = List.of(mcSpeedyButton,sallyButton,tomButton,rustyButton);
         for (int i = 0; i < carButtons.size(); i++) {
@@ -93,6 +98,7 @@ public class GarageController extends ScreenController{
         selectCarButton.setOnAction(event -> {onSelectCarButtonClicked();});
         upgradeButton.setOnAction(event -> {onUpgradeButtonClicked();});
         refuelButton.setOnAction(event -> {onRefuelButtonClicked(carButtons);});
+        fixButton.setOnAction(event -> {onFixButtonClicked();});
     }
 
     /**
@@ -129,6 +135,14 @@ public class GarageController extends ScreenController{
         SpeedLabel.setText(car.getSpeed()+"");
         HandelingLabel.setText(car.getHandling()+"");
         fuelProgressBar.setProgress(car.getFuel()/100);
+        if (clickedCar.getIsBroken()){
+            fixButton.setVisible(true);
+            homeButton.setDisable(false);
+            shopButton.setDisable(false);
+            warningLabel5.setVisible(true);
+        }else{
+            fixButton.setVisible(false);
+        }
     }
 
     /**
@@ -166,15 +180,24 @@ public class GarageController extends ScreenController{
      * add the selected upgrade to the clicked on car.
      */
     public void onUpgradeButtonClicked() {
-        clickedCar.addUpgrade(selectedPart, getPlayer());
-        refuelButton.setDisable(true);
-        updateCarStats(clickedCar);
-        updatePartStats(selectedPart);
-        getPlayer().getMyParts().get(selectedPart);
-        upgradeButton.setDisable(true);
+        try {
+            clickedCar.addUpgrade(selectedPart, getPlayer());
+            refuelButton.setDisable(true);
+            updateCarStats(clickedCar);
+            updatePartStats(selectedPart);
+            getPlayer().getMyParts().get(selectedPart);
+            upgradeButton.setDisable(true);
+        }catch (IllegalArgumentException e){
+            warningLabel6.setVisible(true);
+            fixButton.setVisible(true);
+        }
     }
 
-
+    public void onFixButtonClicked() {
+        clickedCar.setIsBroken(false);
+        fixButton.setVisible(false);
+        warningLabel5.setVisible(false);
+    }
     public void onRefuelButtonClicked(List<Button> carButtons) {
         double fuel = getPlayer().getSelectedCar().getFuel();
         fuel = min(100, getPlayer().getSelectedCar().getFuel()+50);
