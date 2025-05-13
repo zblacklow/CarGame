@@ -30,7 +30,5 @@ public class Route {
     public String getDifficulty() {
         return difficulty;
     }
-    public List<Integer> getPlacing() {
-        return placing;
-    }
+    public List<Integer> getPlacing() { return placing; }
 }

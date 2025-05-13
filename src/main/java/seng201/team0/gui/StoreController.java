@@ -68,14 +68,15 @@ public class StoreController extends ScreenController {
     public void initialize() {
         if (getPlayer().getMyCars().isEmpty()) {
             homeButton.setDisable(true);
+            garageButton.setDisable(true);
         }
         else {
             warningLabel3.setVisible(false);
+            sellButton.setDisable(false);
         }
         warningLabel2.setVisible(false);
         buyButton.setDisable(true);
         sellButton.setDisable(true);
-        garageButton.setDisable(true);
         moneyLabel.setText(getPlayer().getMoney()+"");
         selectedCar = getPlayer().getAvailableCars().get(3);
         List<Button> partsButtons = List.of(handelingPartButton,reliabilityPartButton,speedPartButton,fuelEfficencyPartButton);

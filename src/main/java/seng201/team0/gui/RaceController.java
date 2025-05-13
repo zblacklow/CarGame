@@ -28,8 +28,8 @@ public class RaceController extends ScreenController{
     private double fuel = getPlayer().getSelectedCar().getFuel();
     private double progress = 0;
     private double i = round(((double) 1 / (getPlayer().getCurrentRoute().getFuelStops()+ 1))*100.0)/100.0;
-    private Route currentRoute = getPlayer().getCurrentRoute();
-    private int penalties;
+    private final Route currentRoute = getPlayer().getCurrentRoute();
+    private int penalties = 0;
     private int place;
     private int prizeMoney;
 
@@ -58,14 +58,16 @@ public class RaceController extends ScreenController{
             raceProgressBar.setProgress(progress);
             fuel -= (2.5 - ((pow(getPlayer().getSelectedCar().getFuel(), 2)/10000)));
             getPlayer().getSelectedCar().setFuel((int) fuel);
-            fuelProgressBar.setProgress( fuel/100);
+            fuelProgressBar.setProgress(fuel / 100);
             if (progress >= 1) {
                 timeline.stop();
                 int carValue = getPlayer().getSelectedCar().getSpeed() + getPlayer().getSelectedCar().getHandling() - penalties;
                 for (int v = 0; v < currentRoute.getPlacing().size(); v++){
-                    if (currentRoute.getPlacing().get(v).equals(carValue));{
+                    if (currentRoute.getPlacing().get(v) >= (carValue)){
                         place = v + 1;
-                        if (v <= 2){prizeMoney = getPlayer().getCurrentRace().getPrizeMoney() - (300*v);}
+                        getPlayer().setAveragePlace(place);
+                        if (v <= 2){prizeMoney = getPlayer().getCurrentRace().getPrizeMoney() - (300*v);
+                            getPlayer().setAveragePlace(getPlayer().getPrizeMoneyWon() + prizeMoney);}
                         else{prizeMoney = 0;}
                     }
                 }

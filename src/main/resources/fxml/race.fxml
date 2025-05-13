@@ -6,6 +6,8 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.RaceController">
    <children>
@@ -36,10 +38,19 @@
             </ImageView>
          </graphic>
       </Label>
-      <ProgressBar fx:id="raceProgressBar" layoutX="145.0" layoutY="60.0" prefHeight="52.0" prefWidth="296.0" progress="0.0" />
-      <ProgressBar fx:id="fuelProgressBar" layoutX="-29.0" layoutY="211.0" prefWidth="200.0" progress="1.0" rotate="-90.0" />
-      <Label layoutX="60.0" layoutY="95.0" text="Fuel" />
-      <Label layoutX="262.0" layoutY="43.0" text="Progression" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#ffe380" height="28.0" layoutX="240.0" layoutY="287.0" stroke="BLACK" strokeType="INSIDE" width="107.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#ffe380" height="28.0" layoutX="33.0" layoutY="91.0" stroke="BLACK" strokeType="INSIDE" width="56.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#ffe380" height="28.0" layoutX="485.0" layoutY="30.0" stroke="BLACK" strokeType="INSIDE" width="114.0" />
+      <ProgressBar fx:id="raceProgressBar" layoutX="146.0" layoutY="379.0" prefHeight="52.0" prefWidth="296.0" progress="0.0" AnchorPane.bottomAnchor="35.0" />
+      <ProgressBar fx:id="fuelProgressBar" layoutX="-29.0" layoutY="211.0" prefWidth="200.0" progress="1.0" rotate="-90.0" AnchorPane.leftAnchor="-39.0" />
+      <Label layoutX="46.0" layoutY="95.0" text="Fuel">
+         <font>
+            <Font size="15.0" />
+         </font></Label>
+      <Label layoutX="251.0" layoutY="322.0" text="Progression" AnchorPane.bottomAnchor="100.0">
+         <font>
+            <Font size="15.0" />
+         </font></Label>
       <Label layoutX="495.0" layoutY="24.0" text="Money: $">
          <padding>
             <Insets right="45.0" top="10.0" />

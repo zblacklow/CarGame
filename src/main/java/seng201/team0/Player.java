@@ -12,7 +12,7 @@ public class Player {
     public int money;
     public int seasonLength;
     public int racesLeft;
-    public int averagePlace;
+    public List<Integer> places;
     public Cars selectedCar;
     public ArrayList<Cars> myCars = new ArrayList<>();
     public Dictionary<Parts, Integer> myParts = new Hashtable<>();
@@ -23,17 +23,18 @@ public class Player {
     private List<Race> availableRaces;
     private Race currentRace;
     private Route currentRoute;
+    public int prizeMoneyWon;
 
     public Player(ScreenNavigator navigator) {
         for (Parts part : availibleParts) {
             myParts.put(part, 0);
         }
         Race race1 = new Race(5,4,1500);
-        race1.setRoutes(List.of(new Route("Winding Road Route", 450, 2, "Hard",List.of(180, 150, 120, 60, 60)), new Route("Scenic Route", 400, 3, "Medium", List.of(150, 125, 90, 70, 55))));
+        race1.setRoutes(List.of(new Route("Winding Road Route", 450, 2, "Hard",List.of(180, 150, 120, 80, 60)), new Route("Scenic Route", 400, 3, "Medium", List.of(150, 125, 90, 70, 55))));
         Race race2 = new Race(7,3,2100);
         race2.setRoutes(List.of(new Route("Lonely Road", 700, 4, "Easy", List.of(165, 135, 100, 70)), new Route("Dusty Route", 650, 3, "Medium", List.of(165, 135, 100, 70))));
         Race race3 = new Race(3,6,900);
-        race3.setRoutes(List.of(new Route("Coastal Route", 250, 1, "Hard",List.of(185,165,150,130,110,95,75)), new Route("Smooth sailing Route", 300, 3, "Easy",List.of(145, 130, 110, 95, 80,60, 45 ))));
+        race3.setRoutes(List.of(new Route("Coastal Route", 250, 1, "Hard",List.of(185,165,150,130,110,95,75)), new Route("Smooth sailing Route", 300, 3, "Easy",List.of(145, 130, 110, 95, 80,55, 45 ))));
         availableRaces = List.of(race1, race2, race3);
         this.navigator = navigator;
         navigator.launchSetupScreen(this);
@@ -58,11 +59,11 @@ public class Player {
         this.racesLeft = racesLeft;
     }
     public int getAveragePlace(){
-        return averagePlace;
+        int sum = 0;
+        for (Integer place : places) {sum += place;}
+        return (int) (sum / places.size());
     }
-    public void setAveragePlace(int averagePlace){
-        this.averagePlace = averagePlace;
-    }
+    public void setAveragePlace(int place){places.add(place);}
     public String getDifficulty(){
         return difficulty;
     }
@@ -90,7 +91,7 @@ public class Player {
     public List<Race> getAvailableRaces() {
         return availableRaces;
     }
-    public int prizeMoneyWon;
+
 
     public void setCurrentRace(Race currentRace) {
         this.currentRace = currentRace;
@@ -105,6 +106,7 @@ public class Player {
         return currentRoute;
     }
     public int getPrizeMoneyWon(){return prizeMoneyWon;}
+    public void setPrizeMoneyWon(int money){prizeMoneyWon = money;}
 
      public void onSetupComplete(String name, int seasonLength, String difficulty, int money) {
         this.name = name;
