@@ -12,6 +12,10 @@ import java.util.List;
 
 import static java.lang.Math.min;
 
+/**
+ * subclass of {@code ScreenController} that acts as the garage for the player, showing their cars and
+ * parts that they have, they also can add upgrade parts and refuel their selected cars.
+ */
 public class GarageController extends ScreenController{
     @FXML
     private Button refuelButton;
@@ -61,7 +65,11 @@ public class GarageController extends ScreenController{
     private Cars clickedCar;
     private Parts selectedPart;
 
-
+    /**
+     * initalizes the garage when opened from the store or home screens, updates to the current cars
+     * statistics and sets the buttons and labels accordingly, only showing the cars you own and stating
+     * the amount of each part the player has in their inventory.
+     */
     public void initialize() {
         updateCarStats(getPlayer().getSelectedCar());
         moneyLabel.setText(getPlayer().getMoney()+"");
@@ -87,11 +95,20 @@ public class GarageController extends ScreenController{
         refuelButton.setOnAction(event -> {onRefuelButtonClicked(carButtons);});
     }
 
+    /**
+     * when the home button is clicked, they are taken to the home screen.
+     */
     @FXML
     public void onHomeButtonClicked() {
         getPlayer().onHomeClicked();
     }
 
+    /**
+     * when a car is selected from the inventory the stats are corrected to show for the selected car and
+     * the option of the player changing their current car is given if needed.
+     * @param carButtons
+     * @param carIndex
+     */
     private void onCarButtonClicked(List<Button> carButtons, int carIndex) {
         updateCarStats(getPlayer().getAvailableCars().get(carIndex));
         clickedCar = getPlayer().getAvailableCars().get(carIndex);
@@ -101,6 +118,10 @@ public class GarageController extends ScreenController{
         refuelButton.setDisable(!(getPlayer().getSelectedCar().getFuel() < 100));
 
     }
+
+    /**
+     * updates the statisics shown on screen to be for the @param car.
+     */
     private void updateCarStats(Cars car) {
         CarNameLabel.setText(car.getName());
         ReliabilityLabel.setText(car.getReliability()+"");
@@ -109,9 +130,16 @@ public class GarageController extends ScreenController{
         HandelingLabel.setText(car.getHandling()+"");
         fuelProgressBar.setProgress(car.getFuel()/100);
     }
+
+    /**
+     * for a selected part when clicked the screen the amount of parts available to the player is shown
+     * and the option to add the upgrade to the selected car becomes available.
+     * @param partsButtons
+     * @param partIndex
+     */
     private void onPartButtonClicked(List<Button> partsButtons, int partIndex) {
-        updatePartsStats(getPlayer().getAvailableParts().get(partIndex));
         selectedPart = getPlayer().getAvailableParts().get(partIndex);
+        updatePartStats(selectedPart);
         if (getPlayer().getMyParts().get(selectedPart) == 0) {
             upgradeButton.setDisable(true);
         }else {
@@ -119,22 +147,33 @@ public class GarageController extends ScreenController{
         }
     }
 
-    private void updatePartsStats(Parts parts) {
-        PartsOwnedLabel.setText(getPlayer().getMyParts().get(parts).toString());
+    public void updatePartStats(Parts part) {
+        PartsOwnedLabel.setText(getPlayer().getMyParts().get(part).toString());
     }
 
+
+    /**
+     * updates the players selected car when the select button is pressed, and they will now be racing
+     * with them.
+     */
     public void onSelectCarButtonClicked() {
         getPlayer().setSelectedCar(clickedCar);
+        updateCarStats(clickedCar);
+        currentCarLabel.setText(clickedCar.getName());
     }
 
+    /**
+     * add the selected upgrade to the clicked on car.
+     */
     public void onUpgradeButtonClicked() {
         clickedCar.addUpgrade(selectedPart, getPlayer());
         refuelButton.setDisable(true);
         updateCarStats(clickedCar);
-        updatePartsStats(selectedPart);
+        updatePartStats(selectedPart);
         getPlayer().getMyParts().get(selectedPart);
         upgradeButton.setDisable(true);
     }
+
 
     public void onRefuelButtonClicked(List<Button> carButtons) {
         double fuel = getPlayer().getSelectedCar().getFuel();
