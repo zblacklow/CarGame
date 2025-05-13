@@ -11,6 +11,12 @@ public class ReliabilityPart extends Parts {
     }
     @Override
     public void addValue(Cars car) {
-        car.reliability += value;
+        if (car.reliability + value <= 100){
+            car.reliability += value;
+        }else{
+            throw new IllegalArgumentException("Value cannot be greater than 100");
+        }
+
+
     }
 }

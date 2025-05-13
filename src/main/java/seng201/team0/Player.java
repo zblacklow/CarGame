@@ -30,11 +30,14 @@ public class Player {
             myParts.put(part, 0);
         }
         Race race1 = new Race(5,4,1500);
-        race1.setRoutes(List.of(new Route("Winding Road Route", 450, 2, "Hard",List.of(180, 150, 120, 80, 60)), new Route("Scenic Route", 400, 3, "Medium", List.of(150, 125, 90, 70, 55))));
+        race1.setRoutes(List.of(new Route("Winding Road Route", 450, 2, "Hard"), new Route("Scenic Route", 400, 3, "Medium")));
+        race1.setPlaces(List.of(175,150, 125, 90, 70, 55));
         Race race2 = new Race(7,3,2100);
-        race2.setRoutes(List.of(new Route("Lonely Road", 700, 4, "Easy", List.of(165, 135, 100, 70)), new Route("Dusty Route", 650, 3, "Medium", List.of(165, 135, 100, 70))));
+        race2.setRoutes(List.of(new Route("Lonely Road", 700, 4, "Easy"), new Route("Dusty Route", 650, 3, "Medium")));
+        race2.setPlaces(List.of(150, 100, 80, 50));
         Race race3 = new Race(3,6,900);
-        race3.setRoutes(List.of(new Route("Coastal Route", 250, 1, "Hard",List.of(185,165,150,130,110,95,75)), new Route("Smooth sailing Route", 300, 3, "Easy",List.of(145, 130, 110, 95, 80,55, 45 ))));
+        race3.setRoutes(List.of(new Route("Coastal Route", 250, 1, "Hard"), new Route("Smooth sailing Route", 300, 3, "Easy")));
+        race3.setPlaces(List.of(145, 130, 110, 95, 80,55, 45));
         availableRaces = List.of(race1, race2, race3);
         this.navigator = navigator;
         navigator.launchSetupScreen(this);

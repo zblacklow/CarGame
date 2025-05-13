@@ -11,6 +11,11 @@ public class HandlingPart extends Parts {
     }
     @Override
     public void addValue(Cars car) {
-        car.handling += value;
+        if (car.handling + value <= 100){
+            car.handling += value;
+        }else{
+            throw new IllegalArgumentException("Value cannot be greater than 100");
+        }
+
     }
 }

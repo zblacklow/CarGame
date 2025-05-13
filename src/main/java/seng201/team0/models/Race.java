@@ -13,6 +13,7 @@ public class Race {
     private int entries;
     private int prizeMoney;
     public List<Route> routes;
+    public List<Integer> places = new ArrayList<>();
     public Race(int hours, int entries, int prizeMoney) {
         this.hours = hours;
         this.entries = entries;
@@ -41,6 +42,12 @@ public class Race {
      */
     public List<Route> getRoutes() {
         return routes;
+    }
+    public void setPlaces(List<Integer> places) {
+        this.places = places;
+    }
+    public List<Integer> getPlaces() {
+        return places;
     }
 
 }
