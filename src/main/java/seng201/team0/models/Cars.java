@@ -7,8 +7,9 @@ package seng201.team0.models;
 
 import seng201.team0.Player;
 
+import java.io.Serializable;
 import java.util.ArrayList;
-public class Cars {
+public class Cars implements Buyables{
     //Parent class of the cars
     public String name;
     public int speed;
@@ -52,13 +53,14 @@ public class Cars {
         player.getMyParts().put(parts, player.getMyParts().get(parts) - 1);
         this.cost += parts.cost;
     }
-
+    @Override
     public void buy(Player player) {
         if (player.money >= cost) {
             player.money -= cost;
             player.myCars.add(this);
         }
     }
+    @Override
     public void sell(Player player) {
         player.money += cost;
         player.myCars.remove(this);
