@@ -186,6 +186,7 @@ public class StoreController extends ScreenController {
         warningLabel2.setVisible(false);
         garageButton.setDisable(true);
         warningLabel3.setVisible(true);
+        sellButton.setDisable(true);
     }
     public void setHasCarsVisuals() {
         homeButton.setDisable(false);
