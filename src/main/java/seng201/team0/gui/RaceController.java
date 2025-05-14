@@ -23,6 +23,7 @@ public class RaceController extends ScreenController{
     @FXML private Label race1Label;
     @FXML private Label race2Label;
     @FXML private Label race3Label;
+    @FXML private Label race4Label;
     @FXML private Label moneyLabel;
     @FXML private Label timePenaltyLabel;
 
@@ -36,9 +37,9 @@ public class RaceController extends ScreenController{
     private int prizeMoney;
 
     public void initialize() {
-        List<Label> raceImages = List.of(race1Label, race2Label, race3Label);
+        List<Label> raceImages = List.of(race1Label, race2Label, race3Label, race4Label);
         for (int i = 0; i < raceImages.size(); i++) {
-            if (getPlayer().getAvailableRaces().indexOf(getPlayer().getCurrentRace()) != i) {
+            if (getPlayer().getAllRaces().indexOf(getPlayer().getCurrentRace()) != i) {
                 raceImages.get(i).setVisible(false);
             }
         }
@@ -64,8 +65,8 @@ public class RaceController extends ScreenController{
             if (progress >= 1) {
                 timeline.stop();
                 int carValue = getPlayer().getSelectedCar().getSpeed() + getPlayer().getSelectedCar().getHandling() - (penalties*5);
-                for (int v = 0; v < getPlayer().getCurrentRace().getPlacing().size(); v++){
-                    if (getPlayer().getCurrentRace().getPlacing().get(v) >= (carValue)){
+                for (int v = 0; v < getPlayer().getCurrentRace().getPlaces().size(); v++){
+                    if (getPlayer().getCurrentRace().getPlaces().get(v) >= (carValue)){
                         place = v + 1;
                         getPlayer().setAveragePlace(place);
                         if (v <= 2){prizeMoney = getPlayer().getCurrentRace().getPrizeMoney() - (300*v);

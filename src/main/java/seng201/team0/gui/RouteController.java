@@ -28,6 +28,10 @@ public class RouteController extends ScreenController{
     private Button race2Button;
     @FXML
     private Button race3Button;
+    @FXML private Button race4Button;
+    @FXML private Label entriesLabel;
+    @FXML private Label prizeMoneyLabel;
+    @FXML private Label hoursLabel;
     @FXML
     private Button route1Button;
     @FXML
@@ -46,7 +50,22 @@ public class RouteController extends ScreenController{
         startButton.setDisable(true);
         seasonLengthLabel.setText(getPlayer().getSeasonLength()+"");
         racesRemainingLabel.setText(getPlayer().getRacesLeft()+"");
-        List<Button> raceButtons = List.of(race1Button, race2Button, race3Button);
+        List<Button> raceButtons;
+        if (getPlayer().getAvailableRaces().get(2).equals("race3")) {
+            raceButtons = List.of(race1Button, race2Button, race3Button);
+            race4Button.setVisible(false);
+            race3Button.setVisible(true);
+            entriesLabel.setText(getPlayer().race3.getEntries()+"");
+            prizeMoneyLabel.setText(getPlayer().race3.getPrizeMoney()+"");
+            hoursLabel.setText(getPlayer().race3.getHours()+"");
+        }else{
+            raceButtons = List.of(race1Button, race2Button, race4Button);
+            race3Button.setVisible(false);
+            race4Button.setVisible(true);
+            entriesLabel.setText(getPlayer().race4.getEntries()+"");
+            prizeMoneyLabel.setText(getPlayer().race4.getPrizeMoney()+"");
+            hoursLabel.setText(getPlayer().race4.getHours()+"");
+        }
         List<Button> routeButtons = List.of(route1Button, route2Button);
         for (int i = 0; i < raceButtons.size(); i++) {
             int buttonIndex = i;

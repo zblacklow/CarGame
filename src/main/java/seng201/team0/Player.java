@@ -28,6 +28,7 @@ public class Player {
     public Race race2;
     public Race race3;
     public Race race4;
+    public List<Race> allRaces = new ArrayList<>();
 
     public Player(ScreenNavigator navigator) {
         for (Parts part : availibleParts) {
@@ -45,6 +46,7 @@ public class Player {
         race4 = new Race(7,5,1800);
         race4.setRoutes(List.of(new Route("Mountain Escape Road", 750, 4, "Easy"), new Route("Foggy Route", 600, 2, "Hard")));
         race4.setPlaces(List.of(130,115,90,60,30));
+        allRaces = List.of(race1, race2, race3, race4);
         this.navigator = navigator;
         navigator.launchSetupScreen(this);
     }
@@ -107,7 +109,9 @@ public class Player {
         }
         return availableRaces;
     }
-
+    public List<Race> getAllRaces() {
+        return allRaces;
+    }
 
     public void setCurrentRace(Race currentRace) {
         this.currentRace = currentRace;

@@ -49,5 +49,10 @@ public class Race {
     public List<Integer> getPlaces() {
         return places;
     }
-
+    public int getHours() {
+        return hours;
+    }
+    public int getEntries() {
+        return entries;
+    }
 }

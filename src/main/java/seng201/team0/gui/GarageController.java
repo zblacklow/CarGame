@@ -82,7 +82,8 @@ public class GarageController extends ScreenController{
         upgradeButton.setDisable(true);
         updateCarStats(getPlayer().getSelectedCar());
         fixButton.setVisible(false);
-
+        warningLabel5.setVisible(false);
+        warningLabel6.setVisible(false);
         List<Button> partsButtons = List.of(handelingPartButton,reliabilityPartButton,speedPartButton,fuelEfficencyPartButton);
         List<Button> carButtons = List.of(mcSpeedyButton,sallyButton,tomButton,rustyButton);
         for (int i = 0; i < carButtons.size(); i++) {
@@ -135,13 +136,14 @@ public class GarageController extends ScreenController{
         SpeedLabel.setText(car.getSpeed()+"");
         HandelingLabel.setText(car.getHandling()+"");
         fuelProgressBar.setProgress(car.getFuel()/100);
-        if (clickedCar.getIsBroken()){
+        if (getPlayer().getSelectedCar().getIsBroken()){
             fixButton.setVisible(true);
             homeButton.setDisable(false);
             shopButton.setDisable(false);
             warningLabel5.setVisible(true);
         }else{
             fixButton.setVisible(false);
+            warningLabel5.setVisible(false);
         }
     }
 
@@ -152,11 +154,12 @@ public class GarageController extends ScreenController{
      * @param partIndex
      */
     private void onPartButtonClicked(List<Button> partsButtons, int partIndex) {
+        warningLabel6.setVisible(false);
         selectedPart = getPlayer().getAvailableParts().get(partIndex);
         updatePartStats(selectedPart);
         if (getPlayer().getMyParts().get(selectedPart) == 0) {
             upgradeButton.setDisable(true);
-        }else {
+        } else {
             upgradeButton.setDisable(false);
         }
     }
@@ -189,7 +192,7 @@ public class GarageController extends ScreenController{
             upgradeButton.setDisable(true);
         }catch (IllegalArgumentException e){
             warningLabel6.setVisible(true);
-            fixButton.setVisible(true);
+
         }
     }
 
