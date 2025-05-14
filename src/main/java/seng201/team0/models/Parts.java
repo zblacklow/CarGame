@@ -3,6 +3,7 @@ package seng201.team0.models;
 import seng201.team0.Player;
 
 
+import java.io.Serializable;
 import java.util.*;
 
 /**
@@ -10,7 +11,7 @@ import java.util.*;
  * car function.
  */
 
-public class Parts {
+public class Parts implements Buyables{
     public String name;
     public String upgradeType;
     public int value;
@@ -35,6 +36,7 @@ public class Parts {
      * the players inventory.
      * @param player
      */
+    @Override
     public void buy(Player player) {
         if (player.money >= cost) {
             player.money -= cost;
@@ -47,6 +49,7 @@ public class Parts {
      * the players inventory.
      * @param player
      */
+    @Override
     public void sell(Player player) {
         player.money += cost;
         player.myParts.put(this, player.myParts.get(this) - 1);
