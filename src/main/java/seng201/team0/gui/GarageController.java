@@ -100,14 +100,7 @@ public class GarageController extends ScreenController{
         upgradeButton.setOnAction(event -> {onUpgradeButtonClicked();});
         refuelButton.setOnAction(event -> {onRefuelButtonClicked(carButtons);});
         fixButton.setOnAction(event -> {onFixButtonClicked();});
-    }
-
-    /**
-     * when the home button is clicked, they are taken to the home screen.
-     */
-    @FXML
-    public void onHomeButtonClicked() {
-        getPlayer().onHomeClicked();
+        homeButton.setOnAction(event -> getPlayer().getNavigator().launchHomeScreen(getPlayer()));
     }
 
     /**

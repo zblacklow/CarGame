@@ -6,6 +6,7 @@ import javafx.scene.control.Label;
 import seng201.team0.Player;
 import seng201.team0.models.Cars;
 import seng201.team0.models.Parts;
+import seng201.team0.services.StoreService;
 
 import java.util.List;
 
@@ -63,22 +64,21 @@ public class StoreController extends ScreenController {
     private Parts selectedPart;
     @FXML
     private Button sellButton;
+    StoreService storeService = new StoreService(getPlayer());
 
 
     public void initialize() {
-        if (getPlayer().getMyCars().isEmpty()) {
-            homeButton.setDisable(true);
-            garageButton.setDisable(true);
+        setHasCarsVisuals();
+        if (storeService.hasNoCars()) {
+            setNoCarsVisuals();
         }
-        else {
-            warningLabel3.setVisible(false);
-            sellButton.setDisable(false);
+        updateMoneyLabel();
+        if (getPlayer().getSelectedCar() == null) {
+            selectedCar = getPlayer().getAvailableCars().get(3);//rusty is the default car
+        }else {
+            selectedCar = getPlayer().getSelectedCar();
         }
-        warningLabel2.setVisible(false);
-        buyButton.setDisable(true);
-        sellButton.setDisable(true);
-        moneyLabel.setText(getPlayer().getMoney()+"");
-        selectedCar = getPlayer().getAvailableCars().get(3);
+        updateCarStats(selectedCar);
         List<Button> partsButtons = List.of(handelingPartButton,reliabilityPartButton,speedPartButton,fuelEfficencyPartButton);
         List<Button> carButtons = List.of(mcSpeedyButton,sallyButton,tomButton,rustyButton);
         for (int i = 0; i < carButtons.size(); i++) {
@@ -89,61 +89,47 @@ public class StoreController extends ScreenController {
             int buttonIndex = i;
             partsButtons.get(i).setOnAction(event -> onPartButtonClicked(partsButtons, buttonIndex));
         }
-
         buyButton.setOnAction(event -> onBuyClicked());
         sellButton.setOnAction(event -> onSellButtonClicked());
-        garageButton.setOnAction(event -> {getPlayer().getNavigator().launchGarageScreen(getPlayer());});
+        garageButton.setOnAction(event -> getPlayer().getNavigator().launchGarageScreen(getPlayer()));
+        homeButton.setOnAction(event -> getPlayer().getNavigator().launchHomeScreen(getPlayer()));
     }
 
-    @FXML
-    public void onHomeButtonClicked() {
-        getPlayer().onHomeClicked();
-    }
     public void onBuyClicked() {
         if (buyButton.getText().equals("BUY CAR!")) {
-            selectedCar.buy(getPlayer());
-            moneyLabel.setText(getPlayer().getMoney()+"");
-            homeButton.setDisable(false);
-            garageButton.setDisable(false);
-            warningLabel3.setVisible(false);
-            getPlayer().setSelectedCar(selectedCar);
-            if (getPlayer().getMyCars().isEmpty()) {
-                homeButton.setDisable(true);
-                warningLabel2.setVisible(true);
-                garageButton.setDisable(true);
-            }else{
-                homeButton.setDisable(false);
-                warningLabel2.setVisible(false);
-                garageButton.setDisable(false);
+            storeService.buyCar(selectedCar);
+            updateMoneyLabel();
+            setHasCarsVisuals();
+            if (storeService.hasNoCars()) {
+                setNoCarsVisuals();
             }
-        }
-        else {
-            selectedPart.buy(getPlayer());
+        } else {
+            storeService.buyPart(selectedPart);
             PartsOwnedLabel.setText(getPlayer().getMyParts().get(selectedPart).toString());
         }
         buyButton.setDisable(true);
-        moneyLabel.setText(getPlayer().getMoney()+"");
+        updateMoneyLabel();
     }
     private void onCarButtonClicked(List<Button> carButtons, int carIndex) {
-        updateCarStats(getPlayer().getAvailableCars().get(carIndex));
         selectedCar = getPlayer().getAvailableCars().get(carIndex);
+        updateCarStats(selectedCar);
         buyButton.setText("BUY CAR!");
         sellButton.setText("Sell Car?");
-        if (getPlayer().myCars.contains(getPlayer().getAvailableCars().get(carIndex))) {
+        if (storeService.ownsCar(selectedCar)) {
             warningLabel2.setVisible(true);
             buyButton.setDisable(true);
             sellButton.setDisable(false);
-            getPlayer().setSelectedCar(getPlayer().getAvailableCars().get(carIndex));
+            getPlayer().setSelectedCar(selectedCar);
         }
-        else if (getPlayer().getAvailableCars().get(carIndex).getCost() > getPlayer().getMoney()){
-            buyButton.setDisable(true);
-            sellButton.setDisable(true);
-            warningLabel2.setVisible(false);
-        }
-        else {
+        else if (storeService.canBuyCar(selectedCar)){
             buyButton.setDisable(false);
             warningLabel2.setVisible(false);
             sellButton.setDisable(true);
+        }
+        else {
+            buyButton.setDisable(true);
+            sellButton.setDisable(true);
+            warningLabel2.setVisible(false);
         }
     }
 
@@ -157,21 +143,13 @@ public class StoreController extends ScreenController {
     }
 
     private void onPartButtonClicked(List<Button> partsButtons, int partIndex) {
-        updatePartsStats(getPlayer().getAvailableParts().get(partIndex));
+        selectedPart = getPlayer().getAvailableParts().get(partIndex);
+        updatePartsStats(selectedPart);
         warningLabel2.setVisible(false);
         buyButton.setText("BUY PART!");
         sellButton.setText("Sell 1 Part?");
-        selectedPart = getPlayer().getAvailableParts().get(partIndex);
-        if (getPlayer().getAvailableParts().get(partIndex).getCost() > getPlayer().getMoney()){
-            buyButton.setDisable(true);
-        } else {
-            buyButton.setDisable(false);
-        }
-        if (getPlayer().getMyParts().get(getPlayer().getAvailableParts().get(partIndex)) > 0){
-            sellButton.setDisable(false);
-        }else{
-            sellButton.setDisable(true);
-        }
+        buyButton.setDisable(!storeService.canBuyPart(selectedPart));
+        sellButton.setDisable(!storeService.canSellPart(selectedPart));
     }
 
     private void updatePartsStats(Parts parts) {
@@ -184,28 +162,37 @@ public class StoreController extends ScreenController {
 
     public void onSellButtonClicked() {
         if (sellButton.getText().equals("Sell Car?")) {
-            selectedCar.sell(getPlayer());
-            moneyLabel.setText(getPlayer().getMoney()+"");
+            storeService.sellCar(selectedCar);
+            updateMoneyLabel();
             sellButton.setDisable(true);
-            if (getPlayer().getMyCars().isEmpty()) {
-                homeButton.setDisable(true);
-                garageButton.setDisable(true);
-                warningLabel3.setVisible(true);
-                warningLabel2.setVisible(false);
+            if (storeService.hasNoCars()) {
+                setNoCarsVisuals();
             }else{
-                homeButton.setDisable(false);
-                garageButton.setDisable(false);
-                warningLabel3.setVisible(false);
-                warningLabel2.setVisible(false);
+                setHasCarsVisuals();
             }
         }
         else {
-            selectedPart.sell(getPlayer());
+            storeService.sellPart(selectedPart);
             PartsOwnedLabel.setText(getPlayer().getMyParts().get(selectedPart).toString());
             sellButton.setDisable(true);
-
         }
+        updateMoneyLabel();
+    }
+    public void updateMoneyLabel() {
         moneyLabel.setText(getPlayer().getMoney()+"");
+    }
+    public void setNoCarsVisuals() {
+        homeButton.setDisable(true);
+        warningLabel2.setVisible(false);
+        garageButton.setDisable(true);
+        warningLabel3.setVisible(true);
+        sellButton.setDisable(true);
+    }
+    public void setHasCarsVisuals() {
+        homeButton.setDisable(false);
+        garageButton.setDisable(false);
+        warningLabel3.setVisible(false);
+        warningLabel2.setVisible(false);
     }
 
     public StoreController(Player player)
