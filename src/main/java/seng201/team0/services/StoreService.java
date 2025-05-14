@@ -5,52 +5,44 @@ import seng201.team0.models.Cars;
 import seng201.team0.models.Parts;
 
 public class StoreService {
-    private Player player;
+    private final Player player;
     public StoreService(Player player) {
         this.player = player;
     }
     public Boolean hasNoCars() {
-        if (player.getMyCars().isEmpty()) {
-            return true;
-        }else {
-            return false;
-        }
+        return player.getMyCars().isEmpty();
     }
     public Boolean canBuyCar(Cars car) {
-        if (player.getMoney() >= car.getCost()) {
-            return true;
-        }
-        return false;
+        return player.getMoney() >= car.getCost();
     }
     public Boolean ownsCar(Cars car) {
-        if (player.getMyCars().contains(car)) {
-            return true;
-        }
-        return false;
+        return player.getMyCars().contains(car);
     }
     public void buyCar(Cars car) {
+        if (canBuyCar(car) && !ownsCar(car)) {
             car.buy(player);
             player.setSelectedCar(car);
+        }
     }
     public void sellCar(Cars car) {
-        car.sell(player);
+        if (ownsCar(car)) {
+            car.sell(player);
+        }
     }
     public Boolean canBuyPart(Parts part) {
-        if (player.getMoney() >= part.getCost()) {
-            return true;
-        }
-        return false;
+        return player.getMoney() >= part.getCost();
     }
     public Boolean canSellPart(Parts part) {
-        if (player.getMyParts().get(part) > 0) {
-            return true;
-        }
-        return false;
+        return player.getMyParts().get(part) > 0;
     }
     public void buyPart(Parts part) {
-        part.buy(player);
+        if (canBuyPart(part)) {
+            part.buy(player);
+        }
     }
     public void sellPart(Parts part) {
-        part.sell(player);
+        if (canSellPart(part)) {
+            part.sell(player);
+        }
     }
 }
