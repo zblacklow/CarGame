@@ -11,10 +11,12 @@ public class GarageService {
     public GarageService(Player player) {
         this.player = player;
     }
-    public void refuel() {
-        double fuel = min(100, player.getSelectedCar().getFuel()+50);
-        player.getSelectedCar().setFuel(fuel);
-        player.setMoney(player.getMoney() - 50);
+    public void refuel(Cars car) {
+        if (!hasMaxFuel(car)) {
+            double fuel = min(100, car.getFuel() + 50);
+            car.setFuel(fuel);
+            player.setMoney(player.getMoney() - 50);
+        }
     }
     public Boolean carIsBroken(Cars car) {
         return car.getIsBroken();
@@ -26,16 +28,19 @@ public class GarageService {
         return player.getSelectedCar().equals(car);
     }
     public Boolean hasMaxFuel(Cars car) {
-        return player.getSelectedCar().getFuel() >= 100;
+        return car.getFuel() >= 100;
     }
     public Boolean addUpgrade(Cars car, Parts part) {
-        try {
-            car.addUpgrade(part, player);
-            player.getMyParts().get(part);
-            return true;
-        }catch (IllegalArgumentException e){
-            return false;
+        if (!hasNoParts(part)) {
+            try {
+                car.addUpgrade(part, player);
+                player.getMyParts().get(part);
+                return true;
+            } catch (IllegalArgumentException e) {
+                return false;
+            }
         }
+        return false;
     }
 
 }

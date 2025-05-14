@@ -10,7 +10,6 @@ import javafx.scene.control.Alert;
 import javafx.util.Duration;
 import seng201.team0.Player;
 import seng201.team0.models.RandomEvent;
-import seng201.team0.models.Route;
 
 import java.util.List;
 import java.util.Optional;
@@ -31,7 +30,6 @@ public class RaceController extends ScreenController{
     private double fuel = getPlayer().getSelectedCar().getFuel();
     private float progress = 0;
     private double i = round(((double) 1 / (getPlayer().getCurrentRoute().getFuelStops()+ 1))*100.0)/100.0;
-    private final Route currentRoute = getPlayer().getCurrentRoute();
     private int penalties = 0;
     private int place;
     private int prizeMoney;
@@ -57,7 +55,7 @@ public class RaceController extends ScreenController{
             timeline.stop();
             showAlert("You're out of fuel");
         }else{
-            progress += 0.01;
+            progress += 0.01F;
             raceProgressBar.setProgress(progress);
             fuel -= (2.5 - ((pow(getPlayer().getSelectedCar().getFuelEfficency(), 2)/5000)));
             getPlayer().getSelectedCar().setFuel((int) fuel);
@@ -134,7 +132,7 @@ public class RaceController extends ScreenController{
                         });
                     });
                 }
-            ;}
+            }
         }
     }
     public void refuel() {
