@@ -69,10 +69,12 @@ public class Player {
     public void setRacesLeft(int racesLeft){
         this.racesLeft = racesLeft;
     }
-    public int getAveragePlace(){
+    public int getAveragePlace() {
         int sum = 0;
-        for (Integer place : places) {sum += place;}
-        return (int) (sum / places.size());
+        if (places.size() > 0) {
+            for (Integer place : places) {sum += place;}
+            return (int) (sum / places.size());
+        }else{ return 0; }
     }
     public void setAveragePlace(int place){places.add(place);}
     public String getDifficulty(){
