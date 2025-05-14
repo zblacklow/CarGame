@@ -51,7 +51,7 @@ public class RouteController extends ScreenController{
         seasonLengthLabel.setText(getPlayer().getSeasonLength()+"");
         racesRemainingLabel.setText(getPlayer().getRacesLeft()+"");
         List<Button> raceButtons;
-        if (getPlayer().getAvailableRaces().get(2).equals("race3")) {
+        if (getPlayer().getAvailableRaces().get(2).getHours() == 3) {
             raceButtons = List.of(race1Button, race2Button, race3Button);
             race4Button.setVisible(false);
             race3Button.setVisible(true);
