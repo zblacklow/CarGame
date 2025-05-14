@@ -26,30 +26,19 @@ public class SetUpController extends ScreenController{
     @FXML
     private Label warningLabel;
     private int money = 7000;
+    private String difficulty = "Easy";
 
     /**
      * Initialize the window
-     *
-
      */
     public void initialize() {
         shopButton.setDisable(true);
         difficultySlider.valueProperty().addListener((observable, oldValue, newValue) ->
                 onSliderChanged(newValue.intValue()));
         nameTextField.textProperty().addListener((observable, oldValue, newValue) -> onTextChanged(newValue));
+        shopButton.setOnAction(event -> getPlayer().onSetupComplete(nameTextField.getText(), seasonSlider.valueProperty().intValue(), difficulty, money));
+    }
 
-    }
-    @FXML
-    public void OnShopButtonClicked() {
-        String difficulty;
-        if (difficultySlider.valueProperty().intValue() == 1) {
-            difficulty  = "Hard";
-        }
-        else {
-            difficulty = "Easy";
-        }
-        getPlayer().onSetupComplete(nameTextField.getText(), seasonSlider.valueProperty().intValue(), difficulty, money);
-    }
     public void onTextChanged(String value) {
         if (value.length() >= 3 && value.length() <= 15 && !containsSpecialCharacters(value)){
             shopButton.setDisable(false);
@@ -73,10 +62,12 @@ public class SetUpController extends ScreenController{
         if (value == 1) {
             moneyLabel.setText("4500");
             money = 4500;
+            difficulty = "Hard";
         }
         else {
             moneyLabel.setText("7000");
             money = 7000;
+            difficulty = "Easy";
         }
     }
     public SetUpController(Player player)
