@@ -28,4 +28,14 @@ public class GarageService {
     public Boolean hasMaxFuel(Cars car) {
         return player.getSelectedCar().getFuel() >= 100;
     }
+    public Boolean addUpgrade(Cars car, Parts part) {
+        try {
+            car.addUpgrade(part, player);
+            player.getMyParts().get(part);
+            return true;
+        }catch (IllegalArgumentException e){
+            return false;
+        }
+    }
+
 }

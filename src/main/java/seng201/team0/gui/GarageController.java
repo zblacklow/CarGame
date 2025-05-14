@@ -110,8 +110,8 @@ public class GarageController extends ScreenController{
      * @param carIndex
      */
     private void onCarButtonClicked(int carIndex) {
-        updateCarStats(getPlayer().getAvailableCars().get(carIndex));
         clickedCar = getPlayer().getAvailableCars().get(carIndex);
+        updateCarStats(clickedCar);
         selectCarButton.setDisable(garageService.isSelectedCar(clickedCar));
         refuelButton.setDisable(garageService.hasMaxFuel(clickedCar));
     }
@@ -152,7 +152,6 @@ public class GarageController extends ScreenController{
         PartsOwnedLabel.setText(getPlayer().getMyParts().get(part).toString());
     }
 
-
     /**
      * updates the players selected car when the select button is pressed, and they will now be racing
      * with them.
@@ -168,16 +167,13 @@ public class GarageController extends ScreenController{
      * the warning onto the screen.
      */
     public void onUpgradeButtonClicked() {
-        try {
-            clickedCar.addUpgrade(selectedPart, getPlayer());
+        if (garageService.addUpgrade(clickedCar, selectedPart)){
             refuelButton.setDisable(true);
             updateCarStats(clickedCar);
             updatePartStats(selectedPart);
-            getPlayer().getMyParts().get(selectedPart);
             upgradeButton.setDisable(true);
-        }catch (IllegalArgumentException e){
+        }else{
             warningLabel6.setVisible(true);
-
         }
     }
 
