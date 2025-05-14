@@ -68,18 +68,17 @@ public class StoreController extends ScreenController {
 
 
     public void initialize() {
+        setHasCarsVisuals();
         if (storeService.hasNoCars()) {
             setNoCarsVisuals();
         }
-        else {
-            warningLabel3.setVisible(false);
-            sellButton.setDisable(false);
-        }
-        warningLabel2.setVisible(false);
-        buyButton.setDisable(true);
-        sellButton.setDisable(true);
         updateMoneyLabel();
-        selectedCar = getPlayer().getAvailableCars().get(3);
+        if (getPlayer().getSelectedCar() == null) {
+            selectedCar = getPlayer().getAvailableCars().get(3);//rusty is the default car
+        }else {
+            selectedCar = getPlayer().getSelectedCar();
+        }
+        updateCarStats(selectedCar);
         List<Button> partsButtons = List.of(handelingPartButton,reliabilityPartButton,speedPartButton,fuelEfficencyPartButton);
         List<Button> carButtons = List.of(mcSpeedyButton,sallyButton,tomButton,rustyButton);
         for (int i = 0; i < carButtons.size(); i++) {
@@ -90,26 +89,21 @@ public class StoreController extends ScreenController {
             int buttonIndex = i;
             partsButtons.get(i).setOnAction(event -> onPartButtonClicked(partsButtons, buttonIndex));
         }
-
         buyButton.setOnAction(event -> onBuyClicked());
         sellButton.setOnAction(event -> onSellButtonClicked());
-        garageButton.setOnAction(event -> {getPlayer().getNavigator().launchGarageScreen(getPlayer());});
+        garageButton.setOnAction(event -> getPlayer().getNavigator().launchGarageScreen(getPlayer()));
+        homeButton.setOnAction(event -> getPlayer().getNavigator().launchHomeScreen(getPlayer()));
     }
 
-    @FXML
-    public void onHomeButtonClicked() {
-        getPlayer().onHomeClicked();
-    }
     public void onBuyClicked() {
         if (buyButton.getText().equals("BUY CAR!")) {
             storeService.buyCar(selectedCar);
-            moneyLabel.setText(getPlayer().getMoney()+"");
+            updateMoneyLabel();
             setHasCarsVisuals();
             if (storeService.hasNoCars()) {
                 setNoCarsVisuals();
             }
-        }
-        else {
+        } else {
             storeService.buyPart(selectedPart);
             PartsOwnedLabel.setText(getPlayer().getMyParts().get(selectedPart).toString());
         }
@@ -154,16 +148,8 @@ public class StoreController extends ScreenController {
         warningLabel2.setVisible(false);
         buyButton.setText("BUY PART!");
         sellButton.setText("Sell 1 Part?");
-        if (storeService.canBuyPart(selectedPart)) {
-            buyButton.setDisable(false);
-        } else {
-            buyButton.setDisable(true);
-        }
-        if (storeService.canSellPart(selectedPart)) {
-            sellButton.setDisable(false);
-        }else{
-            sellButton.setDisable(true);
-        }
+        buyButton.setDisable(!storeService.canBuyPart(selectedPart));
+        sellButton.setDisable(!storeService.canSellPart(selectedPart));
     }
 
     private void updatePartsStats(Parts parts) {

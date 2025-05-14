@@ -79,10 +79,6 @@ public class RouteController extends ScreenController{
         homeButton.setOnAction(event -> {getPlayer().getNavigator().launchHomeScreen(getPlayer());});
     }
 
-    @FXML
-    public void onHomeButtonClicked() {
-        getPlayer().onHomeClicked();
-    }
 
     public void onRaceButtonClicked(List<Button> raceButtons, int buttonIndex) {
         selectedRace = getPlayer().getAvailableRaces().get(buttonIndex);
