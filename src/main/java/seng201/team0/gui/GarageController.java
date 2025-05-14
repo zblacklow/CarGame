@@ -11,8 +11,6 @@ import seng201.team0.services.GarageService;
 
 import java.util.List;
 
-import static java.lang.Math.min;
-
 /**
  * subclass of {@code ScreenController} that acts as the garage for the player, showing their cars and
  * parts that they have, they also can add upgrade parts and refuel their selected cars.
@@ -71,7 +69,7 @@ public class GarageController extends ScreenController{
     private final GarageService garageService = new GarageService(getPlayer());
 
     /**
-     * initalizes the garage when opened from the store or home screens, updates to the current cars
+     * initializes the garage when opened from the store or home screens, updates to the current cars
      * statistics and sets the buttons and labels accordingly, only showing the cars you own and stating
      * the amount of each part the player has in their inventory.
      */
@@ -117,7 +115,7 @@ public class GarageController extends ScreenController{
     }
 
     /**
-     * updates the statisics shown on screen to be for the @param car.
+     * updates the statistics shown on screen to be for the @param car.
      */
     private void updateCarStats(Cars car) {
         CarNameLabel.setText(car.getName());
@@ -183,7 +181,7 @@ public class GarageController extends ScreenController{
         warningLabel5.setVisible(false);
     }
     public void onRefuelButtonClicked() {
-        garageService.refuel();
+        garageService.refuel(clickedCar);
         fuelProgressBar.setProgress(getPlayer().getSelectedCar().getFuel() / 100);
         updateMoneyLabel();
         refuelButton.setDisable(true);
