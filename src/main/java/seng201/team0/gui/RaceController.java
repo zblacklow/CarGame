@@ -149,7 +149,7 @@ public class RaceController extends ScreenController{
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
                 alert.setTitle("Refuel");
                 alert.setHeaderText(null);
-                alert.setContentText("Do you want to refuel " + getPlayer().getSelectedCar().getName() + " for $50? and 1 time penality?");
+                alert.setContentText("Do you want to refuel " + getPlayer().getSelectedCar().getName() + " for $50? and 1 time penalty?");
 
                 ButtonType yesButton = new ButtonType("Yes");
                 ButtonType noButton = new ButtonType("No");

@@ -43,6 +43,7 @@ public class RouteController extends ScreenController{
 
     private Race selectedRace;
     private Route selectedRoute;
+    private final List <Race> availableRaces = getPlayer().getAvailableRaces();
 
     public void initialize() {
         route1Button.setDisable(true);
@@ -51,7 +52,7 @@ public class RouteController extends ScreenController{
         seasonLengthLabel.setText(getPlayer().getSeasonLength()+"");
         racesRemainingLabel.setText(getPlayer().getRacesLeft()+"");
         List<Button> raceButtons;
-        if (getPlayer().getAvailableRaces().get(2).getHours() == 3) {
+        if (availableRaces.get(2).getHours() == 3) {
             raceButtons = List.of(race1Button, race2Button, race3Button);
             race4Button.setVisible(false);
             race4Button.setDisable(true);
@@ -75,19 +76,19 @@ public class RouteController extends ScreenController{
         }
         for (int i = 0; i < routeButtons.size(); i++) {
             int buttonIndex = i;
-            routeButtons.get(i).setOnAction(event -> {onRouteButtonClicked(routeButtons, buttonIndex);});
+            routeButtons.get(i).setOnAction(event -> onRouteButtonClicked(buttonIndex));
         }
-        startButton.setOnAction(event -> {onStartButtonClicked();});
-        homeButton.setOnAction(event -> {getPlayer().getNavigator().launchHomeScreen(getPlayer());});
+        startButton.setOnAction(event -> onStartButtonClicked());
+        homeButton.setOnAction(event -> getPlayer().getNavigator().launchHomeScreen(getPlayer()));
     }
 
 
     public void onRaceButtonClicked(List<Button> raceButtons, int buttonIndex) {
-        selectedRace = getPlayer().getAvailableRaces().get(buttonIndex);
+        selectedRace = availableRaces.get(buttonIndex);
         raceButtons.get(buttonIndex).setStyle("-fx-background-color: #5dd5e8;");
         route1Button.setDisable(false);
         route2Button.setDisable(false);
-        selectedRoute = selectedRace.getRoutes().get(0);
+        selectedRoute = selectedRace.getRoutes().getFirst();
         startButton.setDisable(true);
         updateRouteStats(selectedRoute);
         for (int i = 0; i < raceButtons.size(); i++) {
@@ -96,7 +97,7 @@ public class RouteController extends ScreenController{
             }
         }
     }
-    public void onRouteButtonClicked(List<Button> routeButtons, int buttonIndex) {
+    public void onRouteButtonClicked(int buttonIndex) {
         selectedRoute = selectedRace.getRoutes().get(buttonIndex);
         startButton.setDisable(false);
         updateRouteStats(selectedRoute);
@@ -106,7 +107,7 @@ public class RouteController extends ScreenController{
         routeDiscriptionLabel.setText(route.getDescription());
         routeDistanceLabel.setText(route.getDistance()+" km");
         routeFuelStopsLabel.setText(route.getFuelStops()+"");
-        routeDifficultyLabel.setText(route.getDifficulty()+"");
+        routeDifficultyLabel.setText(route.getDifficulty());
     }
 
     public void onStartButtonClicked() {
