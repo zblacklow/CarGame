@@ -66,7 +66,10 @@ public class StoreController extends ScreenController {
     private Button sellButton;
     StoreService storeService = new StoreService(getPlayer());
 
-
+    /**
+     * initializes the store, containing cars and parts that can be bought and sold, and limits
+     * the player so that they have to have at least one car in their inventory before moving on.
+     */
     public void initialize() {
         setHasCarsVisuals();
         if (storeService.hasNoCars()) {
@@ -95,6 +98,10 @@ public class StoreController extends ScreenController {
         homeButton.setOnAction(event -> getPlayer().getNavigator().launchHomeScreen(getPlayer()));
     }
 
+    /**
+     * when the player clicks the buy button, the most resently selcted item, either a car or a part, will
+     * be added to the players inventory and the cost will be taken away through the {@code StoreService}.
+     */
     public void onBuyClicked() {
         if (buyButton.getText().equals("BUY CAR!")) {
             storeService.buyCar(selectedCar);
@@ -110,6 +117,11 @@ public class StoreController extends ScreenController {
         buyButton.setDisable(true);
         updateMoneyLabel();
     }
+
+    /**
+     * when the player clicked on a car {@param carIndex} the car stats are updated to show the clicked
+     * car and the option to buy or sell becomes avalible.
+     */
     private void onCarButtonClicked(int carIndex) {
         selectedCar = getPlayer().getAvailableCars().get(carIndex);
         updateCarStats(selectedCar);
@@ -133,6 +145,9 @@ public class StoreController extends ScreenController {
         }
     }
 
+    /**
+     * takes the {@param car} and displays the cars current statictics.
+     */
     private void updateCarStats(Cars car) {
         CarNameLabel.setText(car.getName());
         ReliabilityLabel.setText(car.getReliability()+"");
@@ -142,6 +157,10 @@ public class StoreController extends ScreenController {
         CostLabel.setText(car.getCost()+"");
     }
 
+    /**
+     * when the player clicked on a part {@param partIndex} the parts stats are updated to show the clicked
+     * part and the option to buy or sell becomes avalible.
+     */
     private void onPartButtonClicked(int partIndex) {
         selectedPart = getPlayer().getAvailableParts().get(partIndex);
         updatePartsStats(selectedPart);
@@ -152,6 +171,9 @@ public class StoreController extends ScreenController {
         sellButton.setDisable(!storeService.canSellPart(selectedPart));
     }
 
+    /**
+     * takes the {@param parts} and displays the parts current statisics.
+     */
     private void updatePartsStats(Parts parts) {
         PartNameLabel.setText(parts.getName());
         UpgradeTypeLabel.setText(parts.getUpgradeType());
@@ -160,6 +182,11 @@ public class StoreController extends ScreenController {
         CostLabel.setText(parts.getCost() + "");
     }
 
+    /**
+     * takes the most recently selected item, either a car or part, and when the sell button is
+     * clicked, sells the part and removes it from the players inventory and updates the players
+     * money.
+     */
     public void onSellButtonClicked() {
         if (sellButton.getText().equals("Sell Car?")) {
             storeService.sellCar(selectedCar);
@@ -178,9 +205,18 @@ public class StoreController extends ScreenController {
         }
         updateMoneyLabel();
     }
+
+    /**
+     * updates the display showing the players current money.
+     */
     public void updateMoneyLabel() {
         moneyLabel.setText(getPlayer().getMoney()+"");
     }
+
+    /**
+     * updates the buttons and warning so that the waring reads "You must own a car" and the player
+     * cannot access another screen.
+     */
     public void setNoCarsVisuals() {
         homeButton.setDisable(true);
         warningLabel2.setVisible(false);
@@ -188,6 +224,10 @@ public class StoreController extends ScreenController {
         warningLabel3.setVisible(true);
         sellButton.setDisable(true);
     }
+
+    /**
+     * allows the player to leave the store when called.
+     */
     public void setHasCarsVisuals() {
         homeButton.setDisable(false);
         garageButton.setDisable(false);

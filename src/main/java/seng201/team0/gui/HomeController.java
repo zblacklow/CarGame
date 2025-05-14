@@ -27,6 +27,9 @@ public class HomeController extends ScreenController{
     @FXML
     private Label warningLabel4;
 
+    /**
+     *
+     */
     public void initialize() {
         warningLabel4.setVisible(false);
 
