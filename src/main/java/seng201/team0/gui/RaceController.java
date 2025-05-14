@@ -64,8 +64,8 @@ public class RaceController extends ScreenController{
             if (progress >= 1) {
                 timeline.stop();
                 int carValue = getPlayer().getSelectedCar().getSpeed() + getPlayer().getSelectedCar().getHandling() - (penalties*5);
-                for (int v = 0; v < currentRoute.getPlacing().size(); v++){
-                    if (currentRoute.getPlacing().get(v) >= (carValue)){
+                for (int v = 0; v < getPlayer().getCurrentRace().getPlacing().size(); v++){
+                    if (getPlayer().getCurrentRace().getPlacing().get(v) >= (carValue)){
                         place = v + 1;
                         getPlayer().setAveragePlace(place);
                         if (v <= 2){prizeMoney = getPlayer().getCurrentRace().getPrizeMoney() - (300*v);
