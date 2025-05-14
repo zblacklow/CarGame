@@ -94,7 +94,7 @@ public class GarageController extends ScreenController{
         }
         for (int i = 0; i < partsButtons.size(); i++) {
             int buttonIndex = i;
-            partsButtons.get(i).setOnAction(event -> onPartButtonClicked(partsButtons, buttonIndex));
+            partsButtons.get(i).setOnAction(event -> onPartButtonClicked(buttonIndex));
         }
         selectCarButton.setOnAction(event -> onSelectCarButtonClicked());
         upgradeButton.setOnAction(event -> onUpgradeButtonClicked());
@@ -112,11 +112,8 @@ public class GarageController extends ScreenController{
     private void onCarButtonClicked(int carIndex) {
         updateCarStats(getPlayer().getAvailableCars().get(carIndex));
         clickedCar = getPlayer().getAvailableCars().get(carIndex);
-        if (getPlayer().selectedCar.equals(clickedCar)) {
-            selectCarButton.setDisable(true);
-        }
-        refuelButton.setDisable(!(getPlayer().getSelectedCar().getFuel() < 100));
-
+        selectCarButton.setDisable(garageService.isSelectedCar(clickedCar));
+        refuelButton.setDisable(garageService.hasMaxFuel(clickedCar));
     }
 
     /**
@@ -143,14 +140,13 @@ public class GarageController extends ScreenController{
     /**
      * for a selected part when clicked the screen the amount of parts available to the player is shown
      * and the option to add the upgrade to the selected car becomes available.
-     * @param partsButtons
      * @param partIndex
      */
-    private void onPartButtonClicked(List<Button> partsButtons, int partIndex) {
+    private void onPartButtonClicked(int partIndex) {
         warningLabel6.setVisible(false);
         selectedPart = getPlayer().getAvailableParts().get(partIndex);
         updatePartStats(selectedPart);
-        upgradeButton.setDisable(getPlayer().getMyParts().get(selectedPart) == 0);
+        upgradeButton.setDisable(garageService.hasNoParts(selectedPart));
     }
 
     public void updatePartStats(Parts part) {

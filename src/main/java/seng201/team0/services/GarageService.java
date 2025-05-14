@@ -19,4 +19,13 @@ public class GarageService {
     public Boolean carIsBroken(Cars car) {
         return car.getIsBroken();
     }
+    public Boolean hasNoParts(Parts parts) {
+        return player.getMyParts().get(parts) == 0;
+    }
+    public Boolean isSelectedCar(Cars car) {
+        return player.getSelectedCar().equals(car);
+    }
+    public Boolean hasMaxFuel(Cars car) {
+        return player.getSelectedCar().getFuel() >= 100;
+    }
 }
