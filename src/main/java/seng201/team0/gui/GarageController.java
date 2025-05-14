@@ -7,6 +7,7 @@ import javafx.scene.control.ProgressBar;
 import seng201.team0.Player;
 import seng201.team0.models.Cars;
 import seng201.team0.models.Parts;
+import seng201.team0.services.GarageService;
 
 import java.util.List;
 
@@ -67,6 +68,7 @@ public class GarageController extends ScreenController{
 
     private Cars clickedCar;
     private Parts selectedPart;
+    private final GarageService garageService = new GarageService(getPlayer());
 
     /**
      * initalizes the garage when opened from the store or home screens, updates to the current cars
@@ -74,42 +76,40 @@ public class GarageController extends ScreenController{
      * the amount of each part the player has in their inventory.
      */
     public void initialize() {
-        updateCarStats(getPlayer().getSelectedCar());
-        moneyLabel.setText(getPlayer().getMoney()+"");
         clickedCar = getPlayer().getSelectedCar();
+        currentCarLabel.setText(clickedCar.getName());
+        updateCarStats(clickedCar);
         refuelButton.setDisable(true);
-        currentCarLabel.setText(getPlayer().getSelectedCar().getName());
         upgradeButton.setDisable(true);
-        updateCarStats(getPlayer().getSelectedCar());
         fixButton.setVisible(false);
         warningLabel5.setVisible(false);
         warningLabel6.setVisible(false);
+        updateMoneyLabel();
         List<Button> partsButtons = List.of(handelingPartButton,reliabilityPartButton,speedPartButton,fuelEfficencyPartButton);
         List<Button> carButtons = List.of(mcSpeedyButton,sallyButton,tomButton,rustyButton);
         for (int i = 0; i < carButtons.size(); i++) {
             int buttonIndex = i; // variables used within lambdas must be final
-            carButtons.get(i).setOnAction(event -> onCarButtonClicked(carButtons, buttonIndex));
+            carButtons.get(i).setOnAction(event -> onCarButtonClicked(buttonIndex));
             carButtons.get(i).setVisible(getPlayer().myCars.contains(getPlayer().getAvailableCars().get(i)));
         }
         for (int i = 0; i < partsButtons.size(); i++) {
             int buttonIndex = i;
             partsButtons.get(i).setOnAction(event -> onPartButtonClicked(partsButtons, buttonIndex));
         }
-        shopButton.setOnAction(event -> {getPlayer().getNavigator().launchStoreScreen(getPlayer());});
-        selectCarButton.setOnAction(event -> {onSelectCarButtonClicked();});
-        upgradeButton.setOnAction(event -> {onUpgradeButtonClicked();});
-        refuelButton.setOnAction(event -> {onRefuelButtonClicked(carButtons);});
-        fixButton.setOnAction(event -> {onFixButtonClicked();});
+        selectCarButton.setOnAction(event -> onSelectCarButtonClicked());
+        upgradeButton.setOnAction(event -> onUpgradeButtonClicked());
+        refuelButton.setOnAction(event -> onRefuelButtonClicked());
+        fixButton.setOnAction(event -> onFixButtonClicked());
         homeButton.setOnAction(event -> getPlayer().getNavigator().launchHomeScreen(getPlayer()));
+        shopButton.setOnAction(event -> getPlayer().getNavigator().launchStoreScreen(getPlayer()));
     }
 
     /**
      * when a car is selected from the inventory the stats are corrected to show for the selected car and
      * the option of the player changing their current car is given if needed.
-     * @param carButtons
      * @param carIndex
      */
-    private void onCarButtonClicked(List<Button> carButtons, int carIndex) {
+    private void onCarButtonClicked(int carIndex) {
         updateCarStats(getPlayer().getAvailableCars().get(carIndex));
         clickedCar = getPlayer().getAvailableCars().get(carIndex);
         if (getPlayer().selectedCar.equals(clickedCar)) {
@@ -129,7 +129,7 @@ public class GarageController extends ScreenController{
         SpeedLabel.setText(car.getSpeed()+"");
         HandelingLabel.setText(car.getHandling()+"");
         fuelProgressBar.setProgress(car.getFuel()/100);
-        if (getPlayer().getSelectedCar().getIsBroken()){
+        if (garageService.carIsBroken(clickedCar)){
             fixButton.setVisible(true);
             homeButton.setDisable(false);
             shopButton.setDisable(false);
@@ -150,11 +150,7 @@ public class GarageController extends ScreenController{
         warningLabel6.setVisible(false);
         selectedPart = getPlayer().getAvailableParts().get(partIndex);
         updatePartStats(selectedPart);
-        if (getPlayer().getMyParts().get(selectedPart) == 0) {
-            upgradeButton.setDisable(true);
-        } else {
-            upgradeButton.setDisable(false);
-        }
+        upgradeButton.setDisable(getPlayer().getMyParts().get(selectedPart) == 0);
     }
 
     public void updatePartStats(Parts part) {
@@ -194,14 +190,14 @@ public class GarageController extends ScreenController{
         fixButton.setVisible(false);
         warningLabel5.setVisible(false);
     }
-    public void onRefuelButtonClicked(List<Button> carButtons) {
-        double fuel = getPlayer().getSelectedCar().getFuel();
-        fuel = min(100, getPlayer().getSelectedCar().getFuel()+50);
-        getPlayer().getSelectedCar().setFuel(fuel);
-        fuelProgressBar.setProgress(fuel / 100);
-        getPlayer().setMoney(getPlayer().getMoney() - 50);
-        moneyLabel.setText(getPlayer().getMoney()+"");
+    public void onRefuelButtonClicked() {
+        garageService.refuel();
+        fuelProgressBar.setProgress(getPlayer().getSelectedCar().getFuel() / 100);
+        updateMoneyLabel();
         refuelButton.setDisable(true);
+    }
+    public void updateMoneyLabel() {
+        moneyLabel.setText(getPlayer().getMoney()+"");
     }
 
     public GarageController(Player player)

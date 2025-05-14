@@ -83,11 +83,11 @@ public class StoreController extends ScreenController {
         List<Button> carButtons = List.of(mcSpeedyButton,sallyButton,tomButton,rustyButton);
         for (int i = 0; i < carButtons.size(); i++) {
             int buttonIndex = i; // variables used within lambdas must be final
-            carButtons.get(i).setOnAction(event -> onCarButtonClicked(carButtons, buttonIndex));
+            carButtons.get(i).setOnAction(event -> onCarButtonClicked(buttonIndex));
         }
         for (int i = 0; i < partsButtons.size(); i++) {
             int buttonIndex = i;
-            partsButtons.get(i).setOnAction(event -> onPartButtonClicked(partsButtons, buttonIndex));
+            partsButtons.get(i).setOnAction(event -> onPartButtonClicked(buttonIndex));
         }
         buyButton.setOnAction(event -> onBuyClicked());
         sellButton.setOnAction(event -> onSellButtonClicked());
@@ -110,7 +110,7 @@ public class StoreController extends ScreenController {
         buyButton.setDisable(true);
         updateMoneyLabel();
     }
-    private void onCarButtonClicked(List<Button> carButtons, int carIndex) {
+    private void onCarButtonClicked(int carIndex) {
         selectedCar = getPlayer().getAvailableCars().get(carIndex);
         updateCarStats(selectedCar);
         buyButton.setText("BUY CAR!");
@@ -142,7 +142,7 @@ public class StoreController extends ScreenController {
         CostLabel.setText(car.getCost()+"");
     }
 
-    private void onPartButtonClicked(List<Button> partsButtons, int partIndex) {
+    private void onPartButtonClicked(int partIndex) {
         selectedPart = getPlayer().getAvailableParts().get(partIndex);
         updatePartsStats(selectedPart);
         warningLabel2.setVisible(false);
