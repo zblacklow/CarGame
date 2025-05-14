@@ -9,6 +9,11 @@ public class FuelEfficiencyPart extends Parts {
     public FuelEfficiencyPart() {
         super("Fuel Tuner", "fuelEconomy", 10, 1050);
     }
+    /**
+     * add the fuel economy upgrade to the current car and throws an error if the value of fuel
+     * economy goes above 100.
+     * @param car
+     */
     @Override
     public void addValue(Cars car) {
         if (car.fuelEconomy + value <=100) {

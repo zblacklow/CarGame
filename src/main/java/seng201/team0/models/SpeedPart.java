@@ -9,6 +9,11 @@ public class SpeedPart extends Parts {
     public SpeedPart() {
         super("Engine Tuning", "speed",5, 500 );
     }
+
+    /**
+     * add the speed upgrade to the current car and throws an error if the value of speed goes above 100.
+     * @param car
+     */
     @Override
     public void addValue(Cars car) {
         if (car.speed + value <= 100){

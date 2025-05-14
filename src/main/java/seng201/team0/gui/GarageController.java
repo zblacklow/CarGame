@@ -141,10 +141,10 @@ public class GarageController extends ScreenController{
     }
 
     /**
-     * for a selected part when clicked the screen the amount of parts available to the player is shown
-     * and the option to add the upgrade to the selected car becomes available.
+     * for a selected part {@param partIndex} when clicked, the amount of parts available to the player
+     * is shown and the option to add the upgrade to the selected car becomes available.
      * @param partsButtons
-     * @param partIndex
+     *
      */
     private void onPartButtonClicked(List<Button> partsButtons, int partIndex) {
         warningLabel6.setVisible(false);
@@ -157,6 +157,10 @@ public class GarageController extends ScreenController{
         }
     }
 
+    /**
+     * takes the {@param part} updates the selected part and displays the amount of the selected part held in the players
+     * inventory.
+     */
     public void updatePartStats(Parts part) {
         PartsOwnedLabel.setText(getPlayer().getMyParts().get(part).toString());
     }
@@ -173,7 +177,8 @@ public class GarageController extends ScreenController{
     }
 
     /**
-     * add the selected upgrade to the clicked on car.
+     * add the selected upgrade to the clicked on car, catches an error if value goes over 100 and sets
+     * the warning onto the screen.
      */
     public void onUpgradeButtonClicked() {
         try {
@@ -189,11 +194,20 @@ public class GarageController extends ScreenController{
         }
     }
 
+    /**
+     * When the fix car button is clicked the car is no longer broken and the player can keep racing.
+     */
     public void onFixButtonClicked() {
         clickedCar.setIsBroken(false);
         fixButton.setVisible(false);
         warningLabel5.setVisible(false);
     }
+
+    /**
+     * the current cars fuel increases by 50 or to full, and will not allow the player to refuel if the
+     * tank is full.
+     * @param carButtons
+     */
     public void onRefuelButtonClicked(List<Button> carButtons) {
         double fuel = getPlayer().getSelectedCar().getFuel();
         fuel = min(100, getPlayer().getSelectedCar().getFuel()+50);
@@ -203,7 +217,6 @@ public class GarageController extends ScreenController{
         moneyLabel.setText(getPlayer().getMoney()+"");
         refuelButton.setDisable(true);
     }
-
     public GarageController(Player player)
     {
         super(player);

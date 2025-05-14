@@ -9,6 +9,11 @@ public class ReliabilityPart extends Parts {
     public ReliabilityPart() {
         super("Durability Kit", "reliability", 5, 600);
     }
+    /**
+     * add the reliability upgrade to the current car and throws an error if the value of reliability
+     * goes above 100.
+     * @param car
+     */
     @Override
     public void addValue(Cars car) {
         if (car.reliability + value <= 100){

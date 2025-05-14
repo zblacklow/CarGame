@@ -5,5 +5,5 @@ package seng201.team0.models;
  * and has below average quality features already included.
  */
 public class BadishCar extends Cars {
-    public BadishCar() {super("Tom",35,20,25,30,5000);};
+    public BadishCar() {super("Tom",40,30,25,35,4500);};
 }

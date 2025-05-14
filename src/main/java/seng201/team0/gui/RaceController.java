@@ -70,7 +70,8 @@ public class RaceController extends ScreenController{
                         place = v + 1;
                         getPlayer().setAveragePlace(place);
                         if (v <= 2){prizeMoney = getPlayer().getCurrentRace().getPrizeMoney() - (300*v);
-                            getPlayer().setAveragePlace(getPlayer().getPrizeMoneyWon() + prizeMoney);}
+                            getPlayer().setMoney(getPlayer().getMoney() + prizeMoney);
+                            getPlayer().setPrizeMoneyWon(getPlayer().getPrizeMoneyWon() + prizeMoney);}
                         else{prizeMoney = 0;}
                     }
                 }

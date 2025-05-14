@@ -53,6 +53,11 @@ public class Cars implements Buyables{
         player.getMyParts().put(parts, player.getMyParts().get(parts) - 1);
         this.cost += parts.cost;
     }
+
+    /**
+     * When a car is bought from the shop the players money and inventory are updated.
+     * @param player
+     */
     @Override
     public void buy(Player player) {
         if (player.money >= cost) {
@@ -60,6 +65,11 @@ public class Cars implements Buyables{
             player.myCars.add(this);
         }
     }
+
+    /**
+     * when the player sells a car the players money and inventory are updated
+     * @param player
+     */
     @Override
     public void sell(Player player) {
         player.money += cost;
@@ -96,11 +106,5 @@ public class Cars implements Buyables{
     public Boolean getIsBroken() {
         return isBroken;
     }
-    public static void main(String[] args) {
-
-    }
-
-
-
 
 }

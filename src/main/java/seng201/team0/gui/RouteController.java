@@ -51,9 +51,10 @@ public class RouteController extends ScreenController{
         seasonLengthLabel.setText(getPlayer().getSeasonLength()+"");
         racesRemainingLabel.setText(getPlayer().getRacesLeft()+"");
         List<Button> raceButtons;
-        if (getPlayer().getAvailableRaces().get(2).equals("race3")) {
+        if (getPlayer().getAvailableRaces().get(2).getHours() == 3) {
             raceButtons = List.of(race1Button, race2Button, race3Button);
             race4Button.setVisible(false);
+            race4Button.setDisable(true);
             race3Button.setVisible(true);
             entriesLabel.setText(getPlayer().race3.getEntries()+"");
             prizeMoneyLabel.setText(getPlayer().race3.getPrizeMoney()+"");
@@ -61,6 +62,7 @@ public class RouteController extends ScreenController{
         }else{
             raceButtons = List.of(race1Button, race2Button, race4Button);
             race3Button.setVisible(false);
+            race3Button.setDisable(true);
             race4Button.setVisible(true);
             entriesLabel.setText(getPlayer().race4.getEntries()+"");
             prizeMoneyLabel.setText(getPlayer().race4.getPrizeMoney()+"");
