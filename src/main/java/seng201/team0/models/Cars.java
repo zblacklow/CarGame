@@ -1,8 +1,8 @@
 package seng201.team0.models;
 
 /**
- * A base class for buyable cars that serves as the set up for subclasses and holds
- * the information about a car.
+ * A class that impliments the {@code Buyables} that serves as a base class for buyable cars
+ * that allows the setup for subclasses and holds the information about a car.
  */
 
 import seng201.team0.Player;

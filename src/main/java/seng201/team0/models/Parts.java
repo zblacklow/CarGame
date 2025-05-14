@@ -7,7 +7,7 @@ import java.io.Serializable;
 import java.util.*;
 
 /**
- * A base class for additional buyable car parts that increase the value of a specific
+ * A class that impliments the {@code Buyables} interfaces base class for additional buyable car parts that increase the value of a specific
  * car function.
  */
 
