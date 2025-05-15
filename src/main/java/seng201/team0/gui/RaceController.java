@@ -180,6 +180,7 @@ public class RaceController extends ScreenController{
 
     }
     public void showAlert(String message) {
+        timeline.stop();
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Message");
         alert.setHeaderText(null);
