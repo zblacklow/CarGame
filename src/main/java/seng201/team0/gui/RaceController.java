@@ -71,7 +71,7 @@ public class RaceController extends ScreenController{
             i += round(((double) 1 / (getPlayer().getCurrentRoute().getFuelStops()+ 1))*100.0)/100.0;
             refuel();
         }
-        if ( (int) (progress*100) == 30  ||(getPlayer().getDifficulty().equals("Hard")  && (int) (progress*100) == 60) ||  (int) (progress*100) == 85)  {
+        if ( (int) (progress*100) == 30  ||(getPlayer().getDifficulty().equals("Hard")  && (int) (progress*100) == 65) ||  (int) (progress*100) == 85)  {
             timeline.stop();
             RandomEvent event = new RandomEvent(getPlayer().getSelectedCar());
             if (event.getEventID() == 3) {
