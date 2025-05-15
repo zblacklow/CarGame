@@ -96,33 +96,36 @@ public class RaceController extends ScreenController{
                     showAlert("Your car has broken you cannot continue racing...");
                 }
                 else {
-                    Platform.runLater(() -> {
-                        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-                        alert.setTitle(event.getEventName());
-                        alert.setHeaderText(null);
-                        alert.setContentText(event.getMessage());
-                        ButtonType yesButton = new ButtonType("Yes");
-                        ButtonType noButton = new ButtonType("No");
-                        alert.getButtonTypes().setAll(yesButton, noButton);
-                        Optional<ButtonType> result = alert.showAndWait();
-                        result.ifPresent(response -> {
-                            if (response == yesButton) {
-                                getPlayer().setMoney(getPlayer().getMoney() + event.getMoney());
-                                moneyLabel.setText(getPlayer().getMoney() + "");
-                                penalties++;
-                                timePenaltyLabel.setText(penalties+"");
-                                timeline.play();
-                                getPlayer().getSelectedCar().setIsBroken(false);
-                            } else if (!event.getContineRace()) {
-                                showAlert("Your car has broken you cannot continue racing...");
-                            } else {
-                                timeline.play();
-                            }
-                        });
-                    });
+                    confirmationEvent(event);
                 }
             }
         }
+    }
+    public void confirmationEvent(RandomEvent event) {
+        Platform.runLater(() -> {
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setTitle(event.getEventName());
+            alert.setHeaderText(null);
+            alert.setContentText(event.getMessage());
+            ButtonType yesButton = new ButtonType("Yes");
+            ButtonType noButton = new ButtonType("No");
+            alert.getButtonTypes().setAll(yesButton, noButton);
+            Optional<ButtonType> result = alert.showAndWait();
+            result.ifPresent(response -> {
+                if (response == yesButton) {
+                    getPlayer().setMoney(getPlayer().getMoney() + event.getMoney());
+                    moneyLabel.setText(getPlayer().getMoney() + "");
+                    penalties++;
+                    timePenaltyLabel.setText(penalties+"");
+                    timeline.play();
+                    getPlayer().getSelectedCar().setIsBroken(false);
+                } else if (!event.getContineRace()) {
+                    showAlert("Your car has broken you cannot continue racing...");
+                } else {
+                    timeline.play();
+                }
+            });
+        });
     }
 
     public List<Integer> getPrize(){
