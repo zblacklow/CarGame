@@ -61,19 +61,8 @@ public class RaceController extends ScreenController{
             getPlayer().getSelectedCar().setFuel((int) fuel);
             fuelProgressBar.setProgress(fuel / 100);
             if (progress >= 1) {
-                timeline.stop();
-                int carValue = getPlayer().getSelectedCar().getSpeed() + getPlayer().getSelectedCar().getHandling() - (penalties*5);
-                for (int v = 0; v < getPlayer().getCurrentRace().getPlaces().size(); v++){
-                    if (getPlayer().getCurrentRace().getPlaces().get(v) >= (carValue)){
-                        place = v + 1;
-                        getPlayer().setAveragePlace(place);
-                        if (v <= 2){prizeMoney = getPlayer().getCurrentRace().getPrizeMoney() - (300*v);
-                            getPlayer().setMoney(getPlayer().getMoney() + prizeMoney);
-                            getPlayer().setPrizeMoneyWon(getPlayer().getPrizeMoneyWon() + prizeMoney);}
-                        else{prizeMoney = 0;}
-                    }
-                }
-                showAlert("The race is over, good job "+ getPlayer().getName() +"! you are no. "+place+" and have won $" + prizeMoney + "!" );
+                List<Integer> prize = getPrize();
+                showAlert("The race is over, good job "+ getPlayer().getName() +"! you are no. "+prize.getFirst()+" and have won $" + prize.getLast() + "!" );
             }
         }
 
@@ -93,13 +82,12 @@ public class RaceController extends ScreenController{
                 alert.setTitle(event.getEventName());
                 alert.setHeaderText(null);
                 alert.setContentText(event.getMessage());
-                alert.show();
-                    timeline.play();
+                alert.showAndWait();
                 if (event.getEventID() == 4) {
                     penalties++;
                     timePenaltyLabel.setText(penalties+"");
-                    timeline.play();
                 }
+                timeline.play();
 
             });}
             else {
@@ -135,6 +123,25 @@ public class RaceController extends ScreenController{
             }
         }
     }
+
+    public List<Integer> getPrize(){
+        timeline.stop();
+        int carValue = getPlayer().getSelectedCar().getSpeed() + getPlayer().getSelectedCar().getHandling() - (penalties*5);
+        for (int v = 0; v < getPlayer().getCurrentRace().getPlaces().size(); v++){
+            if (getPlayer().getCurrentRace().getPlaces().get(v) >= (carValue)){
+                place = v + 1;
+                getPlayer().setAveragePlace(place);
+            }
+        }
+        if (place <= 3){prizeMoney = getPlayer().getCurrentRace().getPrizeMoney() - (300*(place-1));
+            getPlayer().setMoney(getPlayer().getMoney() + prizeMoney);
+            getPlayer().setPrizeMoneyWon(getPlayer().getPrizeMoneyWon() + prizeMoney);}
+        else{prizeMoney = 0;}
+        return List.of(place, prizeMoney);
+    }
+
+
+
     public void refuel() {
         timeline.stop();
         if (getPlayer().getMoney() < 50){

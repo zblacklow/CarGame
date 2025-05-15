@@ -189,7 +189,7 @@ public class GarageController extends ScreenController{
      */
     public void onRefuelButtonClicked() {
         garageService.refuel(clickedCar);
-        fuelProgressBar.setProgress(getPlayer().getSelectedCar().getFuel() / 100);
+        fuelProgressBar.setProgress(clickedCar.getFuel() / 100);
         updateMoneyLabel();
         refuelButton.setDisable(true);
     }

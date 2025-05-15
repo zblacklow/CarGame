@@ -28,7 +28,7 @@ public class StoreService {
         if (ownsCar(car)) {
             car.sell(player);
         }
-        if (ownsCar(car)) {
+        if (!hasNoCars()) {
             player.setSelectedCar(player.getMyCars().getFirst());
         }
         else{
