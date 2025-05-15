@@ -78,19 +78,8 @@ public class RaceController extends ScreenController{
                 showAlert(event.getMessage());
             }
             else if (event.getEventID() >= 4) {
-                Platform.runLater(() -> {
-                Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                alert.setTitle(event.getEventName());
-                alert.setHeaderText(null);
-                alert.setContentText(event.getMessage());
-                alert.showAndWait();
-                if (event.getEventID() == 4) {
-                    penalties++;
-                    timePenaltyLabel.setText(penalties+"");
+                informationEvent(event);
                 }
-                timeline.play();
-
-            });}
             else {
                 if (getPlayer().getMoney() + event.getMoney() < 0) {
                     showAlert("Your car has broken you cannot continue racing...");
@@ -125,6 +114,21 @@ public class RaceController extends ScreenController{
                     timeline.play();
                 }
             });
+        });
+    }
+    public void informationEvent(RandomEvent event) {
+        Platform.runLater(() -> {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle(event.getEventName());
+            alert.setHeaderText(null);
+            alert.setContentText(event.getMessage());
+            alert.showAndWait();
+            if (event.getEventID() == 4) {
+                penalties++;
+                timePenaltyLabel.setText(penalties+"");
+            }
+            timeline.play();
+
         });
     }
 
