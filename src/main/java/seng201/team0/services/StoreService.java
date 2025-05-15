@@ -28,6 +28,12 @@ public class StoreService {
         if (ownsCar(car)) {
             car.sell(player);
         }
+        if (ownsCar(car)) {
+            player.setSelectedCar(player.getMyCars().getFirst());
+        }
+        else{
+            player.setSelectedCar(null);
+        }
     }
     public Boolean canBuyPart(Parts part) {
         return player.getMoney() >= part.getCost();

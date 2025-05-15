@@ -107,6 +107,7 @@ public class StoreController extends ScreenController {
             storeService.buyCar(selectedCar);
             updateMoneyLabel();
             setHasCarsVisuals();
+
             if (storeService.hasNoCars()) {
                 setNoCarsVisuals();
             }
