@@ -48,26 +48,18 @@ public class RouteController extends ScreenController{
     public void initialize() {
         route1Button.setDisable(true);
         route2Button.setDisable(true);
+        race3Button.setVisible(false);
+        race4Button.setVisible(false);
         startButton.setDisable(true);
         seasonLengthLabel.setText(getPlayer().getSeasonLength()+"");
         racesRemainingLabel.setText(getPlayer().getRacesLeft()+"");
         List<Button> raceButtons;
-        if (availableRaces.get(2).getHours() == 3) {
-            raceButtons = List.of(race1Button, race2Button, race3Button);
-            race4Button.setVisible(false);
-            race3Button.setVisible(true);
-            entriesLabel.setText(getPlayer().race3.getEntries()+"");
-            prizeMoneyLabel.setText(getPlayer().race3.getPrizeMoney()+"");
-            hoursLabel.setText(getPlayer().race3.getHours()+"");
-        }else{
-            raceButtons = List.of(race1Button, race2Button, race4Button);
-            race3Button.setVisible(false);
-            race4Button.setVisible(true);
-            entriesLabel.setText(getPlayer().race4.getEntries()+"");
-            prizeMoneyLabel.setText(getPlayer().race4.getPrizeMoney()+"");
-            hoursLabel.setText(getPlayer().race4.getHours()+"");
-        }
         List<Button> routeButtons = List.of(route1Button, route2Button);
+        if (availableRaces.get(2).getHours() == 3) {
+            raceButtons = updateRace(2,race3Button);
+        }else{
+            raceButtons = updateRace(3,race4Button);
+        }
         for (int i = 0; i < raceButtons.size(); i++) {
             int buttonIndex = i;
             raceButtons.get(i).setOnAction(event -> onRaceButtonClicked(raceButtons, buttonIndex));
@@ -80,7 +72,14 @@ public class RouteController extends ScreenController{
         homeButton.setOnAction(event -> getPlayer().getNavigator().launchHomeScreen(getPlayer()));
     }
 
-
+    public List<Button> updateRace(int raceIndex, Button raceButton) {
+        raceButton.setVisible(true);
+        Race race = getPlayer().getAllRaces().get(raceIndex);
+        entriesLabel.setText(race.getEntries()+"");
+        prizeMoneyLabel.setText(race.getPrizeMoney()+"");
+        hoursLabel.setText(race.getHours()+"");
+        return List.of(race1Button, race2Button, raceButton);
+    }
     public void onRaceButtonClicked(List<Button> raceButtons, int buttonIndex) {
         selectedRace = availableRaces.get(buttonIndex);
         raceButtons.get(buttonIndex).setStyle("-fx-background-color: #5dd5e8;");
