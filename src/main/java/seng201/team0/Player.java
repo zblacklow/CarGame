@@ -24,6 +24,7 @@ public class Player {
     private Race currentRace;
     private Route currentRoute;
     public int prizeMoneyWon;
+    public double racesCompleted;
     public Race race1;
     public Race race2;
     public Race race3;
@@ -113,6 +114,12 @@ public class Player {
     }
     public List<Race> getAllRaces() {
         return allRaces;
+    }
+    public double getRacesCompleted(){
+        return racesCompleted;
+    }
+    public void addRaceCompleted(){
+        this.racesCompleted ++;
     }
 
     public void setCurrentRace(Race currentRace) {

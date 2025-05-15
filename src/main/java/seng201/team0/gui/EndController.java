@@ -24,7 +24,7 @@ public class EndController extends ScreenController {
         quitButton.setOnAction(e -> System.exit(0));
         nameLabel.setText(getPlayer().getName());
         seasonLengthLabel.setText(getPlayer().getSeasonLength()+"");
-        completedRacesLabel.setText(getPlayer().getSeasonLength() - getPlayer().getRacesLeft()+"");
+        completedRacesLabel.setText(getPlayer().getRacesCompleted()+"");
         averagePlaceLabel.setText(getPlayer().getAveragePlace()+"");
         prizeMoneyLabel.setText(getPlayer().getPrizeMoneyWon()+"");
     }

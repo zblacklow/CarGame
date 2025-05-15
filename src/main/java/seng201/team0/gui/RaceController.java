@@ -61,6 +61,7 @@ public class RaceController extends ScreenController{
             getPlayer().getSelectedCar().setFuel((int) fuel);
             fuelProgressBar.setProgress(fuel / 100);
             if (progress >= 1) {
+                getPlayer().addRaceCompleted();
                 List<Integer> prize = getPrize();
                 showAlert("The race is over, good job "+ getPlayer().getName() +"! you are no. "+prize.getFirst()+" and have won $" + prize.getLast() + "!" );
             }
