@@ -182,6 +182,7 @@ public class GarageController extends ScreenController{
         clickedCar.setIsBroken(false);
         fixButton.setVisible(false);
         warningLabel5.setVisible(false);
+        getPlayer().setMoney(getPlayer().getMoney()-1000);
     }
     /**
      * the current cars fuel increases by 50 or to full, and will not allow the player to refuel if the
