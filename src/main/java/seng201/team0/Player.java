@@ -17,7 +17,7 @@ public class Player {
     public ArrayList<Cars> myCars = new ArrayList<>();
     public Dictionary<Parts, Integer> myParts = new Hashtable<>();
     public String difficulty;
-    private final ScreenNavigator navigator;
+    private ScreenNavigator navigator;
     private List<Cars> availibleCars = List.of(new GreatCar(), new GoodishCar(), new BadishCar(), new PoorCar());
     private List<Parts> availibleParts = List.of(new HandlingPart(), new ReliabilityPart(), new SpeedPart(), new FuelEfficiencyPart());
     private List<Race> availableRaces;
@@ -30,6 +30,11 @@ public class Player {
     public Race race3;
     public Race race4;
     public List<Race> allRaces = new ArrayList<>();
+     public Player() {
+         for (Parts part : availibleParts) {
+             myParts.put(part, 0);
+         }
+     }
 
     public Player(ScreenNavigator navigator) {
         for (Parts part : availibleParts) {
