@@ -9,6 +9,9 @@ import seng201.team0.services.StoreService;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * tests the {@code StoreService}
+ */
 public class StoreServiceTest {
     private final Player testPlayer = new Player();
     private final StoreService testStoreService = new StoreService(testPlayer);
