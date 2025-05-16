@@ -1,10 +1,7 @@
 package seng201.team0.unittests.services;
-import javafx.stage.Stage;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import seng201.team0.Player;
-import seng201.team0.gui.ScreenNavigator;
 import seng201.team0.models.GoodishCar;
 import seng201.team0.models.GreatCar;
 import seng201.team0.services.StoreService;
@@ -12,26 +9,30 @@ import seng201.team0.services.StoreService;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class StoreServiceTest {
-    static Player testPlayer = new Player();
+    private Player testPlayer = new Player();
     private final StoreService testStoreService = new StoreService(testPlayer);
-    private GoodishCar testCar = new GoodishCar();
-
-    @Test
-    public void hasNoCarsTest() {
-        assertEquals(true, testStoreService.hasNoCars());
+    private final GoodishCar testCar = new GoodishCar();
+    @BeforeEach
+    public void initialize() {
+        testPlayer = new Player();
+        testPlayer.setMoney(7000);
     }
     @Test
+    public void hasNoCarsTest() {
+        assertTrue(testStoreService.hasNoCars());
+    }
+
+    @Test
     public void canBuyCarTest() {
-        testPlayer.setMoney(7000);
         assertTrue(testStoreService.canBuyCar(new GoodishCar()));
         assertFalse(testStoreService.canBuyCar(new GreatCar()));
     }
     @Test
     public void ownsCarTest() {
         assertFalse(testStoreService.ownsCar(testCar));
-        testPlayer.myCars.add(testCar);
+        testPlayer.getMyCars().add(testCar);
         assertTrue(testStoreService.ownsCar(testCar));
-        testPlayer.myCars.remove(testCar);
+        testPlayer.getMyCars().remove(testCar);
     }
 
     @Test
@@ -46,6 +47,7 @@ public class StoreServiceTest {
     }
     @Test
     public void sellCarTest() {
+        testPlayer.getMyCars().add(testCar);
         testStoreService.sellCar(testCar);
         assertFalse(testStoreService.ownsCar(testCar));
         assertTrue(testStoreService.hasNoCars());
