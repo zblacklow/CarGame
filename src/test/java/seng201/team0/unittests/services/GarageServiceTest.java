@@ -1,10 +1,8 @@
 package seng201.team0.unittests.services;
 
-import javafx.stage.Stage;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import seng201.team0.Player;
-import seng201.team0.gui.ScreenNavigator;
 import seng201.team0.models.*;
 import seng201.team0.services.GarageService;
 
@@ -13,12 +11,12 @@ import static org.junit.jupiter.api.Assertions.*;
 public class GarageServiceTest {
     private static GarageService testGarageService;
     private static Player testPlayer;
-    private static Cars poorCar = new PoorCar();
+    private static final Cars poorCar = new PoorCar();
     private final SpeedPart testSpeedPart = new SpeedPart();
 
     @BeforeAll
     public static void init(){
-        testPlayer = new Player(new ScreenNavigator(new Stage()));
+        testPlayer = new Player();
         testPlayer.myCars.add(poorCar);
         testPlayer.myCars.add(new BadishCar());
         testPlayer.setSelectedCar(poorCar);
@@ -42,8 +40,31 @@ public class GarageServiceTest {
         assertEquals(30, testPlayer.getSelectedCar().getSpeed());
         testGarageService.addUpgrade(poorCar, testSpeedPart);
         assertEquals(35, testPlayer.getSelectedCar().getSpeed());
-        Parts testPart = new Parts();
+        Parts testPart = new Parts("test Part", "speed", 70, 500);
+        assertFalse(testGarageService.addUpgrade(poorCar, testPart));
+        assertEquals(3500,poorCar.getCost());
     }
 
+    @Test
+    public void hasMaxFuel(){
+        assertTrue(testGarageService.hasMaxFuel(poorCar));
+        poorCar.setFuel(40);
+        assertFalse(testGarageService.hasMaxFuel(poorCar));
+    }
+    @Test
+    public void refuelTest(){
+        testGarageService.refuel(poorCar);
+        assertEquals(90, poorCar.getFuel());
+        testGarageService.refuel(poorCar);
+        assertEquals(100, poorCar.getFuel());
+        testGarageService.refuel(poorCar);
+        assertEquals(100, poorCar.getFuel());
+    }
+    @Test
+    public void carIsBrokenTest(){
+        assertFalse(testGarageService.carIsBroken(poorCar));
+        poorCar.setIsBroken(true);
+        assertTrue(testGarageService.carIsBroken(poorCar));
+    }
 
 }
