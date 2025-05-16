@@ -74,19 +74,17 @@ public class RaceController extends ScreenController{
         if ( (int) (progress*100) == 30  ||(getPlayer().getDifficulty().equals("Hard")  && (int) (progress*100) == 65) ||  (int) (progress*100) == 85)  {
             timeline.stop();
             RandomEvent event = new RandomEvent(getPlayer().getSelectedCar());
-            if (event.getEventID() == 3) {
-                showAlert(event.getMessage());
-            }
-            else if (event.getEventID() >= 4) {
-                informationEvent(event);
-                }
-            else {
+            if (event.getEventID() < 3) {
                 if (getPlayer().getMoney() + event.getMoney() < 0) {
                     showAlert("Your car has broken you cannot continue racing...");
-                }
-                else {
+                } else {
                     confirmationEvent(event);
                 }
+            }
+            else if (event.getEventID() == 3) {
+                showAlert(event.getMessage());
+            } else {
+                informationEvent(event);
             }
         }
     }

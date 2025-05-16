@@ -6,11 +6,10 @@ import java.util.Random;
  * A class for the random events that could occur within the race.
  */
 public class RandomEvent {
+    private int eventID;
     private String eventName;
     private String message;
-    private int eventID;
     private Cars currentCar;
-    private Boolean endRace = false;
     private Boolean contineRace = true;
     private int money;
 
@@ -46,7 +45,6 @@ public class RandomEvent {
         else if (eventID == 3) {
             eventName = "Weather Warning";
             message = "A storm has started you must retire form the race";
-            endRace = true;
         }
         else if (eventID == 4) {
             eventName = "Construction ahead";
