@@ -22,7 +22,7 @@ public abstract class ScreenController {
 
     /**
      * Gets the rocket manager associated with this screen controller.
-     * @return The rocket manager for this controller
+     * @return The player for this controller
      */
     protected Player getPlayer() {
         return player;

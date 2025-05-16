@@ -60,7 +60,7 @@ public class RandomEvent {
             eventName = "You're safe";
             message = "There is a storm on the other route, you have avoided it for now...";
         }
-        else if (eventID == 7) {
+        else {
             eventName = "You're safe";
             message = "Look out the window at the beautiful view";
         }
@@ -75,8 +75,7 @@ public class RandomEvent {
     }
 
     /**
-     * returns the random events message that will be displayed to the player.
-     * @return
+     * @return the random events message that will be displayed to the player.
      */
     public String getMessage() {
         return message;
