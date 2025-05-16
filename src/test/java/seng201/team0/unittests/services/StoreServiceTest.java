@@ -17,17 +17,30 @@ public class StoreServiceTest {
     private final StoreService testStoreService = new StoreService(testPlayer);
     private final GoodishCar testCar = new GoodishCar();
 
+    /**
+     *Tests that when a player has no cars hasNoCars returns true otherwise returns false
+     */
     @Test
     public void hasNoCarsTest() {
         assertTrue(testStoreService.hasNoCars());
+        testPlayer.getMyCars().add(testCar);
+        assertFalse(testStoreService.hasNoCars());
+        testPlayer.getMyCars().remove(testCar);
     }
 
+    /**
+     * Tests if a player has enough money for the car canBuyCar returns true otherwise false
+     */
     @Test
     public void canBuyCarTest() {
         testPlayer.setMoney(7000);
         assertTrue(testStoreService.canBuyCar(testCar));
         assertFalse(testStoreService.canBuyCar(new GreatCar()));
     }
+
+    /**
+     * Tests if a player owns a car owns car returns true false otherwise
+     */
     @Test
     public void ownsCarTest() {
         assertFalse(testStoreService.ownsCar(testCar));
@@ -36,6 +49,9 @@ public class StoreServiceTest {
         testPlayer.getMyCars().remove(testCar);
     }
 
+    /**
+     * Tests that once a car is bought it is added to the players list of cars and the players money decreases by the cost
+     */
     @Test
     public void buyCarTest() {
         testPlayer.setMoney(7000);
@@ -47,6 +63,10 @@ public class StoreServiceTest {
         assertEquals(testCar, testPlayer.getSelectedCar());
         assertEquals(0, testPlayer.getMoney());
     }
+
+    /**
+     * tests that after the car is sold it is no longer owned and the money from the car is added to the players money
+     */
     @Test
     public void sellCarTest() {
         testPlayer.getMyCars().add(testCar);
@@ -55,6 +75,10 @@ public class StoreServiceTest {
         assertTrue(testStoreService.hasNoCars());
         assertEquals(7000, testPlayer.getMoney());
     }
+
+    /**
+     * tests if the player has enough money to buy the part canBuyPart returns true, false otherwise
+     */
     @Test
     public void canBuyPartTest() {
         testPlayer.setMoney(500);
@@ -62,6 +86,9 @@ public class StoreServiceTest {
         testPlayer.setMoney(499);
         assertFalse(testStoreService.canBuyPart(new SpeedPart()));
     }
+    /**
+     * tests if the player has the part to sell Part canSellPart returns true, false otherwise
+     */
     @Test
     public void canSellPartTest() {
         SpeedPart speedPart = (SpeedPart) testPlayer.getAvailableParts().get(2);
@@ -69,6 +96,9 @@ public class StoreServiceTest {
         testPlayer.getMyParts().put(speedPart, 1);
         assertTrue(testStoreService.canSellPart(speedPart));
     }
+    /**
+     * Tests that once a part is bought it is added to the players dictionary of cars and the players money decreases by the cost
+     */
     @Test
     public void buyPartTest() {
         SpeedPart speedPart = (SpeedPart) testPlayer.getAvailableParts().get(2);
@@ -80,6 +110,9 @@ public class StoreServiceTest {
         assertEquals(1, testPlayer.getMyParts().get(speedPart));
         assertEquals(0, testPlayer.getMoney());
     }
+    /**
+     * tests that after the car is sold it is no longer owned and the money from the car is added to the players money
+     */
     @Test
     public void sellPartTest() {
         SpeedPart speedPart = (SpeedPart) testPlayer.getAvailableParts().get(2);
