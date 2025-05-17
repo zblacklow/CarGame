@@ -94,7 +94,7 @@ public class Player {
         int sum = 0;
         if (racesCompleted > 0) {
             for (Integer place : places) {sum += place;}
-            return (int) (sum / racesCompleted );
+            return (sum / racesCompleted );
         }else{ return 0; }
     }
     public void setAveragePlace(int place){places.add(place);}
