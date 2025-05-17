@@ -17,6 +17,10 @@ import java.util.Optional;
 
 import static java.lang.Math.*;
 
+/**
+ * This is the screen controller which displays the race, this includes progress bars, fuel stops,
+ * and random pop-up events.
+ */
 public class RaceController extends ScreenController{
     @FXML private ProgressBar raceProgressBar;
     @FXML private ProgressBar fuelProgressBar;
@@ -36,6 +40,10 @@ public class RaceController extends ScreenController{
     private int prizeMoney;
     private GarageService garageService = new GarageService(getPlayer());
 
+    /**
+     * initializes the streen to the begining of the race, sets the backgrond and the fuel and progess
+     * bars.
+     */
     public void initialize() {
         List<Label> raceImages = List.of(race1Label, race2Label, race3Label, race4Label);
         for (int i = 0; i < raceImages.size(); i++) {
@@ -47,11 +55,21 @@ public class RaceController extends ScreenController{
         moneyLabel.setText(getPlayer().getMoney()+"");
         start();
     }
+
+    /**
+     * the race begins when the screen is opened.
+     */
     public void start() {
         timeline = new Timeline(new KeyFrame(Duration.seconds(1.1-((double) getPlayer().getSelectedCar().getSpeed() /100)), event -> updateRace()));
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
     }
+
+    /**
+     * updates the progress of the race along with decreasing the fuel. When the race progresses, random
+     * events may occur and so will fuel stops. if the player runs out of fuel or progress is complete the
+     * race is ended and place and prizes are awarded to the player as necessary.
+     */
     public void updateRace() {
         if (fuel <= 0) {
             timeline.stop();
@@ -91,6 +109,10 @@ public class RaceController extends ScreenController{
             }
         }
     }
+    /**
+     * a method to call when a random @param event is needing a confirmation such as yes/no, before moving on,
+     * or ending the game.
+     */
     public void confirmationEvent(RandomEvent event) {
         Platform.runLater(() -> {
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
@@ -117,6 +139,10 @@ public class RaceController extends ScreenController{
             });
         });
     }
+
+    /**
+     *a method for a random @param event that only takes yes as a response and will continue the race.
+     */
     public void informationEvent(RandomEvent event) {
         Platform.runLater(() -> {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
@@ -171,6 +197,9 @@ public class RaceController extends ScreenController{
         });}); }
 
     }
+    /**
+     * shows an alert and displays @param message, takes player to home or end screen depending on
+     */
     public void showAlert(String message) {
         timeline.stop();
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
