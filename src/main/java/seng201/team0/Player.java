@@ -9,7 +9,7 @@ import seng201.team0.models.*;
 
 /**
  * Main Class for the player of the game that holds information about the players, races, routes, name,
- * money, choosen difficulty, and thei inventory.
+ * money, chosen difficulty, and their inventory.
  */
 public class Player {
     public String name;
@@ -22,8 +22,8 @@ public class Player {
     public Dictionary<Parts, Integer> myParts = new Hashtable<>();
     public String difficulty;
     private ScreenNavigator navigator;
-    private List<Cars> availibleCars = List.of(new GreatCar(), new GoodishCar(), new BadishCar(), new PoorCar());
-    private List<Parts> availibleParts = List.of(new HandlingPart(), new ReliabilityPart(), new SpeedPart(), new FuelEfficiencyPart());
+    private List<Cars> availableCars = List.of(new GreatCar(), new GoodishCar(), new BadishCar(), new PoorCar());
+    private List<Parts> availableParts = List.of(new HandlingPart(), new ReliabilityPart(), new SpeedPart(), new FuelEfficiencyPart());
     private List<Race> availableRaces;
     private Race currentRace;
     private Route currentRoute;
@@ -39,7 +39,7 @@ public class Player {
      * calls to the player class without a navigator input for testing implication.
      */
     public Player() {
-        for (Parts part : availibleParts) {
+        for (Parts part : availableParts) {
             myParts.put(part, 0);}
     }
 
@@ -48,7 +48,7 @@ public class Player {
      * races and routes.
      */
     public Player(ScreenNavigator navigator) {
-        for (Parts part : availibleParts) {
+        for (Parts part : availableParts) {
             myParts.put(part, 0);
         }
         race1 = new Race(5,4,1500);
@@ -111,10 +111,10 @@ public class Player {
         this.selectedCar = selectedCar;
     }
     public List<Cars> getAvailableCars() {
-             return availibleCars;
+             return availableCars;
      }
     public List<Parts> getAvailableParts() {
-        return availibleParts;
+        return availableParts;
     }
     public Dictionary<Parts, Integer> getMyParts() {
         return myParts;
@@ -124,7 +124,7 @@ public class Player {
     }
 
     /**
-     *@returns a list of two possible sets of races for the player to choose from baced on a random
+     *this method @returns a list of two possible sets of races for the player to choose from based on a random
      * number.
      */
     public List<Race> getAvailableRaces() {
@@ -161,6 +161,11 @@ public class Player {
     }
     public int getPrizeMoneyWon(){return prizeMoneyWon;}
     public void setPrizeMoneyWon(int money){prizeMoneyWon = money;}
+
+    /**
+     * takes the speed and handling of the car, along with the @param penalties and @returns the players
+     * place they scored and the prize money they won.
+     */
     public List<Integer> getPrize(int penalties){
         int place = 0;
         int prizeMoney = 0;
