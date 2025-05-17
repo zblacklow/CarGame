@@ -7,7 +7,6 @@ package seng201.team0.models;
 
 import seng201.team0.Player;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 public class Cars implements Buyables{
     //Parent class of the cars

@@ -134,7 +134,7 @@ public class StoreController extends ScreenController {
             sellButton.setDisable(false);
             getPlayer().setSelectedCar(selectedCar);
         }
-        else if (storeService.canBuyCar(selectedCar)){
+        else if (storeService.canAffordCar(selectedCar)){
             buyButton.setDisable(false);
             warningLabel2.setVisible(false);
             sellButton.setDisable(true);

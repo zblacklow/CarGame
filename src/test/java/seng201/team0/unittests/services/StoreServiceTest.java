@@ -1,5 +1,4 @@
 package seng201.team0.unittests.services;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import seng201.team0.Player;
 import seng201.team0.models.GoodishCar;
@@ -34,8 +33,8 @@ public class StoreServiceTest {
     @Test
     public void canBuyCarTest() {
         testPlayer.setMoney(7000);
-        assertTrue(testStoreService.canBuyCar(testCar));
-        assertFalse(testStoreService.canBuyCar(new GreatCar()));
+        assertTrue(testStoreService.canAffordCar(testCar));
+        assertFalse(testStoreService.canAffordCar(new GreatCar()));
     }
 
     /**

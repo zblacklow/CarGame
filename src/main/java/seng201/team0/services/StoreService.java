@@ -12,14 +12,14 @@ public class StoreService {
     public Boolean hasNoCars() {
         return player.getMyCars().isEmpty();
     }
-    public Boolean canBuyCar(Cars car) {
+    public Boolean canAffordCar(Cars car) {
         return player.getMoney() >= car.getCost();
     }
     public Boolean ownsCar(Cars car) {
         return player.getMyCars().contains(car);
     }
     public void buyCar(Cars car) {
-        if (canBuyCar(car) && !ownsCar(car)) {
+        if (canAffordCar(car) && !ownsCar(car)) {
             car.buy(player);
             player.setSelectedCar(car);
         }
