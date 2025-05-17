@@ -36,8 +36,6 @@ public class RaceController extends ScreenController{
     private float progress = 0;
     private double i = round(((double) 1 / (getPlayer().getCurrentRoute().getFuelStops()+ 1))*100.0)/100.0;
     private int penalties = 0;
-    private int place;
-    private int prizeMoney;
     private GarageService garageService = new GarageService(getPlayer());
 
     /**
