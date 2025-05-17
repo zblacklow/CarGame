@@ -25,7 +25,7 @@ public class HomeController extends ScreenController{
     private Label warningLabel4;
 
     /**
-     *
+     * Sets up the screen so that te
      */
     public void initialize() {
         warningLabel4.setVisible(false);

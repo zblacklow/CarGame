@@ -7,6 +7,10 @@ import java.util.*;
 import seng201.team0.gui.ScreenNavigator;
 import seng201.team0.models.*;
 
+/**
+ * Main Class for the player of the game that holds information about the players, races, routes, name,
+ * money, choosen difficulty, and thei inventory.
+ */
 public class Player {
     public String name;
     public int money;
@@ -30,12 +34,19 @@ public class Player {
     public Race race3;
     public Race race4;
     public List<Race> allRaces = new ArrayList<>();
-     public Player() {
-         for (Parts part : availibleParts) {
-             myParts.put(part, 0);
-         }
-     }
 
+    /**
+     * calls to the player class without a navigator input for testing implication.
+     */
+    public Player() {
+        for (Parts part : availibleParts) {
+            myParts.put(part, 0);}
+    }
+
+    /**
+     *Creates a player with the @param navigator for a new player to be created and hold the possible
+     * races and routes.
+     */
     public Player(ScreenNavigator navigator) {
         for (Parts part : availibleParts) {
             myParts.put(part, 0);
@@ -75,6 +86,10 @@ public class Player {
     public void setRacesLeft(int racesLeft){
         this.racesLeft = racesLeft;
     }
+
+    /**
+     * calculates and @returns the average place scored by the player.
+     */
     public int getAveragePlace() {
         int sum = 0;
         if (racesCompleted > 0) {
@@ -107,6 +122,11 @@ public class Player {
     public List<Cars> getMyCars() {
         return myCars;
     }
+
+    /**
+     *@returns a list of two possible sets of races for the player to choose from baced on a random
+     * number.
+     */
     public List<Race> getAvailableRaces() {
         Random random = new Random();
         int randomnumber = random.nextInt(2);
@@ -142,6 +162,10 @@ public class Player {
     public int getPrizeMoneyWon(){return prizeMoneyWon;}
     public void setPrizeMoneyWon(int money){prizeMoneyWon = money;}
 
+    /**
+     * when the setup page is completed the @param name, @param seasonLength, @param difficulty
+     * and @param money are set to the player.
+     */
      public void onSetupComplete(String name, int seasonLength, String difficulty, int money) {
         this.name = name;
         this.seasonLength = seasonLength;

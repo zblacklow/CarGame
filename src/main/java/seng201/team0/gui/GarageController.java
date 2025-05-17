@@ -194,6 +194,10 @@ public class GarageController extends ScreenController{
         updateMoneyLabel();
         refuelButton.setDisable(true);
     }
+
+    /**
+     * updates the current money display.
+     */
     public void updateMoneyLabel() {
         moneyLabel.setText(getPlayer().getMoney()+"");
     }
