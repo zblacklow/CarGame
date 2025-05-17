@@ -12,7 +12,7 @@ public class GarageService {
         this.player = player;
     }
     public void refuel(Cars car) {
-        if (!hasMaxFuel(car)) {
+        if (!hasMaxFuel(car) && player.getMoney() >= 50) {
             double fuel = min(100, car.getFuel() + 50);
             car.setFuel(fuel);
             player.setMoney(player.getMoney() - 50);

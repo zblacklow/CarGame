@@ -1,6 +1,7 @@
 package seng201.team0.unittests.services;
 import org.junit.jupiter.api.Test;
 import seng201.team0.Player;
+import seng201.team0.models.BadishCar;
 import seng201.team0.models.GoodishCar;
 import seng201.team0.models.GreatCar;
 import seng201.team0.models.SpeedPart;
@@ -31,7 +32,7 @@ public class StoreServiceTest {
      * Tests if a player has enough money for the car canBuyCar returns true otherwise false
      */
     @Test
-    public void canBuyCarTest() {
+    public void canAffordCarTest() {
         testPlayer.setMoney(7000);
         assertTrue(testStoreService.canAffordCar(testCar));
         assertFalse(testStoreService.canAffordCar(new GreatCar()));
@@ -53,14 +54,19 @@ public class StoreServiceTest {
      */
     @Test
     public void buyCarTest() {
-        testPlayer.setMoney(7000);
+        testPlayer.setMoney(5000);
+        testStoreService.buyCar(testCar);
         assertFalse(testStoreService.ownsCar(testCar));
         assertTrue(testStoreService.hasNoCars());
+        testPlayer.setMoney(7000);
         testStoreService.buyCar(testCar);
         assertFalse(testStoreService.hasNoCars());
         assertTrue(testStoreService.ownsCar(testCar));
         assertEquals(testCar, testPlayer.getSelectedCar());
         assertEquals(0, testPlayer.getMoney());
+        testPlayer.setMoney(7000);
+        testStoreService.buyCar(testCar);
+        assertEquals(7000, testPlayer.getMoney());
     }
 
     /**
@@ -68,11 +74,19 @@ public class StoreServiceTest {
      */
     @Test
     public void sellCarTest() {
+        BadishCar badishCar = new BadishCar();
+        testPlayer.setMoney(0);
+        testStoreService.sellCar(testCar);
+        assertEquals(0, testPlayer.getMoney());
         testPlayer.getMyCars().add(testCar);
+        testPlayer.getMyCars().add(badishCar);
         testStoreService.sellCar(testCar);
         assertFalse(testStoreService.ownsCar(testCar));
-        assertTrue(testStoreService.hasNoCars());
         assertEquals(7000, testPlayer.getMoney());
+        assertEquals(badishCar, testPlayer.getSelectedCar());
+        testStoreService.sellCar(badishCar);
+        assertNull(testPlayer.getSelectedCar());
+        assertTrue(testStoreService.hasNoCars());
     }
 
     /**
@@ -121,8 +135,9 @@ public class StoreServiceTest {
         assertEquals(0, testPlayer.getMoney());
         testPlayer.setMoney(500);
         testStoreService.buyPart(speedPart);
+        testPlayer.setMoney(7000);
         testStoreService.sellPart(speedPart);
         assertEquals(0, testPlayer.getMyParts().get(speedPart));
-        assertEquals(500, testPlayer.getMoney());
+        assertEquals(7500, testPlayer.getMoney());
     }
 }

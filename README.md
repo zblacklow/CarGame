@@ -12,8 +12,8 @@ This can be done by renaming any instance of `team0` with `team<x>` (where x is 
 IntelliJ can help with this using `ctrl+shift+f` to find all instances of a string, and `ctrl+shift+r` to replace them, though make sure to change the package names as well.
 
 ## Authors
-- SENG201 Teaching team
-
+Zoe Blacklow and Amelia Meates
+Team043
 ## Prerequisites
 - JDK >= 21 [click here to get the latest stable OpenJDK release (as of writing this README)](https://jdk.java.net/21/)
 - *(optional)* Gradle [Download](https://gradle.org/releases/) and [Install](https://gradle.org/install/)

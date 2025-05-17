@@ -38,7 +38,7 @@ public class GarageServiceTest {
      */
     @Test
     public void hasNoPartsTest(){
-        assertEquals(true, testGarageService.hasNoParts(speedPart));
+        assertTrue(testGarageService.hasNoParts(speedPart));
         speedPart.buy(testPlayer);
         assertFalse(testGarageService.hasNoParts(speedPart));
     }
@@ -62,6 +62,8 @@ public class GarageServiceTest {
     @Test
     public void addUpgradeTest(){
         assertEquals(30, testPlayer.getSelectedCar().getSpeed());
+        testGarageService.addUpgrade(poorCar, speedPart);
+        assertEquals(30, testPlayer.getSelectedCar().getSpeed());
         speedPart.buy(testPlayer);
         testGarageService.addUpgrade(poorCar, speedPart);
         assertEquals(35, testPlayer.getSelectedCar().getSpeed());
@@ -73,6 +75,7 @@ public class GarageServiceTest {
         assertEquals(100, testPlayer.getSelectedCar().getSpeed());
         speedPart.buy(testPlayer);
         assertFalse(testGarageService.addUpgrade(poorCar, speedPart));
+        speedPart.sell(testPlayer);
     }
 
     /**
@@ -91,12 +94,19 @@ public class GarageServiceTest {
     @Test
     public void refuelTest(){
         poorCar.setFuel(40);
+        testPlayer.setMoney(0);
+        testGarageService.refuel(poorCar);
+        assertEquals(0, testPlayer.getMoney());
+        assertEquals(40, poorCar.getFuel());
+        testPlayer.setMoney(7000);
         testGarageService.refuel(poorCar);
         assertEquals(90, poorCar.getFuel());
+        assertEquals(6950, testPlayer.getMoney());
         testGarageService.refuel(poorCar);
         assertEquals(100, poorCar.getFuel());
         testGarageService.refuel(poorCar);
         assertEquals(100, poorCar.getFuel());
+        testPlayer.setMoney(10000);
     }
 
     /**
