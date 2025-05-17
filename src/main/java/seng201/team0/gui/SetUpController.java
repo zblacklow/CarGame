@@ -39,6 +39,10 @@ public class SetUpController extends ScreenController{
         shopButton.setOnAction(event -> getPlayer().onSetupComplete(nameTextField.getText(), seasonSlider.valueProperty().intValue(), difficulty, money));
     }
 
+    /**
+     * the input @param value for the player name must only be alphabetical and between 3 and 15
+     * characters
+     */
     public void onTextChanged(String value) {
         if (value.length() >= 3 && value.length() <= 15 && !containsSpecialCharacters(value)){
             shopButton.setDisable(false);
@@ -50,6 +54,10 @@ public class SetUpController extends ScreenController{
         }
     }
 
+    /**
+     * checks that the input @param text doesn't contain any special characters and then @returns
+     * true or false.
+     */
     public boolean containsSpecialCharacters(String text){
         for (char c : text.toCharArray()) {
             if (!Character.isLetterOrDigit(c) && !Character.isWhitespace(c)) {
@@ -58,6 +66,10 @@ public class SetUpController extends ScreenController{
         }
         return false;
     }
+
+    /**
+     * the slider can set the difficulty of the game to being easy or hard depending on the @param value
+     */
     public void onSliderChanged(int value) {
         if (value == 1) {
             moneyLabel.setText("4500");

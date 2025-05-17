@@ -10,6 +10,9 @@ import seng201.team0.services.StoreService;
 
 import java.util.List;
 
+/**
+ * sets up the Store display when enteried
+ */
 public class StoreController extends ScreenController {
 
     @FXML

@@ -9,6 +9,9 @@ import seng201.team0.models.Route;
 
 import java.util.List;
 
+/**
+ * Screen for the player to selected their route and race.
+ */
 public class RouteController extends ScreenController{
     @FXML
     private Label seasonLengthLabel;
@@ -45,6 +48,10 @@ public class RouteController extends ScreenController{
     private Route selectedRoute;
     private final List <Race> availableRaces = getPlayer().getAvailableRaces();
 
+    /**
+     * initializes the screen so that it will be one of two possible sets of races that the player
+     * can choose to select and their corresponding routes.
+     */
     public void initialize() {
         route1Button.setDisable(true);
         route2Button.setDisable(true);
@@ -72,6 +79,10 @@ public class RouteController extends ScreenController{
         homeButton.setOnAction(event -> getPlayer().getNavigator().launchHomeScreen(getPlayer()));
     }
 
+    /**
+     * updates the display to show the current routes @param raceIndex, @param raceButton
+     * and returns a list of race buttons @return,
+     */
     public List<Button> updateRace(int raceIndex, Button raceButton) {
         raceButton.setVisible(true);
         Race race = getPlayer().getAllRaces().get(raceIndex);
@@ -80,6 +91,11 @@ public class RouteController extends ScreenController{
         hoursLabel.setText(race.getHours()+"");
         return List.of(race1Button, race2Button, raceButton);
     }
+
+    /**
+     * When a race is selected from the @param raceButtons, using the @param buttonIndex, the races
+     * corresponding routes appear for the player to choose.
+     */
     public void onRaceButtonClicked(List<Button> raceButtons, int buttonIndex) {
         selectedRace = availableRaces.get(buttonIndex);
         raceButtons.get(buttonIndex).setStyle("-fx-background-color: #5dd5e8;");
@@ -94,12 +110,18 @@ public class RouteController extends ScreenController{
             }
         }
     }
+    /**
+     * once a route is selected the race is able to begin.
+     */
     public void onRouteButtonClicked(int buttonIndex) {
         selectedRoute = selectedRace.getRoutes().get(buttonIndex);
         startButton.setDisable(false);
         updateRouteStats(selectedRoute);
     }
 
+    /**
+     * displays the @param route's stats.
+     */
     public void updateRouteStats(Route route) {
         routeDiscriptionLabel.setText(route.getDescription());
         routeDistanceLabel.setText(route.getDistance()+" km");
@@ -107,6 +129,9 @@ public class RouteController extends ScreenController{
         routeDifficultyLabel.setText(route.getDifficulty());
     }
 
+    /**
+     * The race begins when the start button is clicked.
+     */
     public void onStartButtonClicked() {
         getPlayer().setCurrentRace(selectedRace);
         getPlayer().setCurrentRoute(selectedRoute);

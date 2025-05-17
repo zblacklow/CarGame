@@ -31,6 +31,10 @@ public class PlayerTest {
         testPlayer.addRaceCompleted();
         assertEquals(3.0, testPlayer.getAveragePlace());
     }
+    @Test
+    public void getPrizeTest(){
+
+    }
 
 }
 
