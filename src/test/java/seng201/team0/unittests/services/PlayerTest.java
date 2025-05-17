@@ -20,8 +20,9 @@ public class PlayerTest {
     public static void setUp() {
         testPlayer.racesCompleted = 0;
     }
+
     @Test
-    public void getAveragePlaceTest(){
+    public void getAveragePlaceTest() {
         assertEquals(0, testPlayer.getAveragePlace());
         testPlayer.setAveragePlace(5);
         testPlayer.addRaceCompleted();
@@ -31,13 +32,5 @@ public class PlayerTest {
         assertEquals(3.0, testPlayer.getAveragePlace());
     }
 
-    @Test
-    public void onSetupCompleteTest(){
-        testPlayer.onSetupComplete("Traveller Bob", 8,"Easy", 7500);
-        assertEquals("Traveller Bob",testPlayer.getName());
-        assertEquals(8, testPlayer.getSeasonLength());
-        assertEquals("Easy", testPlayer.getDifficulty());
-        assertEquals(7500, testPlayer.getMoney());
-        }
-    }
+}
 

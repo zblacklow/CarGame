@@ -25,7 +25,8 @@ public class HomeController extends ScreenController{
     private Label warningLabel4;
 
     /**
-     * Sets up the screen so that te
+     * Sets up the screen so that the home is displayed and the player can go to their; garage, shop and
+     * race selection.
      */
     public void initialize() {
         warningLabel4.setVisible(false);
