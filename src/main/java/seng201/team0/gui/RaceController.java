@@ -10,6 +10,7 @@ import javafx.scene.control.Alert;
 import javafx.util.Duration;
 import seng201.team0.Player;
 import seng201.team0.models.RandomEvent;
+import seng201.team0.services.GarageService;
 
 import java.util.List;
 import java.util.Optional;
@@ -33,6 +34,7 @@ public class RaceController extends ScreenController{
     private int penalties = 0;
     private int place;
     private int prizeMoney;
+    private GarageService garageService = new GarageService(getPlayer());
 
     public void initialize() {
         List<Label> raceImages = List.of(race1Label, race2Label, race3Label, race4Label);
@@ -61,8 +63,9 @@ public class RaceController extends ScreenController{
             getPlayer().getSelectedCar().setFuel((int) fuel);
             fuelProgressBar.setProgress(fuel / 100);
             if (progress >= 1) {
+                timeline.stop();
                 getPlayer().addRaceCompleted();
-                List<Integer> prize = getPrize();
+                List<Integer> prize = getPlayer().getPrize(penalties);
                 showAlert("The race is over, good job "+ getPlayer().getName() +"! you are no. "+prize.getFirst()+" and have won $" + prize.getLast() + "!" );
             }
         }
@@ -130,21 +133,6 @@ public class RaceController extends ScreenController{
         });
     }
 
-    public List<Integer> getPrize(){
-        timeline.stop();
-        int carValue = getPlayer().getSelectedCar().getSpeed() + getPlayer().getSelectedCar().getHandling() - (penalties*5);
-        for (int v = 0; v < getPlayer().getCurrentRace().getPlaces().size(); v++){
-            if (getPlayer().getCurrentRace().getPlaces().get(v) >= (carValue)){
-                place = v + 1;
-                getPlayer().setAveragePlace(place);
-            }
-        }
-        if (place <= 3){prizeMoney = getPlayer().getCurrentRace().getPrizeMoney() - (300*(place-1));
-            getPlayer().setMoney(getPlayer().getMoney() + prizeMoney);
-            getPlayer().setPrizeMoneyWon(getPlayer().getPrizeMoneyWon() + prizeMoney);}
-        else{prizeMoney = 0;}
-        return List.of(place, prizeMoney);
-    }
 
 
 
@@ -172,10 +160,9 @@ public class RaceController extends ScreenController{
 
             result.ifPresent(response -> {
                     if (response == yesButton) {
-                        fuel = min(100, getPlayer().getSelectedCar().getFuel()+50);
-                        getPlayer().getSelectedCar().setFuel(fuel);
+                        garageService.refuel(getPlayer().getSelectedCar());
+                        fuel = getPlayer().getSelectedCar().getFuel();
                         fuelProgressBar.setProgress(fuel / 100);
-                        getPlayer().setMoney(getPlayer().getMoney() - 50);
                         moneyLabel.setText(getPlayer().getMoney()+"");
                         penalties++;
                         timePenaltyLabel.setText(penalties+"");

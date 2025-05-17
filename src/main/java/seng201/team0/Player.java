@@ -28,7 +28,7 @@ public class Player {
     private Race currentRace;
     private Route currentRoute;
     public int prizeMoneyWon;
-    public double racesCompleted;
+    public int racesCompleted;
     public Race race1;
     public Race race2;
     public Race race3;
@@ -129,8 +129,8 @@ public class Player {
      */
     public List<Race> getAvailableRaces() {
         Random random = new Random();
-        int randomnumber = random.nextInt(2);
-        if (randomnumber == 0) {
+        int randomNumber = random.nextInt(2);
+        if (randomNumber == 0) {
             availableRaces = List.of(race1, race2, race3);
         }else{
             availableRaces = List.of(race1, race2, race4);
@@ -161,6 +161,22 @@ public class Player {
     }
     public int getPrizeMoneyWon(){return prizeMoneyWon;}
     public void setPrizeMoneyWon(int money){prizeMoneyWon = money;}
+    public List<Integer> getPrize(int penalties){
+        int place = 0;
+        int prizeMoney = 0;
+        int carValue = this.getSelectedCar().getSpeed() + this.getSelectedCar().getHandling() - (penalties*5);
+        for (int v = 0; v < this.getCurrentRace().getPlaces().size(); v++){
+            if (this.getCurrentRace().getPlaces().get(v) >= (carValue)){
+                place = v + 1;
+                this.setAveragePlace(place);
+            }
+        }
+        if (place <= 3){prizeMoney = this.getCurrentRace().getPrizeMoney() - (300*(place-1));
+            this.setMoney(this.getMoney() + prizeMoney);
+            this.setPrizeMoneyWon(this.getPrizeMoneyWon() + prizeMoney);}
+        else{prizeMoney = 0;}
+        return List.of(place, prizeMoney);
+    }
 
     /**
      * when the setup page is completed the @param name, @param seasonLength, @param difficulty
