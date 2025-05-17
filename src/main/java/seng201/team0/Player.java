@@ -140,7 +140,7 @@ public class Player {
     public List<Race> getAllRaces() {
         return allRaces;
     }
-    public double getRacesCompleted(){
+    public int getRacesCompleted(){
         return racesCompleted;
     }
     public void addRaceCompleted(){
@@ -168,13 +168,13 @@ public class Player {
         for (int v = 0; v < this.getCurrentRace().getPlaces().size(); v++){
             if (this.getCurrentRace().getPlaces().get(v) >= (carValue)){
                 place = v + 1;
-                this.setAveragePlace(place);
             }
         }
         if (place <= 3){prizeMoney = this.getCurrentRace().getPrizeMoney() - (300*(place-1));
             this.setMoney(this.getMoney() + prizeMoney);
             this.setPrizeMoneyWon(this.getPrizeMoneyWon() + prizeMoney);}
         else{prizeMoney = 0;}
+        this.setAveragePlace(place);
         return List.of(place, prizeMoney);
     }
 
