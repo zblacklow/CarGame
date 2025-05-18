@@ -15,10 +15,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  */
 public class PlayerTest {
     public static Player testPlayer = new Player();
+    public static GoodishCar testCar = new GoodishCar();
 
     @BeforeAll
     public static void setUp() {
         testPlayer.racesCompleted = 0;
+
     }
 
     @Test
@@ -33,7 +35,22 @@ public class PlayerTest {
     }
     @Test
     public void getPrizeTest(){
-
+        testPlayer.setSelectedCar(testCar);
+        Race race1 = new Race(5, 4, 1500);
+        race1.setRoutes(List.of(new Route("Winding Road Route", 450, 2, "Hard"), new Route("Scenic Route", 400, 3, "Medium")));
+        race1.setPlaces(List.of(175,150, 125, 90, 70, 55));
+        testPlayer.setCurrentRace(race1);
+        assertEquals(List.of(3,900), testPlayer.getPrize(0));
+        assertEquals(900, testPlayer.getMoney());
+        assertEquals(900, testPlayer.getPrizeMoneyWon());
+        testCar.speed = 80;
+        assertEquals(List.of(2,1200), testPlayer.getPrize(2));
+        assertEquals(2100, testPlayer.getMoney());
+        assertEquals(2100, testPlayer.getPrizeMoneyWon());
+        testCar.speed = 0;
+        assertEquals(List.of(6,0), testPlayer.getPrize(8));
+        assertEquals(2100, testPlayer.getMoney());
+        assertEquals(2100, testPlayer.getPrizeMoneyWon());
     }
 
 }

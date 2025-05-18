@@ -178,7 +178,6 @@ public class Player {
         if (place <= 3){prizeMoney = this.getCurrentRace().getPrizeMoney() - (300*(place-1));
             this.setMoney(this.getMoney() + prizeMoney);
             this.setPrizeMoneyWon(this.getPrizeMoneyWon() + prizeMoney);}
-        else{prizeMoney = 0;}
         this.setAveragePlace(place);
         return List.of(place, prizeMoney);
     }
