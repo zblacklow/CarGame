@@ -10,7 +10,7 @@ import seng201.team0.models.Route;
 import java.util.List;
 
 /**
- * Screen for the player to selected their route and race.
+ * Screen for the player to selected their route and race using the race.FXML.
  */
 public class RouteController extends ScreenController{
     @FXML
@@ -80,8 +80,8 @@ public class RouteController extends ScreenController{
     }
 
     /**
-     * updates the display to show the current routes @param raceIndex, @param raceButton
-     * and returns a list of race buttons @return,
+     * updates the display to show the current routes {@param raceIndex}, {@param raceButton}
+     * and returns a list of race buttons {@return}.
      */
     public List<Button> updateRace(int raceIndex, Button raceButton) {
         raceButton.setVisible(true);
@@ -93,7 +93,7 @@ public class RouteController extends ScreenController{
     }
 
     /**
-     * When a race is selected from the @param raceButtons, using the @param buttonIndex, the races
+     * When a race is selected from the {@param raceButtons}, using the {@param buttonIndex}, the races
      * corresponding routes appear for the player to choose.
      */
     public void onRaceButtonClicked(List<Button> raceButtons, int buttonIndex) {
@@ -120,7 +120,7 @@ public class RouteController extends ScreenController{
     }
 
     /**
-     * displays the @param route's stats.
+     * displays the {@param route}'s stats.
      */
     public void updateRouteStats(Route route) {
         routeDiscriptionLabel.setText(route.getDescription());

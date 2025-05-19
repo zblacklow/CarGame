@@ -1,7 +1,7 @@
 package seng201.team0.models;
 
 /**
- * A subclass of {@code Parts} that increases the Fuel Efficency of the selected car when
+ * A subclass of {@code Parts} that increases the Fuel Efficiency of the selected car when
  * this part is added.
  */
 

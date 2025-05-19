@@ -21,7 +21,7 @@ public abstract class ScreenController {
     protected abstract String getTitle();
 
     /**
-     * Gets the rocket manager associated with this screen controller.
+     * Gets the Player associated with this screen controller.
      * @return The player for this controller
      */
     protected Player getPlayer() {

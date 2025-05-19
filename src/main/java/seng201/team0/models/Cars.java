@@ -1,13 +1,12 @@
 package seng201.team0.models;
 
-/**
- * A class that impliments the {@code Buyables} that serves as a base class for buyable cars
- * that allows the setup for subclasses and holds the information about a car.
- */
-
 import seng201.team0.Player;
 
 import java.util.ArrayList;
+/**
+ * A class that implements the {@code Buyables} that serves as a base class for buy-able cars
+ * that allows the setup for subclasses and holds the information about a car.
+ */
 public class Cars implements Buyables{
     //Parent class of the cars
     public String name;
@@ -22,12 +21,12 @@ public class Cars implements Buyables{
 
     /**
      * constructs a new {@code Cars} object with the specified attributes.
-     * @param name
-     * @param speed
-     * @param handling
-     * @param reliability
-     * @param fuelEconomy
-     * @param cost
+     * @param name, the name of the car
+     * @param speed, the speed of the car, takes a value between 0 and 100.
+     * @param handling, the handling of the car, takes a value between 0 and 100
+     * @param reliability, the reliability of the car, takes a value between 0 and 100.
+     * @param fuelEconomy, the fuelEconomy of the car, takes a value between 0 and 100.
+     * @param cost, the cost of the car.
      */
     public Cars(String name, int speed, int handling, int reliability, int fuelEconomy, int cost) {
         this.name = name;
@@ -40,9 +39,8 @@ public class Cars implements Buyables{
     }
 
     /**
-     * takes the selected part and the current car and adds the upgrade to the car
-     * @param parts
-     * @param player
+     * takes the selected part {@param parts} and the current car {@param player} and adds the upgrade
+     * to the car.
      */
     public void addUpgrade(Parts parts, Player player) {
         // takes the part, finds what it upgrades, adds upgrade amount to variable unless it'll go over 100%.
@@ -54,8 +52,7 @@ public class Cars implements Buyables{
     }
 
     /**
-     * When a car is bought from the shop the players money and inventory are updated.
-     * @param player
+     * When a car is bought from the shop the players {@param player} money and inventory are updated.
      */
     @Override
     public void buy(Player player) {
@@ -66,8 +63,7 @@ public class Cars implements Buyables{
     }
 
     /**
-     * when the player sells a car the players money and inventory are updated
-     * @param player
+     * when the player {@param player} sells a car the players money and inventory are updated
      */
     @Override
     public void sell(Player player) {
@@ -87,7 +83,7 @@ public class Cars implements Buyables{
     public int getReliability() {
         return reliability;
     }
-    public int getFuelEfficency() {
+    public int getFuelEfficiency() {
         return fuelEconomy;
     }
     public int getCost() {

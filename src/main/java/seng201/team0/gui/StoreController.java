@@ -155,7 +155,7 @@ public class StoreController extends ScreenController {
     private void updateCarStats(Cars car) {
         CarNameLabel.setText(car.getName());
         ReliabilityLabel.setText(car.getReliability()+"");
-        FuelEfficencyLabel.setText(car.getFuelEfficency()+"");
+        FuelEfficencyLabel.setText(car.getFuelEfficiency()+"");
         SpeedLabel.setText(car.getSpeed()+"");
         HandelingLabel.setText(car.getHandling()+"");
         CostLabel.setText(car.getCost()+"");

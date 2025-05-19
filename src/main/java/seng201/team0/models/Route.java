@@ -1,8 +1,5 @@
 package seng201.team0.models;
 
-
-import java.util.List;
-
 /**
  * a subclass of {@code Race} that holds the attributes of the possible routes that the player
  * can choose from.
@@ -21,36 +18,28 @@ public class Route {
     }
 
     /**
-     * returns the description of the route.
-     *
-     * @return
+     * @return the description of the route.
      */
     public String getDescription() {
         return description;
     }
 
     /**
-     * returns the distance of the route.
-     *
-     * @return
+     * @return the distance of the route.
      */
     public int getDistance() {
         return distance;
     }
 
     /**
-     * returns the amount of fuel stops along the route.
-     *
-     * @return
+     * @return the amount of fuel stops along the route.
      */
     public int getFuelStops() {
         return fuelStops;
     }
 
     /**
-     * returns the difficulty of the route.
-     *
-     * @return
+     * @return the difficulty of the route.
      */
     public String getDifficulty() {
         return difficulty;

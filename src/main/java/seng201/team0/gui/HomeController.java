@@ -4,6 +4,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import seng201.team0.Player;
 
+/**
+ * Controller for the Home screen using the home.FXML
+ */
 public class HomeController extends ScreenController{
     @FXML
     private Button startButton;

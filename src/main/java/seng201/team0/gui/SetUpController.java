@@ -40,7 +40,7 @@ public class SetUpController extends ScreenController{
     }
 
     /**
-     * the input @param value for the player name must only be alphabetical and between 3 and 15
+     * the input [@param value} for the player name must only be alphabetical and between 3 and 15
      * characters
      */
     public void onTextChanged(String value) {
@@ -55,7 +55,7 @@ public class SetUpController extends ScreenController{
     }
 
     /**
-     * checks that the input @param text doesn't contain any special characters and then @returns
+     * checks that the input {@param text} doesn't contain any special characters and then {@returns}
      * true or false.
      */
     public boolean containsSpecialCharacters(String text){

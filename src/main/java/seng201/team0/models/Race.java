@@ -1,17 +1,16 @@
 package seng201.team0.models;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 /**
- * Class for the races avalible for the player and holds information about them. Each race has two
- * routes for the players to choose from and each race has the specfified features.
+ * Class for the races available for the player and holds information about them. Each race has two
+ * routes for the players to choose from and each race has the specified features.
  */
 public class Race {
-    private int hours;
-    private int entries;
-    private int prizeMoney;
+    private final int hours;
+    private final int entries;
+    private final int prizeMoney;
     public List<Route> routes;
     public List<Integer> places = new ArrayList<>();
     public Race(int hours, int entries, int prizeMoney) {
@@ -21,24 +20,22 @@ public class Race {
     }
 
     /**
-     * sets the list of routes for a given race in the form of a list.
-     * @param routes
+     * sets the list of {@param routes} for a given race in the form of a list.
+     *
      */
     public void setRoutes(List<Route> routes) {
         this.routes = routes;
     }
 
     /**
-     * returns the amount of prize money that first place would win from the given race.
-     * @return
+     * @return the amount of prize money that first place would win from the given race.
      */
     public int getPrizeMoney() {
         return prizeMoney;
     }
 
     /**
-     * returns the list of routes for a given race.
-     * @return
+     * @return the list of routes for a given race.
      */
     public List<Route> getRoutes() {
         return routes;

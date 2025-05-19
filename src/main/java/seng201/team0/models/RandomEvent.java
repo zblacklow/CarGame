@@ -7,30 +7,27 @@ import java.util.Random;
  */
 public class RandomEvent {
     private int eventID;
-    private String eventName;
-    private String message;
-    private Cars currentCar;
-    private Boolean contineRace = true;
+    private final String eventName;
+    private final String message;
+    private Boolean continueRace = true;
     private int money;
 
     /**
-     * the initiator class for random events that takes the current car as its parameter, there is a
-     * chance that the plat=yer current car breaks down depending on the reliability. Otherwise a storm
-     * could end the race, a traveller is stranded on the road or it would be a safe event.
-     * @param currentCar
+     * the initiator class for random events that takes the current car {@param currentCar}, there is a
+     * chance that the plat=yer current car breaks down depending on the reliability. Otherwise, a storm
+     * could end the race, a traveller is stranded on the road, or it would be a safe event.
      */
     public RandomEvent(Cars currentCar) {
-        this.currentCar = currentCar;
         Random rand = new Random();
         eventID = rand.nextInt(7)+1;
         if (eventID == 1) {
             Random random = new Random();
-            if (this.currentCar.getReliability() < random.nextInt(80)+20) {
+            if (currentCar.getReliability() < random.nextInt(80)+20) {
                 eventName = "Breakdown";
                 message = "You have broken down, do you want pay $1000 to fix it? You will also gain a time penalty";
                 currentCar.setIsBroken(true);
                 money = -1000;
-                contineRace = false;
+                continueRace = false;
             }else{
                 eventID = 8;
                 eventName = "You're safe";
@@ -65,8 +62,7 @@ public class RandomEvent {
     }
 
     /**
-     * returns the name of the random event
-     * @return
+     * @return the name of the random event
      */
     public String getEventName() {
         return eventName;
@@ -80,29 +76,25 @@ public class RandomEvent {
     }
 
     /**
-     * returns the ID of the event, this allows for randomisation of events being dispayed and communication
+     * @return the ID of the event, this allows for randomisation of events being displayed and communication
      * with the race controller.
-     * @return
      */
     public int getEventID() {
         return eventID;
     }
 
     /**
-     * returns the money that is either gained or spent on the event.
-     * @return
+     * @return the money that is either gained or spent on the event.
      */
     public int getMoney() {
         return money;
     }
 
     /**
-     * tell the race controller to end the race if the car breaks down and the player chooses not
-     * to fix it.
-     * @return
+     * @return if the player gets to continue their race or not based on their actions.
      */
-    public Boolean getContineRace() {
-        return contineRace;
+    public Boolean getContinueRace() {
+        return continueRace;
     }
 
 }

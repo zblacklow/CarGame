@@ -7,7 +7,7 @@ import javafx.scene.control.Label;
 
 /**
  * subclass of {@code screenController} that hold the controls for the end screen once all races
- * withinn the season has been completed or when the player chooses to end the game from the home screen.
+ * within the season has been completed or when the player chooses to end the game from the home screen.
  */
 public class EndController extends ScreenController {
     @FXML private Label seasonLengthLabel;
@@ -18,7 +18,7 @@ public class EndController extends ScreenController {
     @FXML private Button quitButton;
 
     /**
-     * initalizes the screen when first opened to show the players statistics throughout the game.
+     * initializes the screen when first opened to show the players statistics throughout the game.
      */
     public void initialize() {
         quitButton.setOnAction(e -> System.exit(0));

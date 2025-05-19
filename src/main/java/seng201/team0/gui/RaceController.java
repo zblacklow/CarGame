@@ -75,7 +75,7 @@ public class RaceController extends ScreenController{
         }else{
             progress += 0.01F;
             raceProgressBar.setProgress(progress);
-            fuel -= (2.5 - ((pow(getPlayer().getSelectedCar().getFuelEfficency(), 2)/5000)));
+            fuel -= (2.5 - ((pow(getPlayer().getSelectedCar().getFuelEfficiency(), 2)/5000)));
             getPlayer().getSelectedCar().setFuel((int) fuel);
             fuelProgressBar.setProgress(fuel / 100);
             if (progress >= 1) {
@@ -129,7 +129,7 @@ public class RaceController extends ScreenController{
                     timePenaltyLabel.setText(penalties+"");
                     timeline.play();
                     getPlayer().getSelectedCar().setIsBroken(false);
-                } else if (!event.getContineRace()) {
+                } else if (!event.getContinueRace()) {
                     showAlert("Your car has broken you cannot continue racing...");
                 } else {
                     timeline.play();
@@ -139,7 +139,7 @@ public class RaceController extends ScreenController{
     }
 
     /**
-     *a method for a random @param event that only takes yes as a response and will continue the race.
+     *a method for a random {@param event} that only takes yes as a response and will continue the race.
      */
     public void informationEvent(RandomEvent event) {
         Platform.runLater(() -> {
@@ -158,8 +158,10 @@ public class RaceController extends ScreenController{
     }
 
 
-
-
+    /**
+     * Time stops and the player is asked whether they want to refuel their car at a cost and time
+     * penalty.
+     */
     public void refuel() {
         timeline.stop();
         if (getPlayer().getMoney() < 50){
@@ -196,7 +198,7 @@ public class RaceController extends ScreenController{
 
     }
     /**
-     * shows an alert and displays @param message, takes player to home or end screen depending on
+     * shows an alert and displays {@param message}, takes player to home or end screen depending on
      */
     public void showAlert(String message) {
         timeline.stop();

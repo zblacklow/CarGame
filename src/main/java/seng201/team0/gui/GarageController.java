@@ -12,8 +12,8 @@ import seng201.team0.services.GarageService;
 import java.util.List;
 
 /**
- * subclass of {@code ScreenController} that acts as the garage for the player, showing their cars and
- * parts that they have, they also can add upgrade parts and refuel their selected cars.
+ * subclass of {@code ScreenController} that acts as the garage for the player using the garage.FXML,
+ * showing their cars and parts that they have, they also can add upgrade parts and refuel their selected cars.
  */
 public class GarageController extends ScreenController{
     @FXML
@@ -105,7 +105,7 @@ public class GarageController extends ScreenController{
     /**
      * when a car is selected from the inventory the stats are corrected to show for the selected car and
      * the option of the player changing their current car is given if needed.
-     * @param carIndex
+     * {@param carIndex}
      */
     private void onCarButtonClicked(int carIndex) {
         clickedCar = getPlayer().getAvailableCars().get(carIndex);
@@ -120,7 +120,7 @@ public class GarageController extends ScreenController{
     private void updateCarStats(Cars car) {
         CarNameLabel.setText(car.getName());
         ReliabilityLabel.setText(car.getReliability()+"");
-        FuelEfficencyLabel.setText(car.getFuelEfficency()+"");
+        FuelEfficencyLabel.setText(car.getFuelEfficiency()+"");
         SpeedLabel.setText(car.getSpeed()+"");
         HandelingLabel.setText(car.getHandling()+"");
         fuelProgressBar.setProgress(car.getFuel()/100);
