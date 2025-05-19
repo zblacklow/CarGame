@@ -53,16 +53,16 @@ public class Player {
         }
         race1 = new Race(5,4,1500);
         race1.setRoutes(List.of(new Route("Winding Road Route", 450, 2, "Hard"), new Route("Scenic Route", 400, 3, "Medium")));
-        race1.setPlaces(List.of(175,150, 125, 90, 70, 55));
+        race1.setPlaces(List.of(200,150, 125, 90, 70, 55));
         race2 = new Race(7,3,2100);
         race2.setRoutes(List.of(new Route("Lonely Road", 700, 4, "Easy"), new Route("Dusty Route", 650, 3, "Medium")));
-        race2.setPlaces(List.of(150, 100, 80, 50));
+        race2.setPlaces(List.of(200, 100, 80, 50));
         race3 = new Race(3,6,900);
         race3.setRoutes(List.of(new Route("Coastal Route", 250, 1, "Hard"), new Route("Smooth sailing Route", 300, 3, "Easy")));
-        race3.setPlaces(List.of(145, 130, 110, 95, 80,55, 45));
+        race3.setPlaces(List.of(200, 130, 110, 95, 80,55, 45));
         race4 = new Race(7,5,1800);
         race4.setRoutes(List.of(new Route("Mountain Escape Road", 750, 4, "Easy"), new Route("Foggy Route", 600, 2, "Hard")));
-        race4.setPlaces(List.of(130,115,90,60,30));
+        race4.setPlaces(List.of(200,115,90,60,30));
         allRaces = List.of(race1, race2, race3, race4);
         this.navigator = navigator;
         navigator.launchSetupScreen(this);
@@ -171,7 +171,7 @@ public class Player {
         int prizeMoney = 0;
         int carValue = this.getSelectedCar().getSpeed() + this.getSelectedCar().getHandling() - (penalties*5);
         for (int v = 0; v < this.getCurrentRace().getPlaces().size(); v++){
-            if (this.getCurrentRace().getPlaces().get(v) <= (carValue)){
+            if (this.getCurrentRace().getPlaces().get(v) >= (carValue)){
                 place = v + 1;
             }
         }
