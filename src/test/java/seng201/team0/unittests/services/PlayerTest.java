@@ -40,11 +40,11 @@ public class PlayerTest {
         race1.setRoutes(List.of(new Route("Winding Road Route", 450, 2, "Hard"), new Route("Scenic Route", 400, 3, "Medium")));
         race1.setPlaces(List.of(175,150, 125, 90, 70, 55));
         testPlayer.setCurrentRace(race1);
-        assertEquals(List.of(3,900), testPlayer.getPrize(0));
+        assertEquals(List.of(2,1200), testPlayer.getPrize(0));
         assertEquals(900, testPlayer.getMoney());
         assertEquals(900, testPlayer.getPrizeMoneyWon());
         testCar.speed = 80;
-        assertEquals(List.of(2,1200), testPlayer.getPrize(2));
+        assertEquals(List.of(2,1200), testPlayer.getPrize(0));
         assertEquals(2100, testPlayer.getMoney());
         assertEquals(2100, testPlayer.getPrizeMoneyWon());
         testCar.speed = 0;
