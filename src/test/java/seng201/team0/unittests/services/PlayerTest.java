@@ -20,7 +20,7 @@ public class PlayerTest {
 
     @BeforeEach
     public void setUp() {
-        testPlayer.racesCompleted = 0;
+        testPlayer.setRacesCompleted(0);
         testPlayer.places = new ArrayList();
 
     }
@@ -45,11 +45,11 @@ public class PlayerTest {
         assertEquals(List.of(3,900), testPlayer.getPrize(0));
         assertEquals(900, testPlayer.getMoney());
         assertEquals(900, testPlayer.getPrizeMoneyWon());
-        testCar.speed = 80;
+        testCar.setSpeed(80);
         assertEquals(List.of(2,1200), testPlayer.getPrize(0));
         assertEquals(2100, testPlayer.getMoney());
         assertEquals(2100, testPlayer.getPrizeMoneyWon());
-        testCar.speed = 0;
+        testCar.setSpeed(0);
         assertEquals(List.of(6,0), testPlayer.getPrize(8));
         assertEquals(2100, testPlayer.getMoney());
         assertEquals(2100, testPlayer.getPrizeMoneyWon());

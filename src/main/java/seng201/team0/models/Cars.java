@@ -9,13 +9,13 @@ import java.util.ArrayList;
  */
 public class Cars implements Buyables{
     //Parent class of the cars
-    public String name;
-    public int speed;
-    public int handling;
-    public int reliability;
-    public int fuelEconomy;
-    public int cost;
-    public double fuel;
+    private final String name;
+    private int speed;
+    private int handling;
+    private int reliability;
+    private int fuelEconomy;
+    private int cost;
+    private double fuel;
     public ArrayList<Parts> upgrades = new ArrayList<>();
     private Boolean isBroken = false;
 
@@ -56,8 +56,8 @@ public class Cars implements Buyables{
      */
     @Override
     public void buy(Player player) {
-        if (player.money >= cost) {
-            player.money -= cost;
+        if (player.getMoney() >= cost) {
+            player.setMoney(player.getMoney()-cost);
             player.myCars.add(this);
         }
     }
@@ -67,7 +67,7 @@ public class Cars implements Buyables{
      */
     @Override
     public void sell(Player player) {
-        player.money += cost;
+        player.setMoney(player.getMoney()+ cost);
         player.myCars.remove(this);
     }
 
@@ -77,13 +77,22 @@ public class Cars implements Buyables{
     public int getSpeed() {
         return speed;
     }
+    public void setSpeed(int speed) {
+        this.speed = speed;
+    }
     public int getHandling() {
         return handling;
+    }
+    public void setHandling(int handling) {
+        this.handling = handling;
     }
     public int getReliability() {
         return reliability;
     }
-    public int getFuelEfficiency() {
+    public void setReliability(int reliability) {
+        this.reliability = reliability;
+    }
+    public int getFuelEconomy() {
         return fuelEconomy;
     }
     public int getCost() {

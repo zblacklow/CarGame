@@ -15,8 +15,8 @@ public class ReliabilityPart extends Parts {
      */
     @Override
     public void addValue(Cars car) {
-        if (car.reliability + value <= 100){
-            car.reliability += value;
+        if (car.getReliability() + value <= 100){
+            car.setReliability(car.getReliability() + value);
         }else{
             throw new IllegalArgumentException("Value cannot be greater than 100");
         }

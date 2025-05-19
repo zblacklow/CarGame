@@ -120,7 +120,7 @@ public class GarageController extends ScreenController{
     private void updateCarStats(Cars car) {
         CarNameLabel.setText(car.getName());
         ReliabilityLabel.setText(car.getReliability()+"");
-        FuelEfficencyLabel.setText(car.getFuelEfficiency()+"");
+        FuelEfficencyLabel.setText(car.getFuelEconomy()+"");
         SpeedLabel.setText(car.getSpeed()+"");
         HandelingLabel.setText(car.getHandling()+"");
         fuelProgressBar.setProgress(car.getFuel()/100);
