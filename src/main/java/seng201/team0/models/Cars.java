@@ -95,6 +95,9 @@ public class Cars implements Buyables{
     public int getFuelEconomy() {
         return fuelEconomy;
     }
+    public void setFuelEconomy(int fuelEconomy) {
+        this.fuelEconomy = fuelEconomy;
+    }
     public int getCost() {
         return cost;
     }
