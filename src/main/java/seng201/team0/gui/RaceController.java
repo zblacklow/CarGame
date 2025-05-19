@@ -165,12 +165,14 @@ public class RaceController extends ScreenController{
     public void refuel() {
         timeline.stop();
         if (getPlayer().getMoney() < 50){
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Refuel");
-            alert.setHeaderText(null);
-            alert.setContentText("You don't have enough money to refuel, keep racing");
-            alert.show();
-            timeline.play();
+            Platform.runLater(() -> {
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Refuel");
+                alert.setHeaderText(null);
+                alert.setContentText("You don't have enough money to refuel, keep racing");
+                alert.showAndWait();
+                timeline.play();
+            });
         } else {
             Platform.runLater(() -> {
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
