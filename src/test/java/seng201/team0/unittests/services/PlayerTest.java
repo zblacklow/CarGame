@@ -20,7 +20,7 @@ public class PlayerTest {
 
     @BeforeEach
     public void setUp() {
-        testPlayer.racesCompleted = 0;
+        testPlayer.setRacesCompleted(0);
         testPlayer.places = new ArrayList();
 
     }

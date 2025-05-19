@@ -59,8 +59,8 @@ public class Cars implements Buyables{
      */
     @Override
     public void buy(Player player) {
-        if (player.money >= cost) {
-            player.money -= cost;
+        if (player.getMoney() >= cost) {
+            player.setMoney(player.getMoney()-cost);
             player.myCars.add(this);
         }
     }
@@ -71,7 +71,7 @@ public class Cars implements Buyables{
      */
     @Override
     public void sell(Player player) {
-        player.money += cost;
+        player.setMoney(player.getMoney()+ cost);
         player.myCars.remove(this);
     }
 

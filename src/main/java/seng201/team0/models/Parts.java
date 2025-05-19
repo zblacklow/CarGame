@@ -38,8 +38,8 @@ public class Parts implements Buyables{
      */
     @Override
     public void buy(Player player) {
-        if (player.money >= cost) {
-            player.money -= cost;
+        if (player.getMoney() >= cost) {
+            player.setMoney(player.getMoney()-cost);
             player.myParts.put(this, player.myParts.get(this) + 1);
         }
     }
@@ -51,7 +51,7 @@ public class Parts implements Buyables{
      */
     @Override
     public void sell(Player player) {
-        player.money += cost;
+        player.setMoney(player.getMoney() + cost);
         player.myParts.put(this, player.myParts.get(this) - 1);
     }
 

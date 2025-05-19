@@ -146,6 +146,9 @@ public class Player {
     public void addRaceCompleted(){
         this.racesCompleted ++;
     }
+    public void setRacesCompleted(int racesCompleted){
+        this.racesCompleted = racesCompleted;
+    }
 
     public void setCurrentRace(Race currentRace) {
         this.currentRace = currentRace;
