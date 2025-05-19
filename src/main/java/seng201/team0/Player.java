@@ -22,9 +22,8 @@ public class Player {
     public Dictionary<Parts, Integer> myParts = new Hashtable<>();
     private String difficulty;
     private ScreenNavigator navigator;
-    private List<Cars> availableCars = List.of(new GreatCar(), new GoodishCar(), new BadishCar(), new PoorCar());
-    private List<Parts> availableParts = List.of(new HandlingPart(), new ReliabilityPart(), new SpeedPart(), new FuelEfficiencyPart());
-    private List<Race> availableRaces;
+    private final List<Cars> availableCars = List.of(new GreatCar(), new GoodishCar(), new BadishCar(), new PoorCar());
+    private final List<Parts> availableParts = List.of(new HandlingPart(), new ReliabilityPart(), new SpeedPart(), new FuelEfficiencyPart());
     private Race currentRace;
     private Route currentRoute;
     private int prizeMoneyWon;
@@ -130,6 +129,7 @@ public class Player {
     public List<Race> getAvailableRaces() {
         Random random = new Random();
         int randomNumber = random.nextInt(2);
+        List<Race> availableRaces;
         if (randomNumber == 0) {
             availableRaces = List.of(race1, race2, race3);
         }else{
