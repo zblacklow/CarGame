@@ -20,35 +20,57 @@ public class Race {
     }
 
     /**
-     * sets the list of {@param routes} for a given race in the form of a list.
-     *
+     * sets the list of routes for a given race in the form of a list.
+     *@param routes, available routes
      */
     public void setRoutes(List<Route> routes) {
         this.routes = routes;
     }
 
     /**
-     * @return the amount of prize money that first place would win from the given race.
+     * returns the amount of prize money that first place would win from the given race.
+     * @return PrizeMoney
      */
     public int getPrizeMoney() {
         return prizeMoney;
     }
 
     /**
-     * @return the list of routes for a given race.
+     * returns the list of routes for a given race.
+     * @return routes
      */
     public List<Route> getRoutes() {
         return routes;
     }
+
+    /**
+     * sets a list of scores needed to place
+     * @param places, a list of scores
+     */
     public void setPlaces(List<Integer> places) {
         this.places = places;
     }
+
+    /**
+     * returns a list of places
+     * @return places
+     */
     public List<Integer> getPlaces() {
         return places;
     }
+
+    /**
+     * returns the amount of hours a race takes
+     * @return hours
+     */
     public int getHours() {
         return hours;
     }
+
+    /**
+     * returns the amount of entries in the specific race
+     * @return entries
+     */
     public int getEntries() {
         return entries;
     }

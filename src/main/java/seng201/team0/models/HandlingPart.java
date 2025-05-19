@@ -10,8 +10,9 @@ public class HandlingPart extends Parts {
         super("Tire Upgrade", "Handling", 7, 850);
     }
     /**
-     * add the handling upgrade to the current car {@param car} and throws an error if the value of
+     * add the handling upgrade to the current car and throws an error if the value of
      * handling goes above 100.
+     * @param car, the selected car.
      */
     @Override
     public void addValue(Cars car) {
