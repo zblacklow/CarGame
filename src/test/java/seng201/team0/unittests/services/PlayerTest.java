@@ -21,7 +21,7 @@ public class PlayerTest {
     @BeforeEach
     public void setUp() {
         testPlayer.racesCompleted = 0;
-        List<Integer> places = List.of();
+        testPlayer.places = new ArrayList();
 
     }
 
