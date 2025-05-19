@@ -19,7 +19,7 @@
             <Image url="@../images/podium.png" />
          </image>
       </ImageView>
-      <Label layoutX="171.0" layoutY="86.0" prefHeight="103.0" prefWidth="122.0" text="Season Length:  Completed Races:  Average Place:           Prize Money Won $:" wrapText="true" />
+      <Label layoutX="171.0" layoutY="86.0" prefHeight="103.0" prefWidth="122.0" text="Season Length:  Completed Races:  Average Place:                      Prize Money Won $:" wrapText="true" />
       <Label fx:id="nameLabel" layoutX="316.0" layoutY="64.0" prefHeight="21.0" prefWidth="150.0" text="name">
          <font>
             <Font size="15.0" />
