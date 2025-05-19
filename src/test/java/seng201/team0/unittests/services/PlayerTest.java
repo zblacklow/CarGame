@@ -1,6 +1,7 @@
 package seng201.team0.unittests.services;
 
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import seng201.team0.Player;
 import seng201.team0.models.*;
@@ -17,9 +18,10 @@ public class PlayerTest {
     public static Player testPlayer = new Player();
     public static GoodishCar testCar = new GoodishCar();
 
-    @BeforeAll
-    public static void setUp() {
+    @BeforeEach
+    public void setUp() {
         testPlayer.racesCompleted = 0;
+        List<Integer> places = List.of();
 
     }
 
