@@ -118,5 +118,12 @@ public class GarageServiceTest {
         poorCar.setIsBroken(true);
         assertTrue(testGarageService.carIsBroken(poorCar));
     }
+    @Test
+    public void fixCarTest(){
+        testPlayer.setMoney(990);
+        assertFalse(testGarageService.fixCar(poorCar));
+        testPlayer.setMoney(1100);
+        assertTrue(testGarageService.fixCar(poorCar));
+    }
 
 }

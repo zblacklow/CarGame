@@ -179,10 +179,12 @@ public class GarageController extends ScreenController{
      * When the fix car button is clicked the car is no longer broken and the player can keep racing.
      */
     public void onFixButtonClicked() {
-        clickedCar.setIsBroken(false);
-        fixButton.setVisible(false);
-        warningLabel5.setVisible(false);
-        getPlayer().setMoney(getPlayer().getMoney()-1000);
+        if (garageService.fixCar(clickedCar)){
+            fixButton.setVisible(false);
+            warningLabel5.setVisible(false);
+        }else {
+            fixButton.setDisable(true);
+        }
     }
     /**
      * the current cars fuel increases by 50 or to full, and will not allow the player to refuel if the

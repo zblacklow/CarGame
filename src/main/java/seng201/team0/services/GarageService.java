@@ -21,6 +21,15 @@ public class GarageService {
     public Boolean carIsBroken(Cars car) {
         return car.getIsBroken();
     }
+    public Boolean fixCar(Cars car) {
+        if (player.getMoney() >= 1000){
+            car.setIsBroken(false);
+            player.setMoney(player.getMoney() - 1000);
+            return true;
+        }else{
+            return false;
+        }
+    }
     public Boolean hasNoParts(Parts parts) {
         return player.getMyParts().get(parts) == 0;
     }
