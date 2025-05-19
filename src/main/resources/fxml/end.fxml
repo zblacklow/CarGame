@@ -19,16 +19,16 @@
             <Image url="@../images/podium.png" />
          </image>
       </ImageView>
-      <Label layoutX="171.0" layoutY="86.0" prefHeight="103.0" prefWidth="121.0" text="Season Length:  Completed Races:  Average Place: Prize Money Won:" wrapText="true" />
+      <Label layoutX="171.0" layoutY="86.0" prefHeight="103.0" prefWidth="122.0" text="Season Length:  Completed Races:  Average Place:           Prize Money Won $:" wrapText="true" />
       <Label fx:id="nameLabel" layoutX="316.0" layoutY="64.0" prefHeight="21.0" prefWidth="150.0" text="name">
          <font>
             <Font size="15.0" />
          </font></Label>
-      <Label fx:id="seasonLengthLabel" layoutX="316.0" layoutY="101.0" text="seasonLength" />
+      <Label fx:id="seasonLengthLabel" layoutX="310.0" layoutY="101.0" prefHeight="18.0" prefWidth="92.0" text="seasonLength" />
       <Label fx:id="completedRacesLabel" layoutX="309.0" layoutY="119.0" text="completed races" />
       <Button fx:id="quitButton" layoutX="512.0" layoutY="355.0" mnemonicParsing="false" text="Quit" />
-      <Label fx:id="averagePlaceLabel" layoutX="313.0" layoutY="137.0" text="average places" />
-      <Label fx:id="prizeMoneyLabel" layoutX="329.0" layoutY="155.0" text="prize money" />
+      <Label fx:id="averagePlaceLabel" layoutX="309.0" layoutY="138.0" prefHeight="18.0" prefWidth="101.0" text="average places" />
+      <Label fx:id="prizeMoneyLabel" layoutX="310.0" layoutY="156.0" text="prize money" />
       <Label layoutX="243.0" layoutY="64.0" text="Great Job">
          <font>
             <Font size="15.0" />
