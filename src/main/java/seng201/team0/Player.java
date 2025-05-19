@@ -12,28 +12,28 @@ import seng201.team0.models.*;
  * money, chosen difficulty, and their inventory.
  */
 public class Player {
-    public String name;
-    public int money;
-    public int seasonLength;
-    public int racesLeft;
+    private String name;
+    private int money;
+    private int seasonLength;
+    private int racesLeft;
     public List<Integer> places = new ArrayList<>();
-    public Cars selectedCar;
+    private Cars selectedCar;
     public ArrayList<Cars> myCars = new ArrayList<>();
     public Dictionary<Parts, Integer> myParts = new Hashtable<>();
-    public String difficulty;
+    private String difficulty;
     private ScreenNavigator navigator;
     private List<Cars> availableCars = List.of(new GreatCar(), new GoodishCar(), new BadishCar(), new PoorCar());
     private List<Parts> availableParts = List.of(new HandlingPart(), new ReliabilityPart(), new SpeedPart(), new FuelEfficiencyPart());
     private List<Race> availableRaces;
     private Race currentRace;
     private Route currentRoute;
-    public int prizeMoneyWon;
-    public int racesCompleted;
-    public Race race1;
-    public Race race2;
-    public Race race3;
-    public Race race4;
-    public List<Race> allRaces = new ArrayList<>();
+    private int prizeMoneyWon;
+    private int racesCompleted;
+    private Race race1;
+    private Race race2;
+    private Race race3;
+    private Race race4;
+    private List<Race> allRaces = new ArrayList<>();
 
     /**
      * calls to the player class without a navigator input for testing implication.

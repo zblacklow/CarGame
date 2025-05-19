@@ -75,7 +75,7 @@ public class RaceController extends ScreenController{
         }else{
             progress += 0.01F;
             raceProgressBar.setProgress(progress);
-            fuel -= (2.5 - ((pow(getPlayer().getSelectedCar().getFuelEfficency(), 2)/5000)));
+            fuel -= (2.5 - ((pow(getPlayer().getSelectedCar().getFuelEconomy(), 2)/5000)));
             getPlayer().getSelectedCar().setFuel((int) fuel);
             fuelProgressBar.setProgress(fuel / 100);
             if (progress >= 1) {
