@@ -171,7 +171,7 @@ public class Player {
         int prizeMoney = 0;
         int carValue = this.getSelectedCar().getSpeed() + this.getSelectedCar().getHandling() - (penalties*5);
         for (int v = 0; v < this.getCurrentRace().getPlaces().size(); v++){
-            if (this.getCurrentRace().getPlaces().get(v) >= (carValue)){
+            if (this.getCurrentRace().getPlaces().get(v) <= (carValue)){
                 place = v + 1;
             }
         }
