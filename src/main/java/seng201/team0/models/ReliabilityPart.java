@@ -6,6 +6,9 @@ package seng201.team0.models;
  */
 
 public class ReliabilityPart extends Parts {
+    /**
+     * creator of the reliability upgrade
+     */
     public ReliabilityPart() {
         super("Durability Kit", "reliability", 5, 600);
     }

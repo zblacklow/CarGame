@@ -80,8 +80,10 @@ public class RouteController extends ScreenController{
     }
 
     /**
-     * updates the display to show the current routes {@param raceIndex}, {@param raceButton}
-     * and returns a list of race buttons {@return}.
+     * updates the display to show the current routes and returns a list of race buttons.
+     * @param raceIndex indexes of the races
+     * @param raceButton race buttons
+     * @return an updated display
      */
     public List<Button> updateRace(int raceIndex, Button raceButton) {
         raceButton.setVisible(true);
@@ -93,8 +95,10 @@ public class RouteController extends ScreenController{
     }
 
     /**
-     * When a race is selected from the {@param raceButtons}, using the {@param buttonIndex}, the races
+     * When a race is selected from the available buttons, the races
      * corresponding routes appear for the player to choose.
+     * @param raceButtons race buttons
+     * @param buttonIndex button indexes
      */
     public void onRaceButtonClicked(List<Button> raceButtons, int buttonIndex) {
         selectedRace = availableRaces.get(buttonIndex);
@@ -112,6 +116,7 @@ public class RouteController extends ScreenController{
     }
     /**
      * once a route is selected the race is able to begin.
+     * @param buttonIndex index buttons
      */
     public void onRouteButtonClicked(int buttonIndex) {
         selectedRoute = selectedRace.getRoutes().get(buttonIndex);
@@ -120,7 +125,8 @@ public class RouteController extends ScreenController{
     }
 
     /**
-     * displays the {@param route}'s stats.
+     * displays the routes stats.
+     * @param route routes
      */
     public void updateRouteStats(Route route) {
         routeDiscriptionLabel.setText(route.getDescription());

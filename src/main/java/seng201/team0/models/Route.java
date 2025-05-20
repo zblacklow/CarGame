@@ -10,6 +10,13 @@ public class Route {
     public int fuelStops;
     public String difficulty;
 
+    /**
+     * creator method of a route
+     * @param description, description of the route
+     * @param distance, distance of the route in KM
+     * @param fuelStops, number of fuel stops
+     * @param difficulty, the routes' difficulty.
+     */
     public Route(String description, int distance, int fuelStops, String difficulty) {
         this.description = description;
         this.distance = distance;

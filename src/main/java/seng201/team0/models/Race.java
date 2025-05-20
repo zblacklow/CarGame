@@ -13,6 +13,13 @@ public class Race {
     private final int prizeMoney;
     public List<Route> routes;
     public List<Integer> places = new ArrayList<>();
+
+    /**
+     * creates a class object
+     * @param hours, how many hours the race takes
+     * @param entries, how many entries the race has
+     * @param prizeMoney, the amount of prize money for first place.
+     */
     public Race(int hours, int entries, int prizeMoney) {
         this.hours = hours;
         this.entries = entries;
