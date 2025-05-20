@@ -5,10 +5,10 @@ package seng201.team0.models;
  * can choose from.
  */
 public class Route {
-    public String description;
-    public int distance;
-    public int fuelStops;
-    public String difficulty;
+    private final String description;
+    private final int distance;
+    private final int fuelStops;
+    private final String difficulty;
 
     /**
      * creator method of a route
