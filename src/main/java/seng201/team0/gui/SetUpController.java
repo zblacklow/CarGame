@@ -40,8 +40,8 @@ public class SetUpController extends ScreenController{
     }
 
     /**
-     * the input {@param value} for the player name must only be alphabetical and between 3 and 15
-     * characters
+     * the input for the player name must only be alphabetical and between 3 and 15 characters
+     * @param value input text
      */
     public void onTextChanged(String value) {
         if (value.length() >= 3 && value.length() <= 15 && !containsSpecialCharacters(value)){
@@ -55,8 +55,9 @@ public class SetUpController extends ScreenController{
     }
 
     /**
-     * checks that the input {@param text} doesn't contain any special characters and then {@return}
-     * true or false.
+     * checks that the input text doesn't contain any special characters
+     * @param text input text
+     * @return true or false.
      */
     public boolean containsSpecialCharacters(String text){
         for (char c : text.toCharArray()) {
@@ -68,7 +69,8 @@ public class SetUpController extends ScreenController{
     }
 
     /**
-     * the slider can set the difficulty of the game to being easy or hard depending on the @param value
+     * the slider can set the difficulty of the game to being easy or hard depending on the value
+     * @param value 0 or 1
      */
     public void onSliderChanged(int value) {
         if (value == 1) {

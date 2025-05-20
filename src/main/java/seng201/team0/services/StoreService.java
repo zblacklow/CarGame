@@ -79,9 +79,20 @@ public class StoreService {
     public Boolean canBuyPart(Parts part) {
         return player.getMoney() >= part.getCost();
     }
+
+    /**
+     * returns true if player can sell parts
+     * @param part, selling part
+     * @return true or false
+     */
     public Boolean canSellPart(Parts part) {
         return player.getMyParts().get(part) > 0;
     }
+
+    /**
+     * determines if player can buy parts
+     * @param part buying part
+     */
     public void buyPart(Parts part) {
         if (canBuyPart(part)) {
             part.buy(player);
