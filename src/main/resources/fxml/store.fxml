@@ -110,9 +110,9 @@
             <Insets left="50.0" top="2.0" />
          </GridPane.margin>
       </Label>
-      <Label text="Handeling:" GridPane.rowIndex="4" GridPane.valignment="BOTTOM">
+      <Label text="Handling:" GridPane.rowIndex="4" GridPane.valignment="BOTTOM">
          <GridPane.margin>
-            <Insets left="25.0" />
+            <Insets left="32.0" />
          </GridPane.margin>
       </Label>
       <Label text="Reliability:" GridPane.rowIndex="3" GridPane.valignment="BOTTOM">
