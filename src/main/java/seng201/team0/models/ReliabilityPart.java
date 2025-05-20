@@ -6,12 +6,16 @@ package seng201.team0.models;
  */
 
 public class ReliabilityPart extends Parts {
+    /**
+     * creator of the reliability upgrade
+     */
     public ReliabilityPart() {
         super("Durability Kit", "reliability", 5, 600);
     }
     /**
-     * add the reliability upgrade to the current car {@param car} and throws an error if the value of reliability
+     * add the reliability upgrade to the current car and throws an error if the value of reliability
      * goes above 100.
+     * @param car, the selected car.
      */
     @Override
     public void addValue(Cars car) {

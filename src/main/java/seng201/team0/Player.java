@@ -67,27 +67,56 @@ public class Player {
         navigator.launchSetupScreen(this);
     }
 
+    /**
+     * returns the name of the player
+     * @return Player name
+     */
     public String getName(){
         return name;
     }
+
+    /**
+     * returns that amount of money the player has.
+     * @return player money
+     */
     public int getMoney(){
         return money;
     }
+
+    /**
+     * sets the amount of money the player has
+     * @param money current money
+     */
     public void setMoney(int money){
         this.money = money;
     }
+
+    /**
+     * returns the season length the player selected during the set-up of the game.
+     * @return season length
+     */
     public int getSeasonLength(){
         return seasonLength;
     }
+    /**
+     * returns the amount of races the player has left to race
+     * @return races left
+     */
     public int getRacesLeft(){
         return racesLeft;
     }
+
+    /**
+     * sets the amount of races the player has left to race
+     * @param racesLeft amount of races left
+     */
     public void setRacesLeft(int racesLeft){
         this.racesLeft = racesLeft;
     }
 
     /**
-     * calculates and @returns the average place scored by the player.
+     * calculates and returns the average place scored by the player.
+     * @return average place
      */
     public int getAveragePlace() {
         int sum = 0;
@@ -96,35 +125,80 @@ public class Player {
             return (sum / racesCompleted );
         }else{ return 0; }
     }
+
+    /**
+     * add a place to the list of places held by the Player
+     * @param place new place
+     */
     public void setAveragePlace(int place){places.add(place);}
+
+    /**
+     * returns the difficulty of the game chosen by the player during setup
+     * @return difficulty
+     */
     public String getDifficulty(){
         return difficulty;
     }
+
+    /**
+     * gets the screen navigator
+     * @return screen navigator
+     */
     public ScreenNavigator getNavigator(){
         return navigator;
     }
+
+    /**
+     * returns the players selected car
+     * @return selected car
+     */
     public Cars getSelectedCar() {
         return selectedCar;
     }
+
+    /**
+     * sets the players selected car
+     * @param selectedCar players chosen car
+     */
     public void setSelectedCar(Cars selectedCar) {
         this.selectedCar = selectedCar;
     }
+
+    /***
+     * returns a list of cars that are available to the Player
+     * @return list of available cars
+     */
     public List<Cars> getAvailableCars() {
              return availableCars;
-     }
-    public List<Parts> getAvailableParts() {
-        return availableParts;
-    }
-    public Dictionary<Parts, Integer> getMyParts() {
-        return myParts;
-    }
-    public List<Cars> getMyCars() {
-        return myCars;
     }
 
     /**
-     *this method @returns a list of two possible sets of races for the player to choose from based on a random
+     * returns a list of parts that are available for the player
+      * @return list of available parts
+     */
+    public List<Parts> getAvailableParts() {
+        return availableParts;
+    }
+
+    /**
+     * returns the players parts and amount of parts owned in the form of a dictionary
+     * @return dictionary of part
+     */
+    public Dictionary<Parts, Integer> getMyParts() {
+        return myParts;
+    }
+
+    /**
+     * returns a list of the players cars
+     * @return list of players car
+     */
+    public List<Cars> getMyCars() {
+        return myCars;
+    }
+    /**
+     *this method returns a list of two possible sets of races for the player to choose from based on a random
      * number.
+     * return list of races
      */
     public List<Race> getAvailableRaces() {
         Random random = new Random();
@@ -137,37 +211,87 @@ public class Player {
         }
         return availableRaces;
     }
+
+    /**
+     * returns a list of all the races
+     * @return list of races
+     */
     public List<Race> getAllRaces() {
         return allRaces;
     }
+
+    /**
+     * returns the amount of races the player has completed
+     * @return amount of completed races
+     */
     public int getRacesCompleted(){
         return racesCompleted;
     }
+
+    /**
+     * adds one to the amount of races completed
+     */
     public void addRaceCompleted(){
         this.racesCompleted ++;
     }
+
+    /**
+     * sets the amount of races the player has completed
+     * @param racesCompleted amount of races completed
+     */
     public void setRacesCompleted(int racesCompleted){
         this.racesCompleted = racesCompleted;
     }
 
+    /**
+     * sets the current race to the one selected by the player
+     * @param currentRace selected race
+     */
     public void setCurrentRace(Race currentRace) {
         this.currentRace = currentRace;
     }
+
+    /**
+     * returns the current race
+     * @return race
+     */
     public Race getCurrentRace() {
         return currentRace;
     }
+
+    /**
+     * sets the current route to the selected route
+     * @param currentRoute selected route
+     */
     public void setCurrentRoute(Route currentRoute) {
         this.currentRoute = currentRoute;
     }
+
+    /**
+     * returns the current route
+     * @return route
+     */
     public Route getCurrentRoute() {
         return currentRoute;
     }
+
+    /**
+     * returns the total amount of prize money won by the player
+     * @return prize money
+     */
     public int getPrizeMoneyWon(){return prizeMoneyWon;}
+
+    /**
+     * sets the amount of prize money won by the player
+     * @param money prize money
+     */
     public void setPrizeMoneyWon(int money){prizeMoneyWon = money;}
 
     /**
-     * takes the speed and handling of the car, along with the @param penalties and @returns the players
+     * takes the speed and handling of the car, along with the penalties and returns the players
      * place they scored and the prize money they won.
+     * @param penalties time penalties earned
+     * @return list of place and prize money
      */
     public List<Integer> getPrize(int penalties){
         int place = 0;
@@ -186,8 +310,11 @@ public class Player {
     }
 
     /**
-     * when the setup page is completed the @param name, @param seasonLength, @param difficulty
-     * and @param money are set to the player.
+     * when the setup page is completed the name, season length, difficulty and money are set to the player.
+     * @param name, player name
+     * @param seasonLength, season length
+     * @param difficulty, game difficulty
+     * @param money, players money
      */
      public void onSetupComplete(String name, int seasonLength, String difficulty, int money) {
         this.name = name;

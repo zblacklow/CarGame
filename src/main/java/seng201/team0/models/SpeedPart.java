@@ -11,7 +11,8 @@ public class SpeedPart extends Parts {
     }
 
     /**
-     * add the speed upgrade to the current car {@param car} and throws an error if the value of speed goes above 100.
+     * add the speed upgrade to the current car and throws an error if the value of speed goes above 100.
+     * @param car, the selected car.
      */
     @Override
     public void addValue(Cars car) {

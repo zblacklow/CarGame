@@ -71,45 +71,103 @@ public class Cars implements Buyables{
         player.myCars.remove(this);
     }
 
+    /**
+     * @return the name of the car
+     */
     public String getName() {
         return name;
     }
+
+    /**
+     * @return the speed value of the car
+     */
     public int getSpeed() {
         return speed;
     }
+
+    /**
+     * sets the value of the @param speed
+     */
     public void setSpeed(int speed) {
         this.speed = speed;
     }
+
+    /**
+     * @return the handling value of the car
+     */
     public int getHandling() {
         return handling;
     }
+
+    /**
+     * set the value of the @param handling
+     */
     public void setHandling(int handling) {
         this.handling = handling;
     }
+
+    /**
+     * @return the reliability value of the car.
+     */
     public int getReliability() {
         return reliability;
     }
+
+    /**
+     * set the value of the @param reliability
+     */
     public void setReliability(int reliability) {
         this.reliability = reliability;
     }
+
+    /**
+     * @return the fuel economy value of the car.
+     */
     public int getFuelEconomy() {
         return fuelEconomy;
     }
+
+    /**
+     * set the value of the fuel economy
+     * @param fuelEconomy, value of the cars fuel economy
+     */
     public void setFuelEconomy(int fuelEconomy) {
         this.fuelEconomy = fuelEconomy;
     }
+
+    /**
+     * returns the cost of the car
+     * @return cost
+     */
     public int getCost() {
         return cost;
     }
+
+    /**
+     * Returns the amount of fuel in the car
+     * @return fuel
+     */
     public double getFuel() {
         return fuel;
     }
+
+    /**
+     * set the value of the @param fuel
+     */
     public void setFuel(double fuel) {
         this.fuel = fuel;
     }
+
+    /**
+     * sets to true or false depending on whether the car @param isBroken
+     */
     public void setIsBroken(Boolean isBroken) {
         this.isBroken = isBroken;
     }
+
+    /**
+     * @return true or false for whether the car is broken
+     */
     public Boolean getIsBroken() {
         return isBroken;
     }

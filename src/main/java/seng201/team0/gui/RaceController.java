@@ -36,10 +36,10 @@ public class RaceController extends ScreenController{
     private float progress = 0;
     private double i = round(((double) 1 / (getPlayer().getCurrentRoute().getFuelStops()+ 1))*100.0)/100.0;
     private int penalties = 0;
-    private GarageService garageService = new GarageService(getPlayer());
+    private final GarageService garageService = new GarageService(getPlayer());
 
     /**
-     * initializes the streen to the begining of the race, sets the backgrond and the fuel and progess
+     * initializes the screen to the beginning of the race, sets the background and the fuel and progress
      * bars.
      */
     public void initialize() {
@@ -108,8 +108,9 @@ public class RaceController extends ScreenController{
         }
     }
     /**
-     * a method to call when a random @param event is needing a confirmation such as yes/no, before moving on,
+     * a method to call when a random event is needing a confirmation such as yes/no, before moving on,
      * or ending the game.
+     * @param event confirmation event
      */
     public void confirmationEvent(RandomEvent event) {
         Platform.runLater(() -> {
@@ -139,7 +140,8 @@ public class RaceController extends ScreenController{
     }
 
     /**
-     *a method for a random {@param event} that only takes yes as a response and will continue the race.
+     *a method for a random event that only takes yes as a response and will continue the race.
+     * @param event given event
      */
     public void informationEvent(RandomEvent event) {
         Platform.runLater(() -> {
@@ -200,7 +202,8 @@ public class RaceController extends ScreenController{
 
     }
     /**
-     * shows an alert and displays {@param message}, takes player to home or end screen depending on
+     * shows an alert and displays the given method, takes player to home or end screen
+     * @param message, display method
      */
     public void showAlert(String message) {
         timeline.stop();

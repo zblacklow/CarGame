@@ -5,6 +5,9 @@ package seng201.team0.models;
  * low quality features already included.
  */
 public class PoorCar extends Cars {
+    /**
+     * creates a poor car object.
+     */
     public PoorCar() {
         super("Rusty", 30, 10, 15, 25, 2500);
     }

@@ -28,8 +28,9 @@ public class Parts implements Buyables{
     }
 
     /**
-     * when the player buys a part, the cost is removed from the players {@param player} money and the part is added to
-     * the players inventory.
+     * When the player buys a part, the cost is removed from the player's money,
+     * and the part is added to the player's inventory.
+     * @param player The player who is buying the part.
      */
     @Override
     public void buy(Player player) {
@@ -40,8 +41,9 @@ public class Parts implements Buyables{
     }
 
     /**
-     * when the player sells a part the cost is added to the players {@param player} money, and the part is removed from
+     * when the player sells a part the cost is added to the players money, and the part is removed from
      * the players inventory.
+     * @param player, Player
      */
     @Override
     public void sell(Player player) {
@@ -50,35 +52,40 @@ public class Parts implements Buyables{
     }
 
     /**
-     * @return the name of the part.
+     * returns the name of the part.
+     * @return Car name
      */
     public String getName() {
         return name;
     }
 
     /**
-     * @return what feature of the car the part can upgrade and add value to.
+     * returns what feature of the car the part can upgrade and add value to.
+     * @return Car feature
      */
     public String getUpgradeType() {
         return upgradeType;
     }
 
     /**
-     * @return the value that the cars feature will increase by when the part is added to the car.
+     * returns the value that the cars feature will increase by when the part is added to the car.
+     * @return part value
      */
     public int getValue() {
         return value;
     }
 
     /**
-     * @return the cost of the part.
+     * returns the cost of the part.
+     * @return part Cost
      */
     public int getCost() {
         return cost;
     }
     /**
-     * Adds an upgrade part onto the list of upgrades on a {@param cars} if the upgrade doesn't increase the
+     * Adds an upgrade part onto the list of upgrades on a car if the upgrade doesn't increase the
      * function over 100%. Otherwise, cant add the part and suggests to sell it.
+     * @param cars, the car that is being upgraded
      */
     public void addValue(seng201.team0.models.Cars cars) {}
 }

@@ -13,9 +13,10 @@ public class RandomEvent {
     private int money;
 
     /**
-     * the initiator class for random events that takes the current car {@param currentCar}, there is a
-     * chance that the plat=yer current car breaks down depending on the reliability. Otherwise, a storm
+     * the initiator class for random events that takes the current car, there is a
+     * chance that the player current car breaks down depending on the reliability. Otherwise, a storm
      * could end the race, a traveller is stranded on the road, or it would be a safe event.
+     * @param currentCar, players current car
      */
     public RandomEvent(Cars currentCar) {
         Random rand = new Random();
@@ -62,36 +63,41 @@ public class RandomEvent {
     }
 
     /**
-     * @return the name of the random event
+     * returns the name of the random event
+     * @return event name
      */
     public String getEventName() {
         return eventName;
     }
 
     /**
-     * @return the random events message that will be displayed to the player.
+     * returns the random events message that will be displayed to the player.
+     * @return message
      */
     public String getMessage() {
         return message;
     }
 
     /**
-     * @return the ID of the event, this allows for randomisation of events being displayed and communication
+     * returns the ID of the event, this allows for randomisation of events being displayed and communication
      * with the race controller.
+     * @return events ID
      */
     public int getEventID() {
         return eventID;
     }
 
     /**
-     * @return the money that is either gained or spent on the event.
+     * returns the money that is either gained or spent on the event.
+     * @return Money
      */
     public int getMoney() {
         return money;
     }
 
     /**
-     * @return if the player gets to continue their race or not based on their actions.
+     * returns if the player gets to continue their race or not based on their actions.
+     * @return true or false
      */
     public Boolean getContinueRace() {
         return continueRace;

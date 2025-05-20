@@ -10,6 +10,13 @@ public class Route {
     public int fuelStops;
     public String difficulty;
 
+    /**
+     * creator method of a route
+     * @param description, description of the route
+     * @param distance, distance of the route in KM
+     * @param fuelStops, number of fuel stops
+     * @param difficulty, the routes' difficulty.
+     */
     public Route(String description, int distance, int fuelStops, String difficulty) {
         this.description = description;
         this.distance = distance;
@@ -18,28 +25,32 @@ public class Route {
     }
 
     /**
-     * @return the description of the route.
+     * returns the description of the route.
+     * @return description
      */
     public String getDescription() {
         return description;
     }
 
     /**
-     * @return the distance of the route.
+     * returns the distance of the route.
+     * @return distance
      */
     public int getDistance() {
         return distance;
     }
 
     /**
-     * @return the amount of fuel stops along the route.
+     * returns the amount of fuel stops along the route.
+     * @return fuel stops
      */
     public int getFuelStops() {
         return fuelStops;
     }
 
     /**
-     * @return the difficulty of the route.
+     * returns the difficulty of the route.
+     * @return difficulty
      */
     public String getDifficulty() {
         return difficulty;
