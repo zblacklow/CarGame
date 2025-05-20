@@ -239,6 +239,10 @@ public class StoreController extends ScreenController {
         warningLabel2.setVisible(false);
     }
 
+    /**
+     *Constructs a new StoreController object associated with the given player.
+     * @param player, current player
+     */
     public StoreController(Player player)
     {
         super(player);

@@ -28,6 +28,10 @@ public class EndController extends ScreenController {
         averagePlaceLabel.setText(getPlayer().getAveragePlace()+"");
         prizeMoneyLabel.setText(getPlayer().getPrizeMoneyWon()+"");
     }
+    /**
+     *Constructs a new EndController object associated with the given player.
+     * @param player, current player
+     */
     public EndController(Player player)
     {
         super(player);

@@ -53,6 +53,10 @@ public class HomeController extends ScreenController{
         endButton.setOnAction(event -> getPlayer().getNavigator().launchEndScreen(getPlayer()));
 
     }
+    /**
+     *Constructs a new HomeController object associated with the given player.
+     * @param player, current player
+     */
     public HomeController(Player player)
     {
         super(player);

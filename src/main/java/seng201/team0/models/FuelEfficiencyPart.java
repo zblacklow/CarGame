@@ -6,6 +6,9 @@ package seng201.team0.models;
  */
 
 public class FuelEfficiencyPart extends Parts {
+    /**
+     * creates a Fuel Efficiency part object
+    */
     public FuelEfficiencyPart() {
         super("Fuel Tuner", "fuelEconomy", 10, 1050);
     }

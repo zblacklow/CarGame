@@ -9,6 +9,9 @@ import seng201.team0.Player;
 
 import java.io.IOException;
 
+/**
+ * a navigator class of the screens that are accessible to the player and access them
+ */
 public class ScreenNavigator {
     private final Stage stage;
 
@@ -16,7 +19,6 @@ public class ScreenNavigator {
 
     /**
      * Creates a ScreenNavigator with the given stage.
-     *
      * @param stage The JavaFX stage
      */
     public ScreenNavigator(Stage stage) {
@@ -29,31 +31,59 @@ public class ScreenNavigator {
         stage.setScene(new Scene(rootPane));
         stage.show();
     }
+    /**
+     * Launches the setup screen for the player
+     * @param player, current player
+     */
     public void launchSetupScreen(Player player) {
         ScreenController controller = new SetUpController(player);
         launchScreen(controller);
     }
+
+    /**
+     * Launches the store screen for the player
+     * @param player, current player
+     */
     public void launchStoreScreen(Player player) {
         ScreenController controller = new StoreController(player);
         launchScreen(controller);
     }
+    /**
+     * Launches the home screen for the player
+     * @param player, current player
+     */
     public void launchHomeScreen(Player player) {
         ScreenController controller = new HomeController(player);
         launchScreen(controller);
     }
-
+    /**
+     * Launches the Garage screen for the player
+     * @param player, current player
+     */
     public void launchGarageScreen(Player player) {
         ScreenController controller = new GarageController(player);
         launchScreen(controller);
     }
+    /**
+     * Launches the route selection screen for the player
+     * @param player, current player
+     */
     public void launchRouteScreen(Player player) {
         ScreenController controller = new RouteController(player);
         launchScreen(controller);
     }
+    /**
+     * Launches the race screen for the player
+     * @param player, current player
+     */
     public void launchRaceScreen(Player player) {
         ScreenController controller = new RaceController(player);
         launchScreen(controller);
     }
+    /**
+     * Launches the end screen for the player
+     * @param player, current player
+     */
     public void launchEndScreen(Player player) {
         ScreenController controller = new EndController(player);
         launchScreen(controller);
