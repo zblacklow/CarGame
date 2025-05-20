@@ -186,6 +186,7 @@ public class GarageController extends ScreenController{
         if (garageService.fixCar(clickedCar)){
             fixButton.setVisible(false);
             warningLabel5.setVisible(false);
+            updateMoneyLabel();
         }else {
             fixButton.setDisable(true);
         }
