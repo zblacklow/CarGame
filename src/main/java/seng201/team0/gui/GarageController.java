@@ -207,7 +207,10 @@ public class GarageController extends ScreenController{
     public void updateMoneyLabel() {
         moneyLabel.setText(getPlayer().getMoney()+"");
     }
-
+    /**
+     *Constructs a new GarageController object associated with the given player.
+     * @param player, current player
+     */
     public GarageController(Player player)
     {
         super(player);

@@ -219,6 +219,10 @@ public class RaceController extends ScreenController{
             getPlayer().getNavigator().launchHomeScreen(getPlayer());
         }
     }
+    /**
+     *Constructs a new RaceController object associated with the given player.
+     * @param player, current player
+     */
     public RaceController(Player player)
     {
         super(player);

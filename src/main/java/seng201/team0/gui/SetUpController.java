@@ -84,6 +84,10 @@ public class SetUpController extends ScreenController{
             difficulty = "Easy";
         }
     }
+    /**
+     *Constructs a new SetupController object associated with the given player.
+     * @param player, current player
+     */
     public SetUpController(Player player)
     {
         super(player);

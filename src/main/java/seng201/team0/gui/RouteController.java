@@ -143,7 +143,10 @@ public class RouteController extends ScreenController{
         getPlayer().setCurrentRoute(selectedRoute);
         getPlayer().getNavigator().launchRaceScreen(getPlayer());
     }
-
+    /**
+     *Constructs a new RouteController object associated with the given player.
+     * @param player, current player
+     */
     public RouteController(Player player)
     {
         super(player);
