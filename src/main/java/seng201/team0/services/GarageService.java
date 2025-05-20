@@ -76,6 +76,7 @@ public class GarageService {
     /**
      * returns true if the car is full of fuel.
      * @return true or false
+     * @param car selected car
      */
     public Boolean hasMaxFuel(Cars car) {
         return car.getFuel() >= 100;

@@ -146,6 +146,10 @@ public class GarageController extends ScreenController{
         upgradeButton.setDisable(garageService.hasNoParts(selectedPart));
     }
 
+    /**
+     * updates the stats shown on the screen to be current to the selected part
+     * @param part selected part
+     */
     public void updatePartStats(Parts part) {
         PartsOwnedLabel.setText(getPlayer().getMyParts().get(part).toString());
     }

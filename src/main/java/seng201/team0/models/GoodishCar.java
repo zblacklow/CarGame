@@ -5,6 +5,9 @@ package seng201.team0.models;
  * and has above average quality features already included.
  */
 public class GoodishCar extends Cars {
+    /**
+     * creates goodish car object
+     */
     public GoodishCar() {
         super("Sally", 60, 65, 55, 60, 7000);
     }

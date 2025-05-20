@@ -6,6 +6,9 @@ package seng201.team0.models;
  */
 
 public class HandlingPart extends Parts {
+    /**
+     * creates handling part object
+     */
     public HandlingPart() {
         super("Tire Upgrade", "Handling", 7, 850);
     }

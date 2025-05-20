@@ -43,8 +43,8 @@ public class Player {
     }
 
     /**
-     *Creates a player with the @param navigator for a new player to be created and hold the possible
-     * races and routes.
+     * Creates a player and holds the possible races and routes.
+     * @param navigator screen navigator
      */
     public Player(ScreenNavigator navigator) {
         for (Parts part : availableParts) {
@@ -198,7 +198,7 @@ public class Player {
     /**
      *this method returns a list of two possible sets of races for the player to choose from based on a random
      * number.
-     * return list of races
+     * @return list of races
      */
     public List<Race> getAvailableRaces() {
         Random random = new Random();
