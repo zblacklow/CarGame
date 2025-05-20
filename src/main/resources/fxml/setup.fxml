@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Accordion?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Slider?>
@@ -71,7 +72,7 @@
             <Insets right="45.0" top="10.0" />
          </GridPane.margin>
       </Label>
-      <Label fx:id="moneyLabel" text="7000" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.valignment="TOP">
+      <Label fx:id="moneyLabel" text="8000" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.valignment="TOP">
          <GridPane.margin>
             <Insets right="10.0" top="10.0" />
          </GridPane.margin>
@@ -98,5 +99,6 @@
             <Image url="@../images/tom.png" />
          </image>
       </ImageView>
+      <Accordion />
    </children>
 </GridPane>

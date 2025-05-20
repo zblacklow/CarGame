@@ -8,7 +8,7 @@ import javafx.scene.control.Label;
 import seng201.team0.Player;
 
 /**
- * Controller for the main.fxml window
+ * Controller for the setup.fxml window
  * @author seng201 teaching team
  */
 public class SetUpController extends ScreenController{
@@ -25,7 +25,7 @@ public class SetUpController extends ScreenController{
     private Slider seasonSlider;
     @FXML
     private Label warningLabel;
-    private int money = 7000;
+    private int money = 8000;
     private String difficulty = "Easy";
 
     /**
@@ -72,13 +72,13 @@ public class SetUpController extends ScreenController{
      */
     public void onSliderChanged(int value) {
         if (value == 1) {
-            moneyLabel.setText("4500");
-            money = 4500;
+            moneyLabel.setText("5500");
+            money = 5500;
             difficulty = "Hard";
         }
         else {
-            moneyLabel.setText("7000");
-            money = 7000;
+            moneyLabel.setText("8000");
+            money = 8000;
             difficulty = "Easy";
         }
     }
