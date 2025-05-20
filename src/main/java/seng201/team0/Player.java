@@ -16,8 +16,8 @@ public class Player {
     private int money;
     private int seasonLength;
     private int racesLeft;
-    public List<Integer> places = new ArrayList<>();
     private Cars selectedCar;
+    public List<Integer> places = new ArrayList<>();
     public ArrayList<Cars> myCars = new ArrayList<>();
     public Dictionary<Parts, Integer> myParts = new Hashtable<>();
     private String difficulty;

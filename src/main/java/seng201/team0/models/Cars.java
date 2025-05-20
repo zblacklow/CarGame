@@ -16,7 +16,7 @@ public class Cars implements Buyables{
     private int fuelEconomy;
     private int cost;
     private double fuel;
-    public ArrayList<Parts> upgrades = new ArrayList<>();
+    private ArrayList<Parts> upgrades = new ArrayList<>();
     private Boolean isBroken = false;
 
     /**
@@ -49,7 +49,7 @@ public class Cars implements Buyables{
         upgrades.add(parts);
         parts.addValue(this);
         player.getMyParts().put(parts, player.getMyParts().get(parts) - 1);
-        this.cost += parts.cost;
+        this.cost += parts.getCost();
     }
 
     /**

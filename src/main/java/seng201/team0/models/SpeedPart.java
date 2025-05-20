@@ -19,8 +19,8 @@ public class SpeedPart extends Parts {
      */
     @Override
     public void addValue(Cars car) {
-        if (car.getSpeed() + value <= 100){
-            car.setSpeed(car.getSpeed() + value);
+        if (car.getSpeed() + getValue() <= 100){
+            car.setSpeed(car.getSpeed() + getValue());
         }else{
             throw new IllegalArgumentException("Value cannot be greater than 100");
         }

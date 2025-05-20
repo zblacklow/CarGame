@@ -16,8 +16,8 @@ public class FuelEfficiencyPart extends Parts {
      */
     @Override
     public void addValue(Cars car) {
-        if (car.getFuelEconomy() + value <=100) {
-            car.setFuelEconomy(car.getFuelEconomy() + value );
+        if (car.getFuelEconomy() + getValue() <=100) {
+            car.setFuelEconomy(car.getFuelEconomy() + getValue());
         }else{
             throw new IllegalArgumentException("Value cannot be greater than 100");
         }

@@ -14,6 +14,9 @@ IntelliJ can help with this using `ctrl+shift+f` to find all instances of a stri
 ## Authors
 Zoe Blacklow and Amelia Meates
 Team043
+
+## Images
+Images used in this project were created by chatgpt
 ## Prerequisites
 - JDK >= 21 [click here to get the latest stable OpenJDK release (as of writing this README)](https://jdk.java.net/21/)
 - *(optional)* Gradle [Download](https://gradle.org/releases/) and [Install](https://gradle.org/install/)
@@ -41,6 +44,8 @@ IntelliJ has built-in support for Gradle. To import your project:
 - At this point in the bottom right notifications you may be prompted to 'load gradle scripts', If so, click load
 
 **Note:** *If you run into dependency issues when running the app or the Gradle pop up doesn't appear then open the Gradle sidebar and click the Refresh icon.*
+##Code to run jar file
+'java -jar '
 
 ## Run Project 
 1. Open a command line interface inside the project directory and run `./gradlew run` to run the app.

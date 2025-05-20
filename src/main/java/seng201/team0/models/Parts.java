@@ -8,10 +8,10 @@ import seng201.team0.Player;
  */
 
 public class Parts implements Buyables{
-    public String name;
-    public String upgradeType;
-    public int value;
-    public int cost;
+    private final String name;
+    private final String upgradeType;
+    private final int value;
+    private final int cost;
 
     /**
      * Constructs a new {@code Parts} object with the specified attributes.
